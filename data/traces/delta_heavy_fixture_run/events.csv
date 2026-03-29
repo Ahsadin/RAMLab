@@ -1,0 +1,5 @@
+timestamp,workload,page_id,op,offset,length,page_size,bytes_changed,is_hot,region_tag
+1,delta-heavy,delta-heavy_delta_stream_bin_0000_e47dde433c79,alloc,0,4096,4096,0,False,delta-heavy
+2,delta-heavy,delta-heavy_delta_stream_bin_0000_e47dde433c79,read,0,64,4096,0,False,delta-heavy
+3,delta-heavy,delta-heavy_delta_stream_bin_0001_ebad5cede465,alloc,0,4096,4096,0,False,delta-heavy
+4,delta-heavy,delta-heavy_delta_stream_bin_0001_ebad5cede465,read,0,64,4096,0,False,delta-heavy

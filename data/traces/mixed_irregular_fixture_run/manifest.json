@@ -1,0 +1,52 @@
+{
+  "collection_mode": "lightweight-real-bytes+modeled-events",
+  "command": "python -m benchmarks.realworld.collect --workload mixed-irregular --source benchmarks/realworld/fixtures/mixed_irregular_export --run-id mixed_irregular_fixture_run",
+  "config": {
+    "mutable_extensions": [
+      ".cache",
+      ".cfg",
+      ".db",
+      ".ini",
+      ".json",
+      ".log",
+      ".sqlite",
+      ".state",
+      ".tmp",
+      ".toml",
+      ".txt",
+      ".xml",
+      ".yaml",
+      ".yml"
+    ],
+    "page_size": 4096,
+    "text_extensions": [
+      ".c",
+      ".cc",
+      ".cpp",
+      ".css",
+      ".go",
+      ".h",
+      ".hpp",
+      ".html",
+      ".ini",
+      ".java",
+      ".js",
+      ".json",
+      ".log",
+      ".md",
+      ".py",
+      ".rs",
+      ".toml",
+      ".ts",
+      ".txt",
+      ".xml",
+      ".yaml",
+      ".yml"
+    ]
+  },
+  "page_size": 4096,
+  "run_id": "mixed_irregular_fixture_run",
+  "source_path": "benchmarks/realworld/fixtures/mixed_irregular_export",
+  "source_type": "mixed-irregular-export",
+  "workload": "mixed-irregular"
+}

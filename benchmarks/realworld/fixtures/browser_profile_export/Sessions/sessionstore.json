@@ -1,0 +1,20 @@
+{
+  "windows": [
+    {
+      "tabs": [
+        "https://ramlab.local/notes",
+        "https://ramlab.local/results"
+      ]
+    },
+    {
+      "tabs": [
+        "https://docs.example.local/design",
+        "https://mail.example.local/inbox"
+      ]
+    }
+  ],
+  "selectedWindow": 1,
+  "closedTabs": [
+    "https://ramlab.local/archive"
+  ]
+}

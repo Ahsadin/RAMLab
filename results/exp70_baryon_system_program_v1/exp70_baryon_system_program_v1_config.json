@@ -1,0 +1,24 @@
+{
+  "exp70_program": {
+    "cache_tag_bytes": 12,
+    "cold_chunk_bytes": 4096,
+    "cold_slot_threshold": 36,
+    "directory_pointer_bytes": 16,
+    "hot_chunk_bytes": 1024,
+    "local_cache_bytes_per_budget_slot": {
+      "EXP70_STAGED_CHUNK_ARCHIVE_2560": 2560,
+      "EXP70_STAGED_CHUNK_ARCHIVE_2K": 2048
+    },
+    "local_policy_bytes": 8,
+    "remote_transfer_weight": 1,
+    "remote_writeback_control_bytes": 16
+  },
+  "references": {
+    "baryon": "BARYON",
+    "exp55": "EXP55",
+    "exp64": "EXP64_CHUNK_LZ_512",
+    "exp69": "EXP69_ADAPTIVE_CHUNK_1K_4K_T36"
+  },
+  "report_date": "2026-03-28",
+  "surface": "unchanged_long_pools_plus_existing_mixed_operator_surface"
+}

@@ -1,0 +1,10 @@
+probe_family_label,operator,base_delta_tier_a_possible,base_delta_tier_a_bytes_touched_proxy,fixed_size_line_tier_a_possible,fixed_size_line_tier_a_bytes_touched_proxy,tier_a_winner,base_delta_tier_b_possible,base_delta_tier_b_bytes_touched_proxy,fixed_size_line_tier_b_possible,fixed_size_line_tier_b_bytes_touched_proxy,tier_b_winner,note
+delta-friendly,equality_scan,True,1040.0,True,1104.0,BASE_DELTA,True,1040.0,True,1104.0,BASE_DELTA,
+delta-friendly,range_compare,True,1040.0,True,1104.0,BASE_DELTA,True,1040.0,True,1104.0,BASE_DELTA,
+delta-friendly,sum,True,1040.0,True,1104.0,BASE_DELTA,True,1040.0,True,1104.0,BASE_DELTA,
+mixed-irregular,equality_scan,False,0.0,True,2640.0,FIXED_SIZE_LINE,False,0.0,True,2640.0,FIXED_SIZE_LINE,Local operator-probe family; taxonomy remains unchanged and still labels this run as incompressible.
+mixed-irregular,range_compare,False,0.0,True,2640.0,FIXED_SIZE_LINE,False,0.0,True,2640.0,FIXED_SIZE_LINE,Local operator-probe family; taxonomy remains unchanged and still labels this run as incompressible.
+mixed-irregular,sum,False,0.0,True,2640.0,FIXED_SIZE_LINE,False,0.0,True,2640.0,FIXED_SIZE_LINE,Local operator-probe family; taxonomy remains unchanged and still labels this run as incompressible.
+pointer-rich,equality_scan,True,1040.0,True,1616.0,BASE_DELTA,True,1040.0,True,1616.0,BASE_DELTA,
+pointer-rich,range_compare,True,1040.0,True,1616.0,BASE_DELTA,True,1040.0,True,1616.0,BASE_DELTA,
+pointer-rich,sum,True,1040.0,True,1616.0,BASE_DELTA,True,1040.0,True,1616.0,BASE_DELTA,

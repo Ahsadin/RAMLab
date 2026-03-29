@@ -1,0 +1,47 @@
+{
+  "category::cs.DB": {
+    "block_count": 1,
+    "byte_length": 61,
+    "start_block": 0
+  },
+  "category::cs.IR": {
+    "block_count": 1,
+    "byte_length": 61,
+    "start_block": 1
+  },
+  "category::cs.LG": {
+    "block_count": 1,
+    "byte_length": 61,
+    "start_block": 2
+  },
+  "year::1993": {
+    "block_count": 1,
+    "byte_length": 31,
+    "start_block": 3
+  },
+  "year::1994": {
+    "block_count": 1,
+    "byte_length": 31,
+    "start_block": 4
+  },
+  "year::1995": {
+    "block_count": 1,
+    "byte_length": 31,
+    "start_block": 5
+  },
+  "year::1996": {
+    "block_count": 1,
+    "byte_length": 31,
+    "start_block": 6
+  },
+  "year::1997": {
+    "block_count": 1,
+    "byte_length": 31,
+    "start_block": 7
+  },
+  "year::1998": {
+    "block_count": 1,
+    "byte_length": 31,
+    "start_block": 8
+  }
+}

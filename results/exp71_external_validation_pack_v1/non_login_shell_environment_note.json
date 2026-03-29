@@ -1,0 +1,18 @@
+{
+  "timestamp_utc": "2026-03-28T08:14:54.781151+00:00",
+  "cwd": "/Users/ahsadin/Documents/RAMLab_exp71_clean",
+  "python": "3.14.3 (main, Feb  3 2026, 15:32:20) [Clang 17.0.0 (clang-1700.6.3.2)]",
+  "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+  "uname": {
+    "system": "Darwin",
+    "node": "Danishs-MacBook-Air.local",
+    "release": "25.4.0",
+    "version": "Darwin Kernel Version 25.4.0: Thu Mar 19 19:31:09 PDT 2026; root:xnu-12377.101.15~1/RELEASE_ARM64_T8132",
+    "machine": "arm64",
+    "processor": "arm"
+  },
+  "git_head": "d6d021857a81c98a620a20efd669642e25f82b8b",
+  "git_status_short": [
+    "## HEAD (no branch)"
+  ]
+}

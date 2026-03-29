@@ -1,0 +1,31 @@
+{
+  "off_target_workloads": [
+    "browser",
+    "ide"
+  ],
+  "report_date": "2026-03-25",
+  "runs": [
+    "browser_fixture_run",
+    "ide_fixture_run",
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "variants": [
+    {
+      "delta_byte_repeat_max": null,
+      "irregular_byte_repeat_max": null,
+      "variant_name": "baseline"
+    },
+    {
+      "delta_byte_repeat_max": null,
+      "irregular_byte_repeat_max": 0.5,
+      "variant_name": "byte_repeat_guard_0_50"
+    },
+    {
+      "delta_byte_repeat_max": 0.5,
+      "irregular_byte_repeat_max": 0.5,
+      "variant_name": "delta_route_repeat_guard_0_50"
+    }
+  ]
+}

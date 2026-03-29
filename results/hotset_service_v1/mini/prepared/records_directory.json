@@ -1,0 +1,62 @@
+{
+  "cs/9308101v1": {
+    "block_count": 1,
+    "byte_length": 317,
+    "start_block": 0
+  },
+  "cs/9308102v1": {
+    "block_count": 1,
+    "byte_length": 301,
+    "start_block": 1
+  },
+  "cs/9308103v1": {
+    "block_count": 1,
+    "byte_length": 286,
+    "start_block": 2
+  },
+  "cs/9402104v1": {
+    "block_count": 1,
+    "byte_length": 300,
+    "start_block": 3
+  },
+  "cs/9501105v1": {
+    "block_count": 1,
+    "byte_length": 308,
+    "start_block": 4
+  },
+  "cs/9501106v1": {
+    "block_count": 1,
+    "byte_length": 302,
+    "start_block": 5
+  },
+  "cs/9601207v1": {
+    "block_count": 1,
+    "byte_length": 294,
+    "start_block": 6
+  },
+  "cs/9601208v1": {
+    "block_count": 1,
+    "byte_length": 308,
+    "start_block": 7
+  },
+  "cs/9702209v1": {
+    "block_count": 1,
+    "byte_length": 295,
+    "start_block": 8
+  },
+  "cs/9702210v1": {
+    "block_count": 1,
+    "byte_length": 297,
+    "start_block": 9
+  },
+  "cs/9803311v1": {
+    "block_count": 1,
+    "byte_length": 312,
+    "start_block": 10
+  },
+  "cs/9803312v1": {
+    "block_count": 1,
+    "byte_length": 319,
+    "start_block": 11
+  }
+}

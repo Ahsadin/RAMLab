@@ -1,0 +1,4 @@
+pool_name,guarded_selector_exact_correct,guarded_selector_capacity_multiplier,guarded_selector_average_useful_lifetime_per_page,checked_label_split_capacity_multiplier,guarded_minus_checked_label_split_capacity_multiplier,note
+balanced_structured_irregular_pages,True,1.304,50.0,1.304,0.0,Guarded selector split compared against checked-label split on the checked page pools.
+churn_heavy_mix,True,1.408,75.0,1.408,0.0,Guarded selector split compared against checked-label split on the checked page pools.
+mostly_structured_pages,True,1.389,50.0,1.389,0.0,Guarded selector split compared against checked-label split on the checked page pools.

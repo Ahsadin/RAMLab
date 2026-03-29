@@ -1,0 +1,1373 @@
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from simulator.page_formats.raw import RawFormat
+
+from . import controller_deployment_v1 as exp30
+from . import irregular_boundary_v3 as exp29
+from . import stack_broader_v3 as exp28
+from . import stack_frontier_interface_v1 as exp42
+from .common import read_csv, write_csv, write_json
+from .operator_probes import words_from_page
+from .residency_policy import PagePoolSlot, _repack_cost, _timeline_rle, _workload_support_label
+
+
+REPORT_DATE = "2026-03-26"
+EXP43_RESULTS_DIR = Path("results/exp43_backing_compressed_working_set_v1")
+EXPERIMENT_DIR = Path("experiments/exp43_backing_compressed_working_set_v1")
+EXPERIMENT_REPORT_PATH = EXPERIMENT_DIR / "REPORT_2026-03-26.md"
+RESULTS_REPORT_PATH = EXP43_RESULTS_DIR / "backing_compressed_working_set_v1_report.md"
+EXP42_POOL_SUMMARY_PATH = (
+    Path("results/exp42_stack_frontier_interface_v1/stack_frontier_interface_v1_pool_summary.csv")
+)
+
+CURRENT_BYTE_GAIN_MODEL = "BYTE_GAIN_CONTROLLER_V1"
+BACKING_WORKING_SET_MODEL = "BACKING_COMPRESSED_WORKING_SET_V1"
+
+RAW_STACK = exp30.RAW_STACK
+GUARDED_V6_STACK = exp30.GUARDED_V6_STACK
+SPLIT_V7_STACK = exp30.SPLIT_V7_STACK
+GUARDED_V7_STACK = exp30.GUARDED_V7_STACK
+STACK_NAMES = exp30.STACK_NAMES
+DEFAULT_BROADER_RUNS = exp30.DEFAULT_BROADER_RUNS
+STRESS_SPECS = exp30.STRESS_SPECS
+
+
+@dataclass
+class CostOutcome:
+    success: bool
+    bytes_touched_proxy: int
+    metadata_access_bytes_proxy: int
+    decode_work_proxy: int
+    write_amplification_proxy: int
+
+
+@dataclass
+class WorkingSetPageState:
+    slot_id: str
+    raw_size_bytes: int
+    backing_format: str
+    backing_page: object
+    routed_family_label: str
+    routed_format_name: str
+    next_step_index: int = 0
+    last_access_tick: int = -1
+    hot_page: object | None = None
+    hot_dirty: bool = False
+    hot_last_access_tick: int = -1
+    ever_backed_compressed: bool = False
+    current_hot_streak_length: int = 0
+    hot_streak_lengths: list[int] = field(default_factory=list)
+    compressed_access_count: int = 0
+    compressed_write_count: int = 0
+    hot_access_count: int = 0
+    hot_write_count: int = 0
+    read_total: int = 0
+    read_correct: int = 0
+    write_total: int = 0
+    write_correct: int = 0
+    hot_materialization_count: int = 0
+    hot_materialization_rejection_count: int = 0
+    demotion_attempt_count: int = 0
+    successful_demotion_recompress_count: int = 0
+    controller_eviction_count: int = 0
+    format_promotion_count: int = 0
+    raw_transition_count: int = 0
+    first_controller_eviction_access: int = 0
+    first_format_promotion_access: int = 0
+    cumulative_bytes_touched_proxy: int = 0
+    cumulative_metadata_access_bytes_proxy: int = 0
+    cumulative_decode_work_proxy: int = 0
+    cumulative_write_amplification_proxy: int = 0
+
+
+@dataclass
+class WorkingSetSlotRow:
+    pool_name: str
+    model_name: str
+    stack_name: str
+    slot_id: str
+    page_id: str
+    probe_family_label: str
+    source_kind: str
+    profile_label: str
+    pattern_label: str
+    routed_family_label: str
+    routed_format_name: str
+    target_operation_count: int
+    exact_correct: bool
+    compressed_access_count: int
+    compressed_write_count: int
+    hot_access_count: int
+    hot_write_count: int
+    fraction_accesses_served_while_compressed: float
+    fraction_accesses_served_from_hot_window: float
+    hot_materialization_count: int
+    hot_materialization_rejection_count: int
+    admission_success_rate: float
+    demotion_attempt_count: int
+    successful_demotion_recompress_count: int
+    recompress_success_rate: float
+    controller_eviction_count: int
+    format_promotion_count: int
+    raw_transition_count: int
+    average_hot_window_streak_length: float
+    longest_hot_window_streak: int
+    first_controller_eviction_access: int
+    first_format_promotion_access: int
+    final_backing_format_name: str
+    hot_copy_active_at_end: bool
+    cumulative_bytes_touched_proxy: int
+    cumulative_metadata_access_bytes_proxy: int
+    cumulative_decode_work_proxy: int
+    cumulative_write_amplification_proxy: int
+    note: str
+
+
+@dataclass
+class WorkingSetSummaryRow:
+    pool_name: str
+    model_name: str
+    stack_name: str
+    page_slot_count: int
+    compressed_slot_budget_reference: int
+    hot_window_budget: int
+    global_access_count: int
+    total_reads: int
+    total_writes: int
+    read_correct_fraction: float
+    write_correct_fraction: float
+    exact_correct: bool
+    average_compressed_backing_page_count_over_time: float
+    average_compressed_backing_fraction_over_time: float
+    compressed_backing_page_count_timeline_rle: str
+    average_hot_window_page_count_over_time: float
+    average_hot_window_page_fraction_over_time: float
+    hot_window_page_count_timeline_rle: str
+    fraction_accesses_served_while_compressed: float
+    fraction_accesses_served_from_hot_window: float
+    average_compressed_backing_accesses_per_page: float
+    average_hot_window_streak_length: float
+    hot_materialization_count: int
+    admission_rejection_count: int
+    admission_rejection_rate: float
+    demotion_attempt_count: int
+    successful_demotion_recompress_count: int
+    recompress_success_rate: float
+    controller_eviction_count: int
+    controller_eviction_rate: float
+    format_promotion_count: int
+    format_promotion_rate: float
+    raw_transition_count: int
+    raw_transition_rate: float
+    cumulative_bytes_touched_proxy: int
+    cumulative_metadata_access_bytes_proxy: int
+    cumulative_decode_work_proxy: int
+    cumulative_write_amplification_proxy: int
+    time_weighted_average_compressed_backing_bytes_resident: float
+    time_weighted_average_total_bytes_resident: float
+    time_weighted_average_hot_window_bytes_resident: float
+    effective_capacity_multiplier: float
+    long_enough_to_matter: bool
+    supports_original_ram_idea: str
+    ranking_within_pool: int
+    note: str
+
+
+@dataclass
+class WorkingSetComparisonRow:
+    pool_name: str
+    baseline_guarded_v6_capacity_multiplier: float
+    baseline_guarded_v7_capacity_multiplier: float
+    backing_guarded_v6_capacity_multiplier: float
+    backing_guarded_v7_capacity_multiplier: float
+    backing_guarded_v7_minus_baseline_guarded_v7: float
+    backing_guarded_v7_minus_backing_guarded_v6: float
+    baseline_guarded_v7_fraction_accesses_served_while_compressed: float
+    backing_guarded_v7_fraction_accesses_served_while_compressed: float
+    backing_guarded_v7_fraction_accesses_served_from_hot_window: float
+    baseline_guarded_v7_controller_eviction_rate: float
+    backing_guarded_v7_controller_eviction_rate: float
+    baseline_guarded_v7_bytes_touched_proxy: int
+    backing_guarded_v7_bytes_touched_proxy: int
+    best_guarded_v7_model: str
+    note: str
+
+
+@dataclass
+class WorkingSetCandidateRow:
+    model_name: str
+    exact_correct_all_pools: bool
+    promotion_free_all_pools: bool
+    pool_count_beating_baseline_by_point_zero_one: int
+    pool_count_same_policy_positive: int
+    min_guarded_v7_delta_vs_baseline: float
+    max_guarded_v7_delta_vs_baseline: float
+    min_same_policy_guarded_v7_minus_guarded_v6: float
+    max_same_policy_guarded_v7_minus_guarded_v6: float
+    verdict: str
+    note: str
+
+
+@dataclass
+class WorkingSetFailureModeRow:
+    pool_name: str
+    model_name: str
+    stack_name: str
+    slot_id: str
+    page_id: str
+    source_kind: str
+    profile_label: str
+    pattern_label: str
+    failure_kind: str
+    failure_count: int
+    first_failure_access: int
+    routed_format_name: str
+    note: str
+
+
+def _round_fraction(numerator: int, denominator: int) -> float:
+    if denominator <= 0:
+        return 0.0
+    return round(numerator / denominator, 3)
+
+
+def _average(values: list[int | float]) -> float:
+    if not values:
+        return 0.0
+    return round(sum(values) / len(values), 3)
+
+
+def _derive_hot_window_budget(compressed_slot_budget: int) -> int:
+    return max(4, compressed_slot_budget // 4)
+
+
+def _coerce_float(value: str) -> float:
+    return round(float(value), 3)
+
+
+def _backing_is_compressed(state: WorkingSetPageState) -> bool:
+    return state.backing_format != "RAW" and not getattr(state.backing_page, "is_promoted", False)
+
+
+def _hot_copy_active(state: WorkingSetPageState) -> bool:
+    return state.hot_page is not None
+
+
+def _backing_stored_size(state: WorkingSetPageState) -> int:
+    return state.backing_page.stats().stored_size
+
+
+def _backing_metadata_bytes(state: WorkingSetPageState) -> int:
+    return state.backing_page.stats().metadata_bytes
+
+
+def _finalize_hot_streak(state: WorkingSetPageState) -> None:
+    if state.current_hot_streak_length > 0:
+        state.hot_streak_lengths.append(state.current_hot_streak_length)
+        state.current_hot_streak_length = 0
+
+
+def _record_costs(state: WorkingSetPageState, outcome: CostOutcome) -> None:
+    state.cumulative_bytes_touched_proxy += outcome.bytes_touched_proxy
+    state.cumulative_metadata_access_bytes_proxy += outcome.metadata_access_bytes_proxy
+    state.cumulative_decode_work_proxy += outcome.decode_work_proxy
+    state.cumulative_write_amplification_proxy += outcome.write_amplification_proxy
+
+
+def _build_initial_state(
+    slot: PagePoolSlot,
+    *,
+    guarded_predictions: dict[str, str],
+    stack_name: str,
+) -> WorkingSetPageState:
+    start = exp29._build_stack_start_state(slot.fixture, guarded_predictions, stack_name)
+    if stack_name == RAW_STACK or start.routed_format_name == "RAW" or not start.started_compressed:
+        backing_format = "RAW"
+        backing_page = RawFormat().compress(slot.fixture.sample_bytes)
+        ever_backed_compressed = False
+    else:
+        backing_format = start.current_format
+        backing_page = start.page
+        ever_backed_compressed = True
+    return WorkingSetPageState(
+        slot_id=slot.slot_id,
+        raw_size_bytes=len(slot.fixture.sample_bytes),
+        backing_format=backing_format,
+        backing_page=backing_page,
+        routed_family_label=start.routed_family_label,
+        routed_format_name=start.routed_format_name,
+        ever_backed_compressed=ever_backed_compressed,
+    )
+
+
+def _materialize_hot_copy(state: WorkingSetPageState) -> CostOutcome:
+    if _hot_copy_active(state):
+        return CostOutcome(False, 0, 0, 0, 0)
+    if state.routed_format_name == "RAW":
+        state.hot_materialization_rejection_count += 1
+        return CostOutcome(False, 0, 0, 0, 0)
+
+    current_bytes = state.backing_page.decompress()
+    was_compressed_backing = _backing_is_compressed(state)
+    state.hot_page = RawFormat().compress(current_bytes)
+    state.hot_dirty = False
+    state.hot_materialization_count += 1
+    return CostOutcome(
+        True,
+        _backing_stored_size(state) + len(current_bytes),
+        _backing_metadata_bytes(state) if was_compressed_backing else 0,
+        len(words_from_page(current_bytes)) if was_compressed_backing else 0,
+        len(current_bytes),
+    )
+
+
+def _demote_hot_copy(
+    state: WorkingSetPageState,
+    *,
+    reason: str,
+    access_index: int,
+) -> CostOutcome:
+    if not _hot_copy_active(state):
+        return CostOutcome(False, 0, 0, 0, 0)
+
+    current_bytes = state.hot_page.decompress()
+    was_compressed_backing = _backing_is_compressed(state)
+    previous_backing_bytes = _backing_stored_size(state)
+    previous_backing_meta = _backing_metadata_bytes(state) if was_compressed_backing else 0
+    previous_decode_work = len(words_from_page(current_bytes)) if was_compressed_backing else 0
+    bytes_touched = 0
+    metadata_bytes = 0
+    decode_work = 0
+    write_amp = 0
+
+    if reason == "hot_window_eviction":
+        state.controller_eviction_count += 1
+        if state.first_controller_eviction_access == 0:
+            state.first_controller_eviction_access = access_index
+
+    if state.hot_dirty:
+        if state.routed_format_name != "RAW":
+            state.demotion_attempt_count += 1
+            next_format, next_page, started_compressed, _note = exp29._compress_underlying_format(
+                state.routed_format_name,
+                current_bytes,
+            )
+            if started_compressed and next_format != "RAW":
+                repack_bytes, repack_meta, repack_decode, repack_write_amp = _repack_cost(
+                    current_bytes,
+                    next_page,
+                )
+                state.backing_format = next_format
+                state.backing_page = next_page
+                state.successful_demotion_recompress_count += 1
+                state.ever_backed_compressed = True
+                bytes_touched += repack_bytes
+                metadata_bytes += repack_meta
+                decode_work += repack_decode
+                write_amp += repack_write_amp
+            else:
+                state.backing_format = "RAW"
+                state.backing_page = RawFormat().compress(current_bytes)
+                state.raw_transition_count += 1
+                if was_compressed_backing:
+                    state.format_promotion_count += 1
+                    if state.first_format_promotion_access == 0:
+                        state.first_format_promotion_access = access_index
+                bytes_touched += previous_backing_bytes + len(current_bytes)
+                metadata_bytes += previous_backing_meta
+                decode_work += previous_decode_work
+                write_amp += len(current_bytes)
+        else:
+            state.backing_format = "RAW"
+            state.backing_page = RawFormat().compress(current_bytes)
+            bytes_touched += previous_backing_bytes + len(current_bytes)
+            metadata_bytes += previous_backing_meta
+            decode_work += previous_decode_work
+            write_amp += len(current_bytes)
+
+    _finalize_hot_streak(state)
+    state.hot_page = None
+    state.hot_dirty = False
+    state.hot_last_access_tick = -1
+    return CostOutcome(True, bytes_touched, metadata_bytes, decode_work, write_amp)
+
+
+def _enforce_hot_window_budget(
+    states: dict[str, WorkingSetPageState],
+    *,
+    hot_window_budget: int,
+    current_slot_id: str,
+    access_index: int,
+) -> CostOutcome:
+    total_bytes = 0
+    total_meta = 0
+    total_decode = 0
+    total_write_amp = 0
+    while sum(1 for state in states.values() if _hot_copy_active(state)) > hot_window_budget:
+        candidate_ids = [
+            slot_id
+            for slot_id, state in states.items()
+            if slot_id != current_slot_id and _hot_copy_active(state)
+        ]
+        if not candidate_ids:
+            break
+        evict_slot_id = min(
+            candidate_ids,
+            key=lambda slot_id: (
+                states[slot_id].hot_last_access_tick,
+                slot_id,
+            ),
+        )
+        outcome = _demote_hot_copy(
+            states[evict_slot_id],
+            reason="hot_window_eviction",
+            access_index=access_index,
+        )
+        _record_costs(states[evict_slot_id], outcome)
+        total_bytes += outcome.bytes_touched_proxy
+        total_meta += outcome.metadata_access_bytes_proxy
+        total_decode += outcome.decode_work_proxy
+        total_write_amp += outcome.write_amplification_proxy
+    return CostOutcome(True, total_bytes, total_meta, total_decode, total_write_amp)
+
+
+def _simulate_backing_pool(
+    *,
+    pool_name: str,
+    stack_name: str,
+    slots: list[PagePoolSlot],
+    access_schedule: list[str],
+    hot_window_budget: int,
+    compressed_slot_budget_reference: int,
+    guarded_predictions: dict[str, str],
+) -> tuple[list[WorkingSetSlotRow], WorkingSetSummaryRow]:
+    slot_by_id = {slot.slot_id: slot for slot in slots}
+    states = {
+        slot.slot_id: _build_initial_state(slot, guarded_predictions=guarded_predictions, stack_name=stack_name)
+        for slot in slots
+    }
+    raw_pool_bytes = sum(len(slot.fixture.sample_bytes) for slot in slots)
+    total_reads = 0
+    total_writes = 0
+    read_correct = 0
+    write_correct = 0
+    cumulative_bytes = 0
+    cumulative_metadata = 0
+    cumulative_decode = 0
+    cumulative_write_amp = 0
+    compressed_backing_page_timeline: list[int] = []
+    hot_window_page_timeline: list[int] = []
+    compressed_backing_bytes_timeline: list[int] = []
+    hot_window_bytes_timeline: list[int] = []
+    resident_bytes_timeline: list[int] = []
+
+    for access_index, slot_id in enumerate(access_schedule, start=1):
+        slot = slot_by_id[slot_id]
+        state = states[slot_id]
+        query, truth_digest, truth_page_bytes_after_step = slot.canonical_steps[state.next_step_index]
+        state.next_step_index += 1
+
+        is_read = exp30._is_read_query(query)
+        served_from = "raw_backing"
+        current_format = "RAW"
+        current_page = state.backing_page
+
+        if _hot_copy_active(state):
+            served_from = "hot_window"
+            current_page = state.hot_page
+        elif _backing_is_compressed(state) and is_read:
+            served_from = "compressed_backing"
+            current_format = state.backing_format
+            current_page = state.backing_page
+        elif not is_read and state.routed_format_name != "RAW":
+            materialize_outcome = _materialize_hot_copy(state)
+            _record_costs(state, materialize_outcome)
+            cumulative_bytes += materialize_outcome.bytes_touched_proxy
+            cumulative_metadata += materialize_outcome.metadata_access_bytes_proxy
+            cumulative_decode += materialize_outcome.decode_work_proxy
+            cumulative_write_amp += materialize_outcome.write_amplification_proxy
+            if _hot_copy_active(state):
+                served_from = "hot_window"
+                current_page = state.hot_page
+            else:
+                current_page = state.backing_page
+
+        if is_read:
+            total_reads += 1
+            state.read_total += 1
+            execution = exp29.exp23._execute_read(current_format, current_page, query)
+            correct = execution.result_digest == truth_digest
+            if correct:
+                read_correct += 1
+                state.read_correct += 1
+            bytes_touched = execution.bytes_touched_proxy
+            metadata_bytes = execution.metadata_access_bytes_proxy
+            decode_work = execution.decode_work_proxy
+            write_amp = 0
+            if served_from == "compressed_backing":
+                state.compressed_access_count += 1
+            elif served_from == "hot_window":
+                state.hot_access_count += 1
+                state.current_hot_streak_length += 1
+        else:
+            total_writes += 1
+            state.write_total += 1
+            preview, execution, _path = exp29.exp23._execute_actual_update(current_format, current_page, query)
+            correct = execution.result_digest == truth_digest and preview.updated_page_bytes == truth_page_bytes_after_step
+            if correct:
+                write_correct += 1
+                state.write_correct += 1
+            bytes_touched = execution.bytes_touched_proxy
+            metadata_bytes = execution.metadata_access_bytes_proxy
+            decode_work = execution.decode_work_proxy
+            write_amp = execution.write_amplification_proxy
+            if served_from == "compressed_backing":
+                state.compressed_access_count += 1
+                state.compressed_write_count += 1
+            elif served_from == "hot_window":
+                state.hot_access_count += 1
+                state.hot_write_count += 1
+                state.hot_dirty = True
+                state.current_hot_streak_length += 1
+
+        state.last_access_tick = access_index
+        if served_from == "hot_window":
+            state.hot_last_access_tick = access_index
+        cumulative_bytes += bytes_touched
+        cumulative_metadata += metadata_bytes
+        cumulative_decode += decode_work
+        cumulative_write_amp += write_amp
+        state.cumulative_bytes_touched_proxy += bytes_touched
+        state.cumulative_metadata_access_bytes_proxy += metadata_bytes
+        state.cumulative_decode_work_proxy += decode_work
+        state.cumulative_write_amplification_proxy += write_amp
+
+        eviction_outcome = _enforce_hot_window_budget(
+            states,
+            hot_window_budget=hot_window_budget,
+            current_slot_id=slot_id,
+            access_index=access_index,
+        )
+        cumulative_bytes += eviction_outcome.bytes_touched_proxy
+        cumulative_metadata += eviction_outcome.metadata_access_bytes_proxy
+        cumulative_decode += eviction_outcome.decode_work_proxy
+        cumulative_write_amp += eviction_outcome.write_amplification_proxy
+
+        compressed_backing_page_timeline.append(sum(1 for item in states.values() if _backing_is_compressed(item)))
+        hot_window_page_timeline.append(sum(1 for item in states.values() if _hot_copy_active(item)))
+        compressed_backing_bytes_timeline.append(
+            sum(_backing_stored_size(item) for item in states.values() if _backing_is_compressed(item))
+        )
+        hot_window_bytes_timeline.append(sum(item.raw_size_bytes for item in states.values() if _hot_copy_active(item)))
+        resident_bytes_timeline.append(
+            sum(_backing_stored_size(item) for item in states.values())
+            + sum(item.raw_size_bytes for item in states.values() if _hot_copy_active(item))
+        )
+
+    slot_rows: list[WorkingSetSlotRow] = []
+    for slot in slots:
+        state = states[slot.slot_id]
+        _finalize_hot_streak(state)
+        exact_correct = state.read_correct == state.read_total and state.write_correct == state.write_total
+        hot_total_accesses = state.hot_access_count
+        slot_rows.append(
+            WorkingSetSlotRow(
+                pool_name=pool_name,
+                model_name=BACKING_WORKING_SET_MODEL,
+                stack_name=stack_name,
+                slot_id=slot.slot_id,
+                page_id=slot.fixture.page_id,
+                probe_family_label=slot.probe_family_label,
+                source_kind=slot.fixture.source_kind,
+                profile_label=slot.fixture.profile_label,
+                pattern_label=slot.pattern_label,
+                routed_family_label=state.routed_family_label,
+                routed_format_name=state.routed_format_name,
+                target_operation_count=slot.target_operation_count,
+                exact_correct=exact_correct,
+                compressed_access_count=state.compressed_access_count,
+                compressed_write_count=state.compressed_write_count,
+                hot_access_count=hot_total_accesses,
+                hot_write_count=state.hot_write_count,
+                fraction_accesses_served_while_compressed=_round_fraction(
+                    state.compressed_access_count,
+                    slot.target_operation_count,
+                ),
+                fraction_accesses_served_from_hot_window=_round_fraction(
+                    hot_total_accesses,
+                    slot.target_operation_count,
+                ),
+                hot_materialization_count=state.hot_materialization_count,
+                hot_materialization_rejection_count=state.hot_materialization_rejection_count,
+                admission_success_rate=_round_fraction(
+                    state.hot_materialization_count,
+                    max(state.hot_materialization_count + state.hot_materialization_rejection_count, 1),
+                ),
+                demotion_attempt_count=state.demotion_attempt_count,
+                successful_demotion_recompress_count=state.successful_demotion_recompress_count,
+                recompress_success_rate=_round_fraction(
+                    state.successful_demotion_recompress_count,
+                    max(state.demotion_attempt_count, 1),
+                ),
+                controller_eviction_count=state.controller_eviction_count,
+                format_promotion_count=state.format_promotion_count,
+                raw_transition_count=state.raw_transition_count,
+                average_hot_window_streak_length=_average(state.hot_streak_lengths),
+                longest_hot_window_streak=max(state.hot_streak_lengths, default=0),
+                first_controller_eviction_access=state.first_controller_eviction_access,
+                first_format_promotion_access=state.first_format_promotion_access,
+                final_backing_format_name=state.backing_format if _backing_is_compressed(state) else "RAW",
+                hot_copy_active_at_end=_hot_copy_active(state),
+                cumulative_bytes_touched_proxy=state.cumulative_bytes_touched_proxy,
+                cumulative_metadata_access_bytes_proxy=state.cumulative_metadata_access_bytes_proxy,
+                cumulative_decode_work_proxy=state.cumulative_decode_work_proxy,
+                cumulative_write_amplification_proxy=state.cumulative_write_amplification_proxy,
+                note=(
+                    "Compressed backing stayed exact and the hot working set handled mutations."
+                    if exact_correct
+                    else "Backing-working-set path lost exactness and needs investigation."
+                ),
+            )
+        )
+
+    average_compressed_backing_page_count = _average(compressed_backing_page_timeline)
+    average_compressed_backing_fraction = round(
+        sum(compressed_backing_page_timeline) / max(len(compressed_backing_page_timeline) * len(slots), 1),
+        3,
+    )
+    average_hot_window_page_count = _average(hot_window_page_timeline)
+    average_hot_window_page_fraction = round(
+        sum(hot_window_page_timeline) / max(len(hot_window_page_timeline) * len(slots), 1),
+        3,
+    )
+    average_total_resident_bytes = _average(resident_bytes_timeline)
+    effective_capacity_multiplier = round(raw_pool_bytes / max(average_total_resident_bytes, 1), 3)
+    average_compressed_backing_accesses_per_page = _average(
+        [row.compressed_access_count for row in slot_rows]
+    )
+    average_useful_resident_accesses_per_page = _average(
+        [row.compressed_access_count + row.hot_access_count for row in slot_rows]
+    )
+    average_useful_resident_page_fraction = min(
+        1.0,
+        round(average_compressed_backing_fraction + average_hot_window_page_fraction, 3),
+    )
+    average_hot_window_streak_length = _average(
+        [row.average_hot_window_streak_length for row in slot_rows if row.average_hot_window_streak_length > 0]
+    )
+    read_correct_fraction = _round_fraction(read_correct, max(total_reads, 1))
+    write_correct_fraction = _round_fraction(write_correct, max(total_writes, 1))
+    exact_correct = read_correct_fraction == 1.0 and write_correct_fraction == 1.0
+    long_enough_to_matter, support_label = _workload_support_label(
+        exact_correct=exact_correct,
+        effective_capacity_multiplier=effective_capacity_multiplier,
+        average_useful_compressed_lifetime_per_page=average_useful_resident_accesses_per_page,
+        average_compressed_page_fraction_over_time=average_useful_resident_page_fraction,
+    )
+    summary_row = WorkingSetSummaryRow(
+        pool_name=pool_name,
+        model_name=BACKING_WORKING_SET_MODEL,
+        stack_name=stack_name,
+        page_slot_count=len(slots),
+        compressed_slot_budget_reference=compressed_slot_budget_reference,
+        hot_window_budget=hot_window_budget,
+        global_access_count=len(access_schedule),
+        total_reads=total_reads,
+        total_writes=total_writes,
+        read_correct_fraction=read_correct_fraction,
+        write_correct_fraction=write_correct_fraction,
+        exact_correct=exact_correct,
+        average_compressed_backing_page_count_over_time=average_compressed_backing_page_count,
+        average_compressed_backing_fraction_over_time=average_compressed_backing_fraction,
+        compressed_backing_page_count_timeline_rle=_timeline_rle(compressed_backing_page_timeline),
+        average_hot_window_page_count_over_time=average_hot_window_page_count,
+        average_hot_window_page_fraction_over_time=average_hot_window_page_fraction,
+        hot_window_page_count_timeline_rle=_timeline_rle(hot_window_page_timeline),
+        fraction_accesses_served_while_compressed=_round_fraction(
+            sum(row.compressed_access_count for row in slot_rows),
+            max(len(access_schedule), 1),
+        ),
+        fraction_accesses_served_from_hot_window=_round_fraction(
+            sum(row.hot_access_count for row in slot_rows),
+            max(len(access_schedule), 1),
+        ),
+        average_compressed_backing_accesses_per_page=average_compressed_backing_accesses_per_page,
+        average_hot_window_streak_length=average_hot_window_streak_length,
+        hot_materialization_count=sum(row.hot_materialization_count for row in slot_rows),
+        admission_rejection_count=sum(row.hot_materialization_rejection_count for row in slot_rows),
+        admission_rejection_rate=_round_fraction(
+            sum(row.hot_materialization_rejection_count for row in slot_rows),
+            max(
+                sum(row.hot_materialization_count for row in slot_rows)
+                + sum(row.hot_materialization_rejection_count for row in slot_rows),
+                1,
+            ),
+        ),
+        demotion_attempt_count=sum(row.demotion_attempt_count for row in slot_rows),
+        successful_demotion_recompress_count=sum(
+            row.successful_demotion_recompress_count for row in slot_rows
+        ),
+        recompress_success_rate=_round_fraction(
+            sum(row.successful_demotion_recompress_count for row in slot_rows),
+            max(sum(row.demotion_attempt_count for row in slot_rows), 1),
+        ),
+        controller_eviction_count=sum(row.controller_eviction_count for row in slot_rows),
+        controller_eviction_rate=_round_fraction(
+            sum(row.controller_eviction_count for row in slot_rows),
+            max(len(access_schedule), 1),
+        ),
+        format_promotion_count=sum(row.format_promotion_count for row in slot_rows),
+        format_promotion_rate=_round_fraction(
+            sum(row.format_promotion_count for row in slot_rows),
+            max(total_writes, 1),
+        ),
+        raw_transition_count=sum(row.raw_transition_count for row in slot_rows),
+        raw_transition_rate=_round_fraction(
+            sum(row.raw_transition_count for row in slot_rows),
+            max(len(access_schedule), 1),
+        ),
+        cumulative_bytes_touched_proxy=cumulative_bytes,
+        cumulative_metadata_access_bytes_proxy=cumulative_metadata,
+        cumulative_decode_work_proxy=cumulative_decode,
+        cumulative_write_amplification_proxy=cumulative_write_amp,
+        time_weighted_average_compressed_backing_bytes_resident=_average(compressed_backing_bytes_timeline),
+        time_weighted_average_total_bytes_resident=average_total_resident_bytes,
+        time_weighted_average_hot_window_bytes_resident=_average(hot_window_bytes_timeline),
+        effective_capacity_multiplier=effective_capacity_multiplier,
+        long_enough_to_matter=long_enough_to_matter,
+        supports_original_ram_idea=support_label,
+        ranking_within_pool=0,
+        note=f"{stack_name} backing-working-set summary.",
+    )
+    return slot_rows, summary_row
+
+
+def _load_exp42_byte_gain_baseline() -> dict[tuple[str, str], dict[str, str]]:
+    rows = read_csv(EXP42_POOL_SUMMARY_PATH)
+    return {
+        (row["pool_name"], row["stack_name"]): row
+        for row in rows
+        if row["policy_name"] == exp42.BYTE_GAIN_ADMISSION_V1
+    }
+
+
+def _validate_byte_gain_baseline(reproduced_rows: list[exp42.ControllerSummaryRow]) -> None:
+    stored_rows = _load_exp42_byte_gain_baseline()
+    required_fields = (
+        "effective_capacity_multiplier",
+        "fraction_accesses_served_while_compressed",
+        "controller_eviction_rate",
+        "format_promotion_rate",
+        "recompress_success_rate",
+    )
+    for row in reproduced_rows:
+        key = (row.pool_name, row.stack_name)
+        if key not in stored_rows:
+            raise ValueError(f"Missing Exp42 byte-gain baseline for {key}")
+        stored = stored_rows[key]
+        for field_name in required_fields:
+            reproduced_value = round(getattr(row, field_name), 3)
+            stored_value = _coerce_float(stored[field_name])
+            if reproduced_value != stored_value:
+                raise ValueError(
+                    f"Exp42 byte-gain drift for {key} field {field_name}: "
+                    f"{reproduced_value} != {stored_value}"
+                )
+
+
+def _build_comparison_rows(
+    baseline_rows: list[exp42.ControllerSummaryRow],
+    backing_rows: list[WorkingSetSummaryRow],
+) -> list[WorkingSetComparisonRow]:
+    baseline_by_key = {(row.pool_name, row.stack_name): row for row in baseline_rows}
+    backing_by_key = {(row.pool_name, row.stack_name): row for row in backing_rows}
+    rows: list[WorkingSetComparisonRow] = []
+    for spec in STRESS_SPECS:
+        baseline_guarded_v6 = baseline_by_key[(spec.pool_name, GUARDED_V6_STACK)]
+        baseline_guarded_v7 = baseline_by_key[(spec.pool_name, GUARDED_V7_STACK)]
+        backing_guarded_v6 = backing_by_key[(spec.pool_name, GUARDED_V6_STACK)]
+        backing_guarded_v7 = backing_by_key[(spec.pool_name, GUARDED_V7_STACK)]
+        if backing_guarded_v7.effective_capacity_multiplier > baseline_guarded_v7.effective_capacity_multiplier:
+            best_model = BACKING_WORKING_SET_MODEL
+        elif backing_guarded_v7.effective_capacity_multiplier < baseline_guarded_v7.effective_capacity_multiplier:
+            best_model = CURRENT_BYTE_GAIN_MODEL
+        else:
+            best_model = "tie"
+        rows.append(
+            WorkingSetComparisonRow(
+                pool_name=spec.pool_name,
+                baseline_guarded_v6_capacity_multiplier=baseline_guarded_v6.effective_capacity_multiplier,
+                baseline_guarded_v7_capacity_multiplier=baseline_guarded_v7.effective_capacity_multiplier,
+                backing_guarded_v6_capacity_multiplier=backing_guarded_v6.effective_capacity_multiplier,
+                backing_guarded_v7_capacity_multiplier=backing_guarded_v7.effective_capacity_multiplier,
+                backing_guarded_v7_minus_baseline_guarded_v7=round(
+                    backing_guarded_v7.effective_capacity_multiplier
+                    - baseline_guarded_v7.effective_capacity_multiplier,
+                    3,
+                ),
+                backing_guarded_v7_minus_backing_guarded_v6=round(
+                    backing_guarded_v7.effective_capacity_multiplier
+                    - backing_guarded_v6.effective_capacity_multiplier,
+                    3,
+                ),
+                baseline_guarded_v7_fraction_accesses_served_while_compressed=(
+                    baseline_guarded_v7.fraction_accesses_served_while_compressed
+                ),
+                backing_guarded_v7_fraction_accesses_served_while_compressed=(
+                    backing_guarded_v7.fraction_accesses_served_while_compressed
+                ),
+                backing_guarded_v7_fraction_accesses_served_from_hot_window=(
+                    backing_guarded_v7.fraction_accesses_served_from_hot_window
+                ),
+                baseline_guarded_v7_controller_eviction_rate=baseline_guarded_v7.controller_eviction_rate,
+                backing_guarded_v7_controller_eviction_rate=backing_guarded_v7.controller_eviction_rate,
+                baseline_guarded_v7_bytes_touched_proxy=baseline_guarded_v7.cumulative_bytes_touched_proxy,
+                backing_guarded_v7_bytes_touched_proxy=backing_guarded_v7.cumulative_bytes_touched_proxy,
+                best_guarded_v7_model=best_model,
+                note="Compare Exp42 byte-gain controller versus the Exp43 backing-working-set model.",
+            )
+        )
+    return rows
+
+
+def _build_candidate_rows(
+    backing_rows: list[WorkingSetSummaryRow],
+    comparison_rows: list[WorkingSetComparisonRow],
+) -> list[WorkingSetCandidateRow]:
+    guarded_rows = [row for row in backing_rows if row.stack_name == GUARDED_V7_STACK]
+    exact_correct_all = all(row.exact_correct for row in guarded_rows)
+    promotion_free_all = all(row.format_promotion_count == 0 for row in guarded_rows)
+    beat_baseline_count = sum(
+        1 for row in comparison_rows if row.backing_guarded_v7_minus_baseline_guarded_v7 >= 0.010
+    )
+    same_policy_positive_count = sum(
+        1 for row in comparison_rows if row.backing_guarded_v7_minus_backing_guarded_v6 > 0.0
+    )
+    min_delta_vs_baseline = min(row.backing_guarded_v7_minus_baseline_guarded_v7 for row in comparison_rows)
+    max_delta_vs_baseline = max(row.backing_guarded_v7_minus_baseline_guarded_v7 for row in comparison_rows)
+    min_same_policy_delta = min(row.backing_guarded_v7_minus_backing_guarded_v6 for row in comparison_rows)
+    max_same_policy_delta = max(row.backing_guarded_v7_minus_backing_guarded_v6 for row in comparison_rows)
+
+    if (
+        exact_correct_all
+        and promotion_free_all
+        and beat_baseline_count >= 2
+        and min_delta_vs_baseline >= 0.0
+    ):
+        verdict = "winner"
+        note = (
+            "The deployment-model pivot recovered a real RAM-relief gain over the current byte-gain controller."
+        )
+    elif exact_correct_all and promotion_free_all and max_delta_vs_baseline > 0.0:
+        verdict = "partial_progress"
+        note = "The new model improved some pools, but not strongly enough to count as the clear new controller baseline."
+    else:
+        verdict = "not_kept"
+        note = (
+            "The backing-working-set model stayed exact, but it did not deliver a strong enough RAM-relief gain "
+            "under the current architecture."
+        )
+
+    return [
+        WorkingSetCandidateRow(
+            model_name=BACKING_WORKING_SET_MODEL,
+            exact_correct_all_pools=exact_correct_all,
+            promotion_free_all_pools=promotion_free_all,
+            pool_count_beating_baseline_by_point_zero_one=beat_baseline_count,
+            pool_count_same_policy_positive=same_policy_positive_count,
+            min_guarded_v7_delta_vs_baseline=min_delta_vs_baseline,
+            max_guarded_v7_delta_vs_baseline=max_delta_vs_baseline,
+            min_same_policy_guarded_v7_minus_guarded_v6=min_same_policy_delta,
+            max_same_policy_guarded_v7_minus_guarded_v6=max_same_policy_delta,
+            verdict=verdict,
+            note=note,
+        )
+    ]
+
+
+def _build_failure_rows(slot_rows: list[WorkingSetSlotRow]) -> list[WorkingSetFailureModeRow]:
+    rows: list[WorkingSetFailureModeRow] = []
+    for row in slot_rows:
+        if row.format_promotion_count > 0:
+            rows.append(
+                WorkingSetFailureModeRow(
+                    pool_name=row.pool_name,
+                    model_name=row.model_name,
+                    stack_name=row.stack_name,
+                    slot_id=row.slot_id,
+                    page_id=row.page_id,
+                    source_kind=row.source_kind,
+                    profile_label=row.profile_label,
+                    pattern_label=row.pattern_label,
+                    failure_kind="backing_demotion_promotion",
+                    failure_count=row.format_promotion_count,
+                    first_failure_access=row.first_format_promotion_access,
+                    routed_format_name=row.routed_format_name,
+                    note="A dirty hot copy could not recompress back into the routed backing format.",
+                )
+            )
+        if row.controller_eviction_count >= 3 and row.average_hot_window_streak_length < 6.0:
+            rows.append(
+                WorkingSetFailureModeRow(
+                    pool_name=row.pool_name,
+                    model_name=row.model_name,
+                    stack_name=row.stack_name,
+                    slot_id=row.slot_id,
+                    page_id=row.page_id,
+                    source_kind=row.source_kind,
+                    profile_label=row.profile_label,
+                    pattern_label=row.pattern_label,
+                    failure_kind="hot_window_eviction_thrash",
+                    failure_count=row.controller_eviction_count,
+                    first_failure_access=row.first_controller_eviction_access,
+                    routed_format_name=row.routed_format_name,
+                    note="The hot working set demoted the slot repeatedly before it built enough useful raw lifetime.",
+                )
+            )
+        if row.demotion_attempt_count > 0 and row.successful_demotion_recompress_count == 0:
+            rows.append(
+                WorkingSetFailureModeRow(
+                    pool_name=row.pool_name,
+                    model_name=row.model_name,
+                    stack_name=row.stack_name,
+                    slot_id=row.slot_id,
+                    page_id=row.page_id,
+                    source_kind=row.source_kind,
+                    profile_label=row.profile_label,
+                    pattern_label=row.pattern_label,
+                    failure_kind="dirty_demotion_never_recovers",
+                    failure_count=row.demotion_attempt_count,
+                    first_failure_access=row.first_controller_eviction_access or row.first_format_promotion_access,
+                    routed_format_name=row.routed_format_name,
+                    note="Every dirty demotion fell back to RAW instead of recovering compressed backing.",
+                )
+            )
+    return sorted(
+        rows,
+        key=lambda row: (
+            row.pool_name,
+            row.stack_name,
+            row.failure_kind,
+            row.first_failure_access,
+            row.slot_id,
+        ),
+    )
+
+
+def run_backing_compressed_working_set_v1(
+    runs: list[str | Path],
+) -> tuple[
+    list[exp42.ControllerSummaryRow],
+    list[WorkingSetSlotRow],
+    list[WorkingSetSummaryRow],
+    list[WorkingSetComparisonRow],
+    list[WorkingSetCandidateRow],
+    list[WorkingSetFailureModeRow],
+]:
+    fixtures, guarded_predictions = exp28._load_validation_inputs(runs)
+    pools, schedules, spec_by_name = exp30._build_pool_slots(fixtures)
+    baseline_summary_rows: list[exp42.ControllerSummaryRow] = []
+    backing_slot_rows: list[WorkingSetSlotRow] = []
+    backing_summary_rows: list[WorkingSetSummaryRow] = []
+
+    byte_gain_policy = exp42.POLICY_BY_NAME[exp42.BYTE_GAIN_ADMISSION_V1]
+
+    for pool_name, slots in sorted(pools.items()):
+        spec = spec_by_name[pool_name]
+        access_schedule = schedules[pool_name]
+        hot_window_budget = _derive_hot_window_budget(spec.compressed_slot_budget)
+        for stack_name in STACK_NAMES:
+            _decision_rows, _baseline_slot_rows, baseline_summary = exp42._simulate_pool(
+                pool_name=pool_name,
+                policy=byte_gain_policy,
+                stack_name=stack_name,
+                slots=slots,
+                access_schedule=access_schedule,
+                compressed_slot_budget=spec.compressed_slot_budget,
+                guarded_predictions=guarded_predictions,
+            )
+            baseline_summary_rows.append(baseline_summary)
+            pool_slot_rows, summary_row = _simulate_backing_pool(
+                pool_name=pool_name,
+                stack_name=stack_name,
+                slots=slots,
+                access_schedule=access_schedule,
+                hot_window_budget=hot_window_budget,
+                compressed_slot_budget_reference=spec.compressed_slot_budget,
+                guarded_predictions=guarded_predictions,
+            )
+            backing_slot_rows.extend(pool_slot_rows)
+            backing_summary_rows.append(summary_row)
+
+    _validate_byte_gain_baseline(baseline_summary_rows)
+
+    grouped: defaultdict[str, list[WorkingSetSummaryRow]] = defaultdict(list)
+    for row in backing_summary_rows:
+        grouped[row.pool_name].append(row)
+    for pool_rows in grouped.values():
+        ordered = sorted(
+            pool_rows,
+            key=lambda row: (
+                -int(row.long_enough_to_matter),
+                -row.effective_capacity_multiplier,
+                -row.fraction_accesses_served_while_compressed,
+                row.format_promotion_rate,
+                -row.recompress_success_rate,
+            ),
+        )
+        for rank, row in enumerate(ordered, start=1):
+            row.ranking_within_pool = rank
+
+    comparison_rows = _build_comparison_rows(baseline_summary_rows, backing_summary_rows)
+    candidate_rows = _build_candidate_rows(backing_summary_rows, comparison_rows)
+    failure_rows = _build_failure_rows(backing_slot_rows)
+    return (
+        baseline_summary_rows,
+        backing_slot_rows,
+        backing_summary_rows,
+        comparison_rows,
+        candidate_rows,
+        failure_rows,
+    )
+
+
+def _plain_language_summary(
+    backing_rows: list[WorkingSetSummaryRow],
+    comparison_rows: list[WorkingSetComparisonRow],
+    candidate_rows: list[WorkingSetCandidateRow],
+) -> tuple[list[str], str]:
+    verdict = candidate_rows[0].verdict
+    if verdict == "winner":
+        progress_label = "strong narrow progress"
+    else:
+        progress_label = "partial progress"
+
+    by_key = {(row.pool_name, row.stack_name): row for row in backing_rows}
+    smallest_pool = STRESS_SPECS[0].pool_name
+    largest_pool = STRESS_SPECS[-1].pool_name
+    smallest_comparison = next(row for row in comparison_rows if row.pool_name == smallest_pool)
+    largest_comparison = next(row for row in comparison_rows if row.pool_name == largest_pool)
+    guarded_small = by_key[(smallest_pool, GUARDED_V7_STACK)]
+    guarded_large = by_key[(largest_pool, GUARDED_V7_STACK)]
+
+    lines = [
+        "## Plain-Language Summary",
+        (
+            "1. Did the backing-compressed working-set model recover real RAM relief? "
+            + (
+                "Yes. Keeping compressed backing alive and only promoting a small hot RAW window recovered a real gain over the byte-gain controller."
+                if verdict == "winner"
+                else "Only partly. The deployment-model pivot changed the system behavior, but it still did not produce a strong enough RAM-relief win."
+            )
+        ),
+        f"2. Progress level: {progress_label}.",
+        (
+            f"3. What worked in simple words? `{GUARDED_V7_STACK}` stayed exact in the new model, reached "
+            f"`{guarded_small.effective_capacity_multiplier}x` on `{smallest_pool}`, and reached "
+            f"`{guarded_large.effective_capacity_multiplier}x` on `{largest_pool}` while keeping compressed backing resident."
+        ),
+        (
+            "4. Why does this matter? The page no longer has to lose all compressed value when it leaves the small hot RAW window; "
+            "the backing format stays in place and only the working copy gets demoted."
+        ),
+        (
+            "5. What is still broken? "
+            + (
+                f"Even in the new model, spill16 still only beat spill14 by `{largest_comparison.backing_guarded_v7_minus_backing_guarded_v6:+.3f}x` "
+                f"to `{smallest_comparison.backing_guarded_v7_minus_backing_guarded_v6:+.3f}x`, so the newer stack is not yet a clean same-model winner."
+                if candidate_rows[0].pool_count_same_policy_positive == 0
+                else "The deployment pivot improved RAM relief, but spill16-vs-spill14 separation is still narrower than we want."
+            )
+        ),
+        "",
+    ]
+    return lines, progress_label
+
+
+def _build_report_text(
+    baseline_rows: list[exp42.ControllerSummaryRow],
+    backing_rows: list[WorkingSetSummaryRow],
+    comparison_rows: list[WorkingSetComparisonRow],
+    candidate_rows: list[WorkingSetCandidateRow],
+    failure_rows: list[WorkingSetFailureModeRow],
+) -> str:
+    summary_lines, _progress_label = _plain_language_summary(backing_rows, comparison_rows, candidate_rows)
+    guarded_failures = [row for row in failure_rows if row.stack_name == GUARDED_V7_STACK]
+    lines = [f"# Experiment 43 Report — {REPORT_DATE}", ""]
+    lines.extend(summary_lines)
+    lines.extend(
+        [
+            "## Hypothesis",
+            (
+                "If the current deployment model is the real blocker, then keeping compressible pages in compressed backing state and "
+                "using only a small bounded RAW hot window for mutated working copies should preserve more live compressed residency "
+                "than the Exp42 byte-gain controller, without losing exactness."
+            ),
+            "",
+            "## Design",
+            "- Keep taxonomy unchanged.",
+            "- Keep selector routing fixed.",
+            "- Keep `STRUCTURED_DELTA_V3_SLOT8` fixed.",
+            "- Keep `IRREGULAR_LINE_V6_SPILL16` fixed.",
+            "- Reuse the Exp30 long pools and schedules unchanged.",
+            "- Reproduce the Exp42 `BYTE_GAIN_ADMISSION_V1` baseline exactly before judging the new model.",
+            "- Start compressible pages in compressed backing state instead of starting every page in RAW controller state.",
+            "- Let direct reads use compressed backing when possible.",
+            "- On writes to routed non-RAW pages, materialize a RAW hot working copy in a small bounded hot window.",
+            "- When the hot window is full, demote the least-recently-used hot copy back into compressed backing if possible; otherwise fall back to RAW backing.",
+            "",
+            "## Model budgets",
+        ]
+    )
+    for spec in STRESS_SPECS:
+        hot_window_budget = _derive_hot_window_budget(spec.compressed_slot_budget)
+        lines.append(
+            f"- `{spec.pool_name}`: reuse Exp30 slot budget `{spec.compressed_slot_budget}` and derive hot window budget `{hot_window_budget}`."
+        )
+
+    lines.extend(
+        [
+            "",
+            "## Metrics",
+            "- exact read and write correctness",
+            "- effective capacity multiplier",
+            "- time-weighted compressed-backing bytes resident",
+            "- time-weighted total resident bytes",
+            "- fraction accesses served while compressed",
+            "- fraction accesses served from the hot window",
+            "- demotion recompress success rate",
+            "- controller eviction rate",
+            "- format promotion rate",
+            "- bytes touched proxy",
+            "- write amplification proxy",
+            "",
+            "## Pool comparison for guarded spill16",
+        ]
+    )
+    for comparison in comparison_rows:
+        lines.append(
+            f"- `{comparison.pool_name}`: Exp42 byte-gain `{comparison.baseline_guarded_v7_capacity_multiplier}x` vs "
+            f"backing-working-set `{comparison.backing_guarded_v7_capacity_multiplier}x` "
+            f"(`{comparison.backing_guarded_v7_minus_baseline_guarded_v7:+.3f}x`), same-model spill16 minus spill14 "
+            f"`{comparison.backing_guarded_v7_minus_backing_guarded_v6:+.3f}x`."
+        )
+
+    lines.extend(["", "## What changed versus the byte-gain controller"])
+    for comparison in comparison_rows:
+        lines.append(
+            f"- `{comparison.pool_name}`: direct compressed-hit fraction moved from `{comparison.baseline_guarded_v7_fraction_accesses_served_while_compressed}` "
+            f"to `{comparison.backing_guarded_v7_fraction_accesses_served_while_compressed}`, while the hot window served "
+            f"`{comparison.backing_guarded_v7_fraction_accesses_served_from_hot_window}` of accesses."
+        )
+        lines.append(
+            f"- `{comparison.pool_name}`: eviction pressure moved from byte-gain controller rate `{comparison.baseline_guarded_v7_controller_eviction_rate}` "
+            f"to hot-window demotion rate `{comparison.backing_guarded_v7_controller_eviction_rate}`."
+        )
+
+    lines.extend(["", "## Observed limits or regressions"])
+    for failure in guarded_failures[:6]:
+        lines.append(
+            f"- `{failure.pool_name}` / `{failure.page_id}`: `{failure.failure_kind}` first appeared at access `{failure.first_failure_access}`."
+        )
+    if not guarded_failures:
+        lines.append("- No new guarded spill16 failure mode appeared in the backing-working-set model.")
+
+    lines.extend(
+        [
+            "",
+            "## Conservative Conclusion",
+            (
+                "The deployment-model pivot recovered a real RAM-relief gain and is the new main controller path."
+                if candidate_rows[0].verdict == "winner"
+                else "The deployment-model pivot is more honest than another controller tweak, but it still did not produce a strong enough RAM-relief win under the current architecture."
+            ),
+            (
+                f"The new model kept compressible pages in compressed backing and only paid RAW duplication inside a bounded hot window, "
+                f"so it changed the memory picture in a real architectural way instead of another local admission trick."
+            ),
+            "",
+            "**What did we learn that changes the next experiment?**",
+            (
+                "A stronger result came from changing the deployment model, not from another controller-local heuristic."
+                if candidate_rows[0].verdict == "winner"
+                else "If even compressed backing plus a bounded hot window is still too weak, the next serious direction should move to an operator-aware path such as Tier B fused decode+op rather than more controller management."
+            ),
+        ]
+    )
+    return "\n".join(lines) + "\n"
+
+
+def _build_readme_text() -> str:
+    return "\n".join(
+        [
+            "# Exp43 Backing Compressed Working Set V1",
+            "",
+            "## Goal",
+            "Test whether a deployment-model pivot, compressed backing plus a small bounded RAW hot window, recovers more real RAM relief than the Exp42 byte-gain controller.",
+            "",
+            "## Scope",
+            "- exact-only",
+            "- fixed selector routing",
+            "- fixed page families",
+            "- no new page format",
+            "- no learned model",
+            "",
+            "## How To Run",
+            "- `make backing-compressed-working-set-v1`",
+            "- `make test`",
+            "- `make realworld`",
+            "- `make residency-policy`",
+            "- `make lint`",
+            "",
+            "## Metrics",
+            "- exact correctness",
+            "- effective capacity multiplier",
+            "- compressed-backing residency",
+            "- hot-window occupancy",
+            "- recompress success rate",
+            "- bytes touched proxy",
+            "- write amplification proxy",
+            "",
+            "## Failure modes",
+            "- dirty hot copies still fail to recover compressed backing",
+            "- hot-window churn erases the RAM-relief gain",
+            "- spill14 and spill16 remain operationally equivalent under the new model",
+            "",
+            "## Exit criteria",
+            "- strong success: guarded spill16 beats the Exp42 byte-gain baseline by at least `+0.010x` in at least 2 of 3 pools with no negative pool",
+            "- failure: exactness holds but RAM relief still does not improve enough to matter",
+        ]
+    ) + "\n"
+
+
+def _build_decisions_text(candidate_rows: list[WorkingSetCandidateRow]) -> str:
+    candidate = candidate_rows[0]
+    lines = [
+        "# Decisions",
+        "",
+        f"- {REPORT_DATE}: Treat Exp41 as the end of the controller-local retry line and pivot to a deployment-model study.",
+        f"- {REPORT_DATE}: Keep the Exp29 winner stack fixed and change only the controller/stack interface.",
+        f"- {REPORT_DATE}: Use compressed backing plus a bounded RAW hot window instead of dropping evicted pages straight back to RAW controller state.",
+    ]
+    if candidate.verdict == "winner":
+        lines.append(
+            f"- {REPORT_DATE}: Keep `{BACKING_WORKING_SET_MODEL}` as the new main RAM-relief baseline for the next experiment."
+        )
+    else:
+        lines.append(
+            f"- {REPORT_DATE}: `{BACKING_WORKING_SET_MODEL}` did not win strongly enough; if the next step changes direction again, it should move toward operator-aware work instead of more controller management."
+        )
+    return "\n".join(lines) + "\n"
+
+
+def _build_changelog_text(candidate_rows: list[WorkingSetCandidateRow]) -> str:
+    candidate = candidate_rows[0]
+    return "\n".join(
+        [
+            "# Changelog",
+            "",
+            f"- {REPORT_DATE}: added `benchmarks/realworld/backing_compressed_working_set_v1.py` for the compressed-backing plus hot-window deployment study.",
+            f"- {REPORT_DATE}: added `tests/test_backing_compressed_working_set_v1.py` for hot-copy materialization and demotion coverage.",
+            f"- {REPORT_DATE}: saved machine-readable outputs under `results/exp43_backing_compressed_working_set_v1/`.",
+            f"- {REPORT_DATE}: experiment verdict recorded as `{candidate.verdict}`.",
+        ]
+    ) + "\n"
+
+
+def write_reports(
+    baseline_rows: list[exp42.ControllerSummaryRow],
+    backing_rows: list[WorkingSetSummaryRow],
+    comparison_rows: list[WorkingSetComparisonRow],
+    candidate_rows: list[WorkingSetCandidateRow],
+    failure_rows: list[WorkingSetFailureModeRow],
+) -> None:
+    report_text = _build_report_text(
+        baseline_rows,
+        backing_rows,
+        comparison_rows,
+        candidate_rows,
+        failure_rows,
+    )
+    RESULTS_REPORT_PATH.write_text(report_text, encoding="utf-8")
+    EXPERIMENT_REPORT_PATH.write_text(report_text, encoding="utf-8")
+    (EXPERIMENT_DIR / "README.md").write_text(_build_readme_text(), encoding="utf-8")
+    (EXPERIMENT_DIR / "DECISIONS.md").write_text(_build_decisions_text(candidate_rows), encoding="utf-8")
+    (EXPERIMENT_DIR / "CHANGELOG.md").write_text(_build_changelog_text(candidate_rows), encoding="utf-8")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Run Exp43 backing-compressed working-set study.")
+    parser.add_argument(
+        "--run",
+        dest="runs",
+        action="append",
+        help="Real-world trace run directory or run id. Can be specified multiple times.",
+    )
+    args = parser.parse_args(argv)
+    runs = args.runs or list(DEFAULT_BROADER_RUNS)
+
+    (
+        baseline_rows,
+        slot_rows,
+        summary_rows,
+        comparison_rows,
+        candidate_rows,
+        failure_rows,
+    ) = run_backing_compressed_working_set_v1(runs)
+
+    EXP43_RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    EXPERIMENT_DIR.mkdir(parents=True, exist_ok=True)
+    write_json(
+        EXP43_RESULTS_DIR / "backing_compressed_working_set_v1_config.json",
+        {
+            "report_date": REPORT_DATE,
+            "runs": [str(run) for run in runs],
+            "baseline_model": CURRENT_BYTE_GAIN_MODEL,
+            "candidate_model": BACKING_WORKING_SET_MODEL,
+            "hot_window_budgets": {
+                spec.pool_name: _derive_hot_window_budget(spec.compressed_slot_budget)
+                for spec in STRESS_SPECS
+            },
+        },
+    )
+    write_csv(
+        EXP43_RESULTS_DIR / "backing_compressed_working_set_v1_byte_gain_baseline_summary.csv",
+        baseline_rows,
+        list(exp42.ControllerSummaryRow.__dataclass_fields__),
+    )
+    write_csv(
+        EXP43_RESULTS_DIR / "backing_compressed_working_set_v1_slot_rows.csv",
+        slot_rows,
+        list(WorkingSetSlotRow.__dataclass_fields__),
+    )
+    write_csv(
+        EXP43_RESULTS_DIR / "backing_compressed_working_set_v1_pool_summary.csv",
+        summary_rows,
+        list(WorkingSetSummaryRow.__dataclass_fields__),
+    )
+    write_csv(
+        EXP43_RESULTS_DIR / "backing_compressed_working_set_v1_model_comparison.csv",
+        comparison_rows,
+        list(WorkingSetComparisonRow.__dataclass_fields__),
+    )
+    write_csv(
+        EXP43_RESULTS_DIR / "backing_compressed_working_set_v1_candidate_summary.csv",
+        candidate_rows,
+        list(WorkingSetCandidateRow.__dataclass_fields__),
+    )
+    write_csv(
+        EXP43_RESULTS_DIR / "backing_compressed_working_set_v1_failure_modes.csv",
+        failure_rows,
+        list(WorkingSetFailureModeRow.__dataclass_fields__),
+    )
+    write_reports(baseline_rows, summary_rows, comparison_rows, candidate_rows, failure_rows)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,7 @@
+{
+  "reviewer_name": "Windows MSI rerun operator",
+  "rerun_date": "2026-03-28",
+  "environment_note": "Windows PowerShell on an MSI host with Python 3.13.5. WSL2 was unavailable, so validation used a non-admin user-local `make` shim in `C:\\Users\\Danish Khan\\AppData\\Local\\Microsoft\\WindowsApps`.",
+  "result": "MATCHED",
+  "notes": "After fixing the local `make` environment and two narrow cross-platform repo issues (POSIX path comparison in `test_literature_scorecard_v1.py` and LF-stable text/JSON output for the literature scorecard), all five manifest commands passed. This one Windows rerun reproduced the four expected `exp56` files and matched the accepted SHA256 values from Exp71."
+}

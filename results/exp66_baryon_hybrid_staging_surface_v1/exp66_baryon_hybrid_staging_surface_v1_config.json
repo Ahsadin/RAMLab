@@ -1,0 +1,19 @@
+{
+  "baryon_proxy": {
+    "adapter_kind": "proxy_adapter",
+    "commit_remap_bytes": 16,
+    "physical_slot_bytes": 256,
+    "proactive_commit_hit_threshold": 3,
+    "selective_commit_weight": 4,
+    "stage_entry_bytes": 24,
+    "stage_fraction": "1/4",
+    "sub_block_bytes": 256,
+    "writeback_hint_bytes": 4
+  },
+  "references": {
+    "exp55": "EXP55",
+    "exp64": "EXP64_CHUNK_LZ_512"
+  },
+  "report_date": "2026-03-28",
+  "surface": "unchanged_long_pools_plus_existing_mixed_operator_surface"
+}

@@ -1,0 +1,172 @@
+{
+  "requests": [
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9308101v1",
+      "request_id": "churn-0001"
+    },
+    {
+      "body": {
+        "limit": 20,
+        "query": "exact"
+      },
+      "method": "POST",
+      "path": "/search",
+      "request_id": "churn-search-a-0001"
+    },
+    {
+      "body": {
+        "limit": 20,
+        "query": "metadata"
+      },
+      "method": "POST",
+      "path": "/search",
+      "request_id": "churn-search-b-0001"
+    },
+    {
+      "body": {
+        "limit": 20,
+        "primary_category": "cs.IR",
+        "year_from": 1997,
+        "year_to": 1998
+      },
+      "method": "POST",
+      "path": "/filter",
+      "request_id": "churn-filter-0001"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9308102v1",
+      "request_id": "churn-0002"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9308103v1",
+      "request_id": "churn-0003"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9402104v1",
+      "request_id": "churn-0004"
+    },
+    {
+      "body": {
+        "limit": 20,
+        "query": "exact"
+      },
+      "method": "POST",
+      "path": "/search",
+      "request_id": "churn-search-a-0004"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9501105v1",
+      "request_id": "churn-0005"
+    },
+    {
+      "body": {
+        "limit": 20,
+        "query": "metadata"
+      },
+      "method": "POST",
+      "path": "/search",
+      "request_id": "churn-search-b-0005"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9501106v1",
+      "request_id": "churn-0006"
+    },
+    {
+      "body": {
+        "limit": 20,
+        "primary_category": "cs.IR",
+        "year_from": 1997,
+        "year_to": 1998
+      },
+      "method": "POST",
+      "path": "/filter",
+      "request_id": "churn-filter-0006"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9601207v1",
+      "request_id": "churn-0007"
+    },
+    {
+      "body": {
+        "limit": 20,
+        "query": "exact"
+      },
+      "method": "POST",
+      "path": "/search",
+      "request_id": "churn-search-a-0007"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9601208v1",
+      "request_id": "churn-0008"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9702209v1",
+      "request_id": "churn-0009"
+    },
+    {
+      "body": {
+        "limit": 20,
+        "query": "metadata"
+      },
+      "method": "POST",
+      "path": "/search",
+      "request_id": "churn-search-b-0009"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9702210v1",
+      "request_id": "churn-0010"
+    },
+    {
+      "body": {
+        "limit": 20,
+        "query": "exact"
+      },
+      "method": "POST",
+      "path": "/search",
+      "request_id": "churn-search-a-0010"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9803311v1",
+      "request_id": "churn-0011"
+    },
+    {
+      "body": {
+        "limit": 20,
+        "primary_category": "cs.IR",
+        "year_from": 1997,
+        "year_to": 1998
+      },
+      "method": "POST",
+      "path": "/filter",
+      "request_id": "churn-filter-0011"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9803312v1",
+      "request_id": "churn-0012"
+    }
+  ]
+}

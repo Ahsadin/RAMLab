@@ -1,0 +1,3 @@
+comparator_id,comparison_method,limitation_id,description,likely_impact_on_results
+LCP,runnable_adapter,lcp_metadata_cache_not_modeled,"The paper uses a small metadata cache to avoid many metadata accesses, but the Exp59 comparison still charges explicit metadata bytes on every compressed access instead of modeling that cache.",Conservative on LCP movement cost and read latency proxies.
+LCP,runnable_adapter,lcp_exception_slack_not_materialized,"The bounded Exp59 correction only fixes physical-page allocation rounding. It still does not materialize the extra free exception slots implied by allocation slack, so some writes repack earlier than the paper would allow.",Conservative on LCP write-path materialization pressure.

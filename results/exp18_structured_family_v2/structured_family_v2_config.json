@@ -1,0 +1,21 @@
+{
+  "guarded_selector_variant": "delta_route_repeat_guard_0_50",
+  "report_date": "2026-03-25",
+  "runs": [
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "stack_names": [
+    "RAW",
+    "STRUCTURED_DELTA_V1",
+    "STRUCTURED_DELTA_V2",
+    "IRREGULAR_LINE_V1",
+    "SPLIT_EXACT_V1",
+    "SPLIT_EXACT_V2",
+    "GUARDED_SELECTOR_SPLIT_V1",
+    "GUARDED_SELECTOR_SPLIT_V2"
+  ],
+  "target_trace_length": 128,
+  "target_update_count": 128
+}

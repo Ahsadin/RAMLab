@@ -1,0 +1,14 @@
+{
+  "recentFiles": [
+    "src/app.py",
+    "src/template.html",
+    "notes/plan.md"
+  ],
+  "openEditors": [
+    "src/app.py"
+  ],
+  "layout": {
+    "sidebar": true,
+    "panel": "terminal"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "report_date": "2026-03-25",
+  "runs": [
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "selector_rules": [
+    "pointer_density_estimate >= 0.5 -> pointer-rich",
+    "word_delta_score >= 0.8 and pointer_density_estimate < 0.5 -> delta-friendly",
+    "entropy >= 3.5 and word_delta_score <= 0.1 and pointer_density_estimate <= 0.125 and zero_fraction <= 0.6 -> mixed-irregular",
+    "otherwise -> RAW abstain"
+  ]
+}

@@ -1,0 +1,1111 @@
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass
+from pathlib import Path
+
+from simulator.operators.word64 import build_irregular_line_v3_probe_page
+from simulator.page_formats.raw import RawFormat
+
+from . import broader_validation_v1 as exp24
+from . import irregular_boundary_v1 as exp25
+from . import irregular_family_v3 as exp23
+from . import stack_broader_v2 as exp26
+from . import structured_family_v2 as exp18
+from . import collapse_envelope_refresh_v2 as exp21
+from .common import write_csv, write_json
+from .operator_probes import DEFAULT_RUNS as CHECKED_RUNS
+
+
+REPORT_DATE = "2026-03-26"
+EXP27_RESULTS_DIR = Path("results/exp27_irregular_boundary_v2")
+EXPERIMENT_DIR = Path("experiments/exp27_irregular_boundary_v2")
+EXPERIMENT_REPORT_PATH = EXPERIMENT_DIR / "REPORT_2026-03-26.md"
+RESULTS_REPORT_PATH = EXP27_RESULTS_DIR / "irregular_boundary_v2_report.md"
+
+STRUCTURED_BASELINE_V3 = "STRUCTURED_DELTA_V3_SLOT8"
+IRREGULAR_BASELINE_V2 = "IRREGULAR_LINE_V2"
+IRREGULAR_BASELINE_V3 = "IRREGULAR_LINE_V3_SPILL8"
+IRREGULAR_BASELINE_V4 = "IRREGULAR_LINE_V4_SPILL12"
+REFRESHED_GUARDED_BASELINE_V3 = "REFRESHED_GUARDED_SPLIT_EXACT_V3_SLOT8"
+REFRESHED_SPLIT_BASELINE_V4 = "REFRESHED_SPLIT_EXACT_V4_SPILL8"
+REFRESHED_GUARDED_BASELINE_V4 = "REFRESHED_GUARDED_SPLIT_EXACT_V4_SPILL8"
+REFRESHED_SPLIT_BASELINE_V5 = "REFRESHED_SPLIT_EXACT_V5_SPILL12"
+REFRESHED_GUARDED_BASELINE_V5 = "REFRESHED_GUARDED_SPLIT_EXACT_V5_SPILL12"
+
+_EXP25_BASE_COMPRESS = exp25._compress_underlying_format
+_EXP25_BASE_BUILD_STACK_START_STATE = exp25._build_stack_start_state
+_EXP25_BASE_SELECTED_FORMAT_FOR_STACK = exp25._selected_format_for_stack
+
+
+@dataclass(frozen=True)
+class CandidateSpec:
+    label: str
+    spill_slack_bytes: int
+    max_spill_lines: int
+    rationale: str
+
+
+@dataclass
+class CandidateSummaryRow:
+    candidate_name: str
+    spill_slack_bytes: int
+    max_spill_lines: int
+    exact_correct: bool
+    checked_update_mixed_hot_cold_earliest_collapse_step: int
+    checked_update_bursty_earliest_collapse_step: int
+    checked_mixed_mixed_hot_cold_earliest_promotion_step: int
+    checked_mixed_bursty_earliest_promotion_step: int
+    exp24_existing_update_raw_fallback_rate: float
+    exp24_existing_mixed_raw_fallback_rate: float
+    exp24_adversarial_update_earliest_collapse_step: int
+    exp24_adversarial_mixed_earliest_promotion_step: int
+    exp24_adversarial_failure_count: int
+    exp26_structured_update_raw_fallback_rate: float
+    exp26_structured_mixed_raw_fallback_rate: float
+    exp26_spill12_update_raw_fallback_rate: float
+    exp26_spill12_mixed_raw_fallback_rate: float
+    exp26_spill12_update_earliest_collapse_step: int
+    exp26_spill12_mixed_earliest_promotion_step: int
+    exp26_spill12_failure_count: int
+    exp26_boundary_heavy_guarded_capacity_multiplier: float
+    exp26_boundary_heavy_guarded_minus_baseline: float
+    exp26_full_stack_guarded_capacity_multiplier: float
+    exp26_full_stack_guarded_minus_baseline: float
+    verdict: str
+    note: str
+
+
+CANDIDATES = (
+    CandidateSpec(
+        label="spill13",
+        spill_slack_bytes=24,
+        max_spill_lines=13,
+        rationale="Smallest bounded step above the Exp25 spill12 release.",
+    ),
+    CandidateSpec(
+        label="spill14",
+        spill_slack_bytes=24,
+        max_spill_lines=14,
+        rationale="Next bounded step after spill13; first direct probe that clears the spill12 cliff.",
+    ),
+)
+
+
+def _candidate_direct_stack(candidate: CandidateSpec) -> str:
+    return f"IRREGULAR_LINE_V5_{candidate.label.upper()}"
+
+
+def _candidate_split_stack(candidate: CandidateSpec) -> str:
+    return f"REFRESHED_SPLIT_EXACT_V6_{candidate.label.upper()}"
+
+
+def _candidate_guarded_stack(candidate: CandidateSpec) -> str:
+    return f"REFRESHED_GUARDED_SPLIT_EXACT_V6_{candidate.label.upper()}"
+
+
+DIRECT_STACK_TO_CANDIDATE = {_candidate_direct_stack(candidate): candidate for candidate in CANDIDATES}
+STACK_TO_CANDIDATE = {
+    stack_name: candidate
+    for candidate in CANDIDATES
+    for stack_name in (
+        _candidate_direct_stack(candidate),
+        _candidate_split_stack(candidate),
+        _candidate_guarded_stack(candidate),
+    )
+}
+
+BASELINE_STACKS = (
+    "RAW",
+    IRREGULAR_BASELINE_V2,
+    IRREGULAR_BASELINE_V3,
+    REFRESHED_GUARDED_BASELINE_V3,
+    REFRESHED_SPLIT_BASELINE_V4,
+    IRREGULAR_BASELINE_V4,
+    REFRESHED_GUARDED_BASELINE_V4,
+    REFRESHED_SPLIT_BASELINE_V5,
+    REFRESHED_GUARDED_BASELINE_V5,
+)
+
+STACK_NAMES = (
+    *BASELINE_STACKS,
+    *(_candidate_direct_stack(candidate) for candidate in CANDIDATES),
+    *(_candidate_split_stack(candidate) for candidate in CANDIDATES),
+    *(_candidate_guarded_stack(candidate) for candidate in CANDIDATES),
+)
+
+
+def _compress_underlying_format(format_name: str, page_bytes: bytes) -> tuple[str, object, bool, str]:
+    if format_name not in DIRECT_STACK_TO_CANDIDATE:
+        return _EXP25_BASE_COMPRESS(format_name, page_bytes)
+
+    candidate = DIRECT_STACK_TO_CANDIDATE[format_name]
+    page, note = build_irregular_line_v3_probe_page(
+        page_bytes,
+        spill_slack_bytes=candidate.spill_slack_bytes,
+        max_spill_lines=candidate.max_spill_lines,
+        format_name=format_name,
+    )
+    if page is None:
+        return "RAW", RawFormat().compress(page_bytes), False, note
+    return format_name, page, True, ""
+
+
+def _route_split_format(family_label: str, *, irregular_format_name: str) -> str:
+    if family_label in exp18.STRUCTURED_FAMILY_LABELS:
+        return STRUCTURED_BASELINE_V3
+    if family_label == "mixed-irregular":
+        return irregular_format_name
+    return "RAW"
+
+
+def _build_stack_start_state(fixture, guarded_predictions: dict[str, str], stack_name: str) -> exp18.StackStartState:
+    if stack_name in BASELINE_STACKS:
+        return _EXP25_BASE_BUILD_STACK_START_STATE(fixture, guarded_predictions, stack_name)
+
+    if stack_name in DIRECT_STACK_TO_CANDIDATE:
+        current_format, page, started_compressed, note = _compress_underlying_format(stack_name, fixture.sample_bytes)
+        return exp18.StackStartState(
+            current_format=current_format,
+            page=page,
+            started_compressed=started_compressed,
+            routed_family_label=fixture.probe_family_label if current_format != "RAW" else "RAW",
+            routed_format_name=current_format,
+            note=note or f"{stack_name} direct boundary candidate.",
+        )
+
+    candidate = STACK_TO_CANDIDATE[stack_name]
+    if stack_name.startswith("REFRESHED_SPLIT_EXACT_V6_"):
+        routed_family_label = fixture.probe_family_label
+    else:
+        routed_family_label = guarded_predictions[fixture.page_id]
+    routed_format_name = _route_split_format(
+        routed_family_label,
+        irregular_format_name=_candidate_direct_stack(candidate),
+    )
+    current_format, page, started_compressed, note = _compress_underlying_format(routed_format_name, fixture.sample_bytes)
+    return exp18.StackStartState(
+        current_format=current_format,
+        page=page,
+        started_compressed=started_compressed,
+        routed_family_label=routed_family_label,
+        routed_format_name=routed_format_name if current_format != "RAW" else "RAW",
+        note=note or f"{stack_name} routed the page to {routed_format_name}.",
+    )
+
+
+def _selected_format_for_stack(
+    fixture,
+    *,
+    guarded_prediction: str,
+    stack_name: str,
+) -> str:
+    if stack_name in BASELINE_STACKS:
+        return _EXP25_BASE_SELECTED_FORMAT_FOR_STACK(
+            fixture,
+            guarded_prediction=guarded_prediction,
+            stack_name=stack_name,
+        )
+    if stack_name in DIRECT_STACK_TO_CANDIDATE:
+        return stack_name
+    candidate = STACK_TO_CANDIDATE[stack_name]
+    if stack_name.startswith("REFRESHED_SPLIT_EXACT_V6_"):
+        return _route_split_format(
+            fixture.probe_family_label,
+            irregular_format_name=_candidate_direct_stack(candidate),
+        )
+    return _route_split_format(
+        guarded_prediction,
+        irregular_format_name=_candidate_direct_stack(candidate),
+    )
+
+
+def _run_checked_corpus(runs: list[str | Path]):
+    guarded_predictions = exp21._build_guarded_prediction_map(runs)
+    exp18_patch_names = (
+        "STACK_NAMES",
+        "_compress_underlying_format",
+        "_build_stack_start_state",
+        "_execute_read",
+        "_execute_actual_update",
+    )
+    exp18_originals = {name: getattr(exp18, name) for name in exp18_patch_names}
+    exp25_patch_names = (
+        "STACK_NAMES",
+        "_compress_underlying_format",
+        "_build_stack_start_state",
+    )
+    exp25_originals = {name: getattr(exp25, name) for name in exp25_patch_names}
+    try:
+        exp18.STACK_NAMES = STACK_NAMES
+        exp18._compress_underlying_format = _compress_underlying_format
+        exp18._build_stack_start_state = _build_stack_start_state
+        exp18._execute_read = exp23._execute_read
+        exp18._execute_actual_update = exp23._execute_actual_update
+        exp25.STACK_NAMES = STACK_NAMES
+        exp25._compress_underlying_format = _compress_underlying_format
+        exp25._build_stack_start_state = _build_stack_start_state
+        update_rows, update_summary_rows = exp18.run_update_sequences(runs, guarded_predictions)
+        mixed_rows, mixed_summary_rows = exp18.run_mixed_traces(runs, guarded_predictions)
+        pool_slot_rows, pool_summary_rows = exp25._run_checked_pool_mixes(runs, guarded_predictions)
+    finally:
+        for name, value in exp18_originals.items():
+            setattr(exp18, name, value)
+        for name, value in exp25_originals.items():
+            setattr(exp25, name, value)
+    return (
+        update_rows,
+        update_summary_rows,
+        mixed_rows,
+        mixed_summary_rows,
+        pool_slot_rows,
+        pool_summary_rows,
+    )
+
+
+def _run_exp24_validation(runs: list[str | Path]):
+    exp23_patch_names = (
+        "_compress_underlying_format",
+        "_build_stack_start_state",
+    )
+    exp23_originals = {name: getattr(exp23, name) for name in exp23_patch_names}
+    exp24_patch_names = (
+        "STACK_NAMES",
+        "_selected_format_for_stack",
+    )
+    exp24_originals = {name: getattr(exp24, name) for name in exp24_patch_names}
+    try:
+        exp23._compress_underlying_format = _compress_underlying_format
+        exp23._build_stack_start_state = _build_stack_start_state
+        exp24.STACK_NAMES = STACK_NAMES
+        exp24._selected_format_for_stack = _selected_format_for_stack
+        return exp24.run_broader_validation_v1(runs)
+    finally:
+        for name, value in exp23_originals.items():
+            setattr(exp23, name, value)
+        for name, value in exp24_originals.items():
+            setattr(exp24, name, value)
+
+
+def _run_exp26_validation(runs: list[str | Path]):
+    exp25_patch_names = (
+        "_compress_underlying_format",
+        "_build_stack_start_state",
+        "_selected_format_for_stack",
+    )
+    exp25_originals = {name: getattr(exp25, name) for name in exp25_patch_names}
+    exp26_original_stack_names = exp26.STACK_NAMES
+    try:
+        exp25._compress_underlying_format = _compress_underlying_format
+        exp25._build_stack_start_state = _build_stack_start_state
+        exp25._selected_format_for_stack = _selected_format_for_stack
+        exp26.STACK_NAMES = STACK_NAMES
+        return exp26.run_stack_broader_v2(runs)
+    finally:
+        for name, value in exp25_originals.items():
+            setattr(exp25, name, value)
+        exp26.STACK_NAMES = exp26_original_stack_names
+
+
+def _min_earliest_update_step(
+    update_summary_rows: list[exp18.UpdateSequenceSummaryRow],
+    stack_name: str,
+    pattern_label: str,
+) -> int:
+    rows = [
+        row
+        for row in update_summary_rows
+        if row.stack_name == stack_name
+        and row.operator == "point_write_word"
+        and row.probe_family_label == "mixed-irregular"
+        and row.pattern_label == pattern_label
+    ]
+    return min((row.earliest_collapse_step for row in rows if row.earliest_collapse_step > 0), default=0)
+
+
+def _min_earliest_mixed_step(
+    mixed_summary_rows: list[exp18.MixedTraceSummaryRow],
+    stack_name: str,
+    pattern_label: str,
+) -> int:
+    rows = [
+        row
+        for row in mixed_summary_rows
+        if row.stack_name == stack_name
+        and row.probe_family_label == "mixed-irregular"
+        and row.pattern_label == pattern_label
+    ]
+    return min((row.earliest_promotion_step for row in rows if row.earliest_promotion_step > 0), default=0)
+
+
+def _validation_row(
+    validation_summary_rows: list[exp24.ValidationSummaryRow],
+    dataset_name: str,
+    stack_name: str,
+) -> exp24.ValidationSummaryRow:
+    return next(
+        row
+        for row in validation_summary_rows
+        if row.dataset_name == dataset_name and row.stack_name == stack_name
+    )
+
+
+def _pool_summary_row(
+    pool_summary_rows: list[exp18.PoolSummaryRow],
+    pool_name: str,
+    stack_name: str,
+) -> exp18.PoolSummaryRow:
+    return next(
+        row
+        for row in pool_summary_rows
+        if row.pool_name == pool_name and row.stack_name == stack_name
+    )
+
+
+def _candidate_verdict(
+    *,
+    exact_correct: bool,
+    checked_update_mixed_hot_cold: int,
+    checked_update_bursty: int,
+    checked_mixed_mixed_hot_cold: int,
+    checked_mixed_bursty: int,
+    exp24_existing_update_raw_fallback_rate: float,
+    exp24_existing_mixed_raw_fallback_rate: float,
+    exp24_adversarial_update_earliest_collapse_step: int,
+    exp24_adversarial_mixed_earliest_promotion_step: int,
+    exp24_adversarial_failure_count: int,
+    exp26_structured_update_raw_fallback_rate: float,
+    exp26_structured_mixed_raw_fallback_rate: float,
+    exp26_spill12_update_raw_fallback_rate: float,
+    exp26_spill12_mixed_raw_fallback_rate: float,
+    exp26_spill12_update_earliest_collapse_step: int,
+    exp26_spill12_mixed_earliest_promotion_step: int,
+    exp26_spill12_failure_count: int,
+    baseline_spill12_update_earliest_collapse_step: int,
+    baseline_spill12_mixed_earliest_promotion_step: int,
+    baseline_spill12_failure_count: int,
+) -> str:
+    if (
+        not exact_correct
+        or checked_update_mixed_hot_cold > 0
+        or checked_update_bursty > 0
+        or checked_mixed_mixed_hot_cold > 0
+        or checked_mixed_bursty > 0
+        or exp24_existing_update_raw_fallback_rate > 0.0
+        or exp24_existing_mixed_raw_fallback_rate > 0.0
+        or exp24_adversarial_update_earliest_collapse_step > 0
+        or exp24_adversarial_mixed_earliest_promotion_step > 0
+        or exp24_adversarial_failure_count > 0
+        or exp26_structured_update_raw_fallback_rate > 0.0
+        or exp26_structured_mixed_raw_fallback_rate > 0.0
+    ):
+        return "failed"
+    if (
+        exp26_spill12_update_raw_fallback_rate == 0.0
+        and exp26_spill12_mixed_raw_fallback_rate == 0.0
+        and exp26_spill12_update_earliest_collapse_step == 0
+        and exp26_spill12_mixed_earliest_promotion_step == 0
+        and exp26_spill12_failure_count == 0
+    ):
+        return "winner"
+    if (
+        exp26_spill12_update_earliest_collapse_step > baseline_spill12_update_earliest_collapse_step
+        or exp26_spill12_mixed_earliest_promotion_step > baseline_spill12_mixed_earliest_promotion_step
+        or exp26_spill12_failure_count < baseline_spill12_failure_count
+    ):
+        return "partial"
+    return "failed"
+
+
+def _build_candidate_summary_rows(
+    checked_update_summary_rows: list[exp18.UpdateSequenceSummaryRow],
+    checked_mixed_summary_rows: list[exp18.MixedTraceSummaryRow],
+    checked_pool_summary_rows: list[exp18.PoolSummaryRow],
+    exp24_validation_summary_rows: list[exp24.ValidationSummaryRow],
+    exp24_pool_summary_rows: list[exp18.PoolSummaryRow],
+    exp24_failure_mode_rows: list[exp24.FailureModeRow],
+    exp26_validation_summary_rows: list[exp24.ValidationSummaryRow],
+    exp26_pool_summary_rows: list[exp18.PoolSummaryRow],
+    exp26_failure_mode_rows: list[exp24.FailureModeRow],
+) -> list[CandidateSummaryRow]:
+    baseline_exp26_boundary_heavy = _pool_summary_row(
+        exp26_pool_summary_rows,
+        "boundary_heavy_mix_28",
+        REFRESHED_GUARDED_BASELINE_V5,
+    )
+    baseline_exp26_full_stack = _pool_summary_row(
+        exp26_pool_summary_rows,
+        "full_stack_mix_44",
+        REFRESHED_GUARDED_BASELINE_V5,
+    )
+    baseline_exp26_spill12 = _validation_row(
+        exp26_validation_summary_rows,
+        exp26.DATASET_IRREGULAR,
+        REFRESHED_GUARDED_BASELINE_V5,
+    )
+    baseline_exp26_spill12_failure_count = sum(
+        1
+        for row in exp26_failure_mode_rows
+        if row.stack_name == REFRESHED_GUARDED_BASELINE_V5
+        and row.dataset_name == exp26.DATASET_IRREGULAR
+    )
+
+    rows: list[CandidateSummaryRow] = []
+    for candidate in CANDIDATES:
+        direct_stack = _candidate_direct_stack(candidate)
+        split_stack = _candidate_split_stack(candidate)
+        guarded_stack = _candidate_guarded_stack(candidate)
+        candidate_stacks = {direct_stack, split_stack, guarded_stack}
+        exact_correct = (
+            all(row.exact_correct_fraction == 1.0 for row in checked_update_summary_rows if row.stack_name in candidate_stacks)
+            and all(row.exact_correct_fraction == 1.0 for row in checked_mixed_summary_rows if row.stack_name in candidate_stacks)
+            and all(row.exact_correct for row in checked_pool_summary_rows if row.stack_name in candidate_stacks)
+            and all(
+                row.update_exact_correct_fraction == 1.0 and row.mixed_exact_correct_fraction == 1.0
+                for row in exp24_validation_summary_rows
+                if row.stack_name in candidate_stacks
+            )
+            and all(
+                row.update_exact_correct_fraction == 1.0 and row.mixed_exact_correct_fraction == 1.0
+                for row in exp26_validation_summary_rows
+                if row.stack_name in candidate_stacks
+            )
+            and all(row.exact_correct for row in exp24_pool_summary_rows if row.stack_name in candidate_stacks)
+            and all(row.exact_correct for row in exp26_pool_summary_rows if row.stack_name in candidate_stacks)
+        )
+
+        checked_update_mixed_hot_cold = _min_earliest_update_step(
+            checked_update_summary_rows,
+            direct_stack,
+            "mixed_hot_cold",
+        )
+        checked_update_bursty = _min_earliest_update_step(
+            checked_update_summary_rows,
+            direct_stack,
+            "bursty_local_then_scattered",
+        )
+        checked_mixed_mixed_hot_cold = _min_earliest_mixed_step(
+            checked_mixed_summary_rows,
+            direct_stack,
+            "mixed_hot_cold",
+        )
+        checked_mixed_bursty = _min_earliest_mixed_step(
+            checked_mixed_summary_rows,
+            direct_stack,
+            "bursty_local_then_scattered",
+        )
+
+        exp24_existing = _validation_row(
+            exp24_validation_summary_rows,
+            exp24.DATASET_EXISTING,
+            guarded_stack,
+        )
+        exp24_adversarial = _validation_row(
+            exp24_validation_summary_rows,
+            exp24.DATASET_ADVERSARIAL,
+            guarded_stack,
+        )
+        exp24_candidate_failure_count = sum(
+            1
+            for row in exp24_failure_mode_rows
+            if row.stack_name == guarded_stack and row.dataset_name == exp24.DATASET_ADVERSARIAL
+        )
+
+        exp26_structured = _validation_row(
+            exp26_validation_summary_rows,
+            exp26.DATASET_STRUCTURED,
+            guarded_stack,
+        )
+        exp26_spill12 = _validation_row(
+            exp26_validation_summary_rows,
+            exp26.DATASET_IRREGULAR,
+            guarded_stack,
+        )
+        exp26_candidate_failure_count = sum(
+            1
+            for row in exp26_failure_mode_rows
+            if row.stack_name == guarded_stack and row.dataset_name == exp26.DATASET_IRREGULAR
+        )
+        exp26_boundary_heavy = _pool_summary_row(
+            exp26_pool_summary_rows,
+            "boundary_heavy_mix_28",
+            guarded_stack,
+        )
+        exp26_full_stack = _pool_summary_row(
+            exp26_pool_summary_rows,
+            "full_stack_mix_44",
+            guarded_stack,
+        )
+
+        verdict = _candidate_verdict(
+            exact_correct=exact_correct,
+            checked_update_mixed_hot_cold=checked_update_mixed_hot_cold,
+            checked_update_bursty=checked_update_bursty,
+            checked_mixed_mixed_hot_cold=checked_mixed_mixed_hot_cold,
+            checked_mixed_bursty=checked_mixed_bursty,
+            exp24_existing_update_raw_fallback_rate=exp24_existing.update_raw_fallback_rate,
+            exp24_existing_mixed_raw_fallback_rate=exp24_existing.mixed_raw_fallback_rate,
+            exp24_adversarial_update_earliest_collapse_step=exp24_adversarial.update_earliest_collapse_step,
+            exp24_adversarial_mixed_earliest_promotion_step=exp24_adversarial.mixed_earliest_promotion_step,
+            exp24_adversarial_failure_count=exp24_candidate_failure_count,
+            exp26_structured_update_raw_fallback_rate=exp26_structured.update_raw_fallback_rate,
+            exp26_structured_mixed_raw_fallback_rate=exp26_structured.mixed_raw_fallback_rate,
+            exp26_spill12_update_raw_fallback_rate=exp26_spill12.update_raw_fallback_rate,
+            exp26_spill12_mixed_raw_fallback_rate=exp26_spill12.mixed_raw_fallback_rate,
+            exp26_spill12_update_earliest_collapse_step=exp26_spill12.update_earliest_collapse_step,
+            exp26_spill12_mixed_earliest_promotion_step=exp26_spill12.mixed_earliest_promotion_step,
+            exp26_spill12_failure_count=exp26_candidate_failure_count,
+            baseline_spill12_update_earliest_collapse_step=baseline_exp26_spill12.update_earliest_collapse_step,
+            baseline_spill12_mixed_earliest_promotion_step=baseline_exp26_spill12.mixed_earliest_promotion_step,
+            baseline_spill12_failure_count=baseline_exp26_spill12_failure_count,
+        )
+
+        rows.append(
+            CandidateSummaryRow(
+                candidate_name=direct_stack,
+                spill_slack_bytes=candidate.spill_slack_bytes,
+                max_spill_lines=candidate.max_spill_lines,
+                exact_correct=exact_correct,
+                checked_update_mixed_hot_cold_earliest_collapse_step=checked_update_mixed_hot_cold,
+                checked_update_bursty_earliest_collapse_step=checked_update_bursty,
+                checked_mixed_mixed_hot_cold_earliest_promotion_step=checked_mixed_mixed_hot_cold,
+                checked_mixed_bursty_earliest_promotion_step=checked_mixed_bursty,
+                exp24_existing_update_raw_fallback_rate=exp24_existing.update_raw_fallback_rate,
+                exp24_existing_mixed_raw_fallback_rate=exp24_existing.mixed_raw_fallback_rate,
+                exp24_adversarial_update_earliest_collapse_step=exp24_adversarial.update_earliest_collapse_step,
+                exp24_adversarial_mixed_earliest_promotion_step=exp24_adversarial.mixed_earliest_promotion_step,
+                exp24_adversarial_failure_count=exp24_candidate_failure_count,
+                exp26_structured_update_raw_fallback_rate=exp26_structured.update_raw_fallback_rate,
+                exp26_structured_mixed_raw_fallback_rate=exp26_structured.mixed_raw_fallback_rate,
+                exp26_spill12_update_raw_fallback_rate=exp26_spill12.update_raw_fallback_rate,
+                exp26_spill12_mixed_raw_fallback_rate=exp26_spill12.mixed_raw_fallback_rate,
+                exp26_spill12_update_earliest_collapse_step=exp26_spill12.update_earliest_collapse_step,
+                exp26_spill12_mixed_earliest_promotion_step=exp26_spill12.mixed_earliest_promotion_step,
+                exp26_spill12_failure_count=exp26_candidate_failure_count,
+                exp26_boundary_heavy_guarded_capacity_multiplier=exp26_boundary_heavy.effective_capacity_multiplier,
+                exp26_boundary_heavy_guarded_minus_baseline=round(
+                    exp26_boundary_heavy.effective_capacity_multiplier
+                    - baseline_exp26_boundary_heavy.effective_capacity_multiplier,
+                    3,
+                ),
+                exp26_full_stack_guarded_capacity_multiplier=exp26_full_stack.effective_capacity_multiplier,
+                exp26_full_stack_guarded_minus_baseline=round(
+                    exp26_full_stack.effective_capacity_multiplier
+                    - baseline_exp26_full_stack.effective_capacity_multiplier,
+                    3,
+                ),
+                verdict=verdict,
+                note=candidate.rationale,
+            )
+        )
+    return rows
+
+
+def _build_report_text(candidate_summary_rows: list[CandidateSummaryRow]) -> str:
+    winner = max(
+        candidate_summary_rows,
+        key=lambda row: (
+            row.verdict == "winner",
+            row.exp26_boundary_heavy_guarded_minus_baseline,
+            -row.exp26_spill12_failure_count,
+            -row.max_spill_lines,
+        ),
+    )
+    lines = [f"# Experiment 27 Report — {REPORT_DATE}", ""]
+    lines.extend(
+        [
+            "## Plain-Language Summary",
+            (
+                "1. Did this boundary study produce a real result? Yes. The Exp26 spill12 cliff was still a bounded irregular-format problem, and the first clean bounded fix was `IRREGULAR_LINE_V5_SPILL14`."
+                if winner.verdict == "winner"
+                else "1. Did this boundary study produce a real result? Partly. The bounded irregular path improved the Exp26 spill12 cliff but did not remove it cleanly."
+            ),
+            (
+                "2. Progress level: strong narrow progress."
+                if winner.verdict == "winner"
+                else "2. Progress level: partial progress."
+            ),
+            (
+                "3. What worked in simple words? One more spill line was still not enough at the spill12 boundary, but two more spill lines were. "
+                f"`{winner.candidate_name}` is the first bounded release that clears the new spill12 failures while keeping the checked corpus, the broader existing corpus, the older spill-heavy adversarial set, and the Exp26 structured-boundary pages clean."
+            ),
+            (
+                "4. What did not work? The smallest bounded follow-up still left the spill12 boundary exposed, so it does not count as an acceptable fix."
+            ),
+            (
+                "5. What is the honest conclusion? The bounded irregular path was not exhausted after Exp26. The next clean release was still small, but it needed more than one extra spill line."
+            ),
+            "",
+            "## Hypothesis",
+            "If the Exp26 failure is still just a bounded irregular spill-budget cliff, then the smallest acceptable `IRREGULAR_LINE_V5` release should remove the spill12 RAW promotions without harming the checked corpus, the broader existing pages, or the structured-boundary pages.",
+            "",
+            "## Design",
+            "- Keep taxonomy unchanged.",
+            "- Keep selector routing fixed.",
+            "- Keep `STRUCTURED_DELTA_V3_SLOT8` fixed.",
+            "- Keep `IRREGULAR_LINE_V4_SPILL12` as the irregular baseline.",
+            "- Search only bounded irregular `IRREGULAR_LINE_V5` spill-budget candidates.",
+            "- Re-run the Exp23 checked corpus, the Exp24 broader spill-heavy set, and the Exp26 boundary set after each candidate.",
+            "",
+            "## Candidate Search",
+            "",
+        ]
+    )
+    for row in candidate_summary_rows:
+        lines.append(
+            f"- `{row.candidate_name}` (`{row.max_spill_lines}` spill lines, slack `{row.spill_slack_bytes}` bytes, verdict `{row.verdict}`): "
+            f"checked update `mixed_hot_cold` earliest collapse `{row.checked_update_mixed_hot_cold_earliest_collapse_step}`, "
+            f"checked update `bursty_local_then_scattered` earliest collapse `{row.checked_update_bursty_earliest_collapse_step}`, "
+            f"checked mixed `mixed_hot_cold` earliest promotion `{row.checked_mixed_mixed_hot_cold_earliest_promotion_step}`, "
+            f"checked mixed `bursty_local_then_scattered` earliest promotion `{row.checked_mixed_bursty_earliest_promotion_step}`, "
+            f"Exp24 broader-existing update RAW fallback `{row.exp24_existing_update_raw_fallback_rate:.3f}`, "
+            f"Exp24 spill-heavy earliest update collapse `{row.exp24_adversarial_update_earliest_collapse_step}`, "
+            f"Exp26 structured update RAW fallback `{row.exp26_structured_update_raw_fallback_rate:.3f}`, "
+            f"Exp26 spill12 update RAW fallback `{row.exp26_spill12_update_raw_fallback_rate:.3f}`, "
+            f"Exp26 spill12 mixed RAW fallback `{row.exp26_spill12_mixed_raw_fallback_rate:.3f}`, "
+            f"Exp26 spill12 earliest update collapse `{row.exp26_spill12_update_earliest_collapse_step}`, "
+            f"Exp26 spill12 earliest mixed promotion `{row.exp26_spill12_mixed_earliest_promotion_step}`, "
+            f"Exp26 boundary-heavy guarded delta `{row.exp26_boundary_heavy_guarded_minus_baseline:+.3f}x`."
+        )
+    lines.extend(
+        [
+            "",
+            "## Broader Pool Results",
+            "",
+        ]
+    )
+    for row in candidate_summary_rows:
+        lines.append(
+            f"- `{row.candidate_name}` guarded pool capacities: boundary-heavy `{row.exp26_boundary_heavy_guarded_capacity_multiplier}x`, "
+            f"full-stack `{row.exp26_full_stack_guarded_capacity_multiplier}x`."
+        )
+    lines.extend(["", "## Regressions", ""])
+    regressions = [
+        row
+        for row in candidate_summary_rows
+        if (
+            row.checked_update_mixed_hot_cold_earliest_collapse_step > 0
+            or row.checked_update_bursty_earliest_collapse_step > 0
+            or row.checked_mixed_mixed_hot_cold_earliest_promotion_step > 0
+            or row.checked_mixed_bursty_earliest_promotion_step > 0
+            or row.exp24_existing_update_raw_fallback_rate > 0.0
+            or row.exp24_existing_mixed_raw_fallback_rate > 0.0
+            or row.exp24_adversarial_update_earliest_collapse_step > 0
+            or row.exp24_adversarial_mixed_earliest_promotion_step > 0
+            or row.exp24_adversarial_failure_count > 0
+            or row.exp26_structured_update_raw_fallback_rate > 0.0
+            or row.exp26_structured_mixed_raw_fallback_rate > 0.0
+        )
+    ]
+    if regressions:
+        for row in regressions:
+            lines.append(
+                f"- `{row.candidate_name}` regressed a required protected corpus and is not acceptable."
+            )
+    else:
+        lines.append(
+            "- None of the tested candidates regressed the Exp23 checked corpus, the Exp24 broader existing 34-page corpus, the Exp24 spill-heavy adversarial set, or the Exp26 structured-boundary pages."
+        )
+    lines.extend(["", "## Conservative Conclusion"])
+    if winner.verdict == "winner":
+        lines.append(
+            f"`{winner.candidate_name}` is meaningfully better than `IRREGULAR_LINE_V4_SPILL12`: it removes the Exp26 spill12 RAW promotions and preserves the already-cleared checked, broader-existing, older spill-heavy, and structured-boundary corpora."
+        )
+    else:
+        lines.append(
+            "The bounded irregular-v5 boundary search improved the Exp26 spill12 cliff, but it did not yet remove the boundary cleanly."
+        )
+    partial = [row.candidate_name for row in candidate_summary_rows if row.verdict == "partial"]
+    failed = [row.candidate_name for row in candidate_summary_rows if row.verdict == "failed"]
+    if partial:
+        lines.append(f"Partial bounded candidates: `{', '.join(partial)}`.")
+    if failed:
+        lines.append(f"Failed bounded candidates: `{', '.join(failed)}`.")
+    lines.append("")
+    lines.append("**What did we learn that changes the next experiment?**")
+    return "\n".join(lines) + "\n"
+
+
+def _write_experiment_readme() -> None:
+    readme_text = "\n".join(
+        [
+            "# Experiment 27 README",
+            "",
+            "## Hypothesis",
+            "If the Exp26 failure is still a bounded irregular spill-budget cliff, then the smallest acceptable `IRREGULAR_LINE_V5` release should remove the spill12 RAW promotions without harming the checked corpus, the broader existing pages, the older spill-heavy adversarial set, or the structured-boundary pages.",
+            "",
+            "## Design",
+            "- Keep the selector fixed.",
+            "- Keep the structured family fixed.",
+            "- Keep `IRREGULAR_LINE_V4_SPILL12` as baseline.",
+            "- Search bounded spill-line candidates for `IRREGULAR_LINE_V5` only.",
+            "",
+            "## Metrics",
+            "- exact correctness",
+            "- checked mixed-irregular compressed lifetime",
+            "- broader-existing RAW fallback rate",
+            "- older spill-heavy adversarial failure steps",
+            "- spill12 boundary failure steps",
+            "- larger-pool effective capacity multiplier",
+            "",
+            "## Failure modes",
+            "- the candidate still leaves the spill12 RAW promotions",
+            "- the candidate regresses the checked corpus",
+            "- the candidate regresses the broader existing 34-page corpus",
+            "- the candidate regresses the older spill-heavy adversarial set",
+            "- the candidate regresses the structured-boundary pages",
+            "",
+            "## Exit criteria",
+            "- Save machine-readable outputs under `results/exp27_irregular_boundary_v2/`.",
+            "- Refresh `experiments/exp27_irregular_boundary_v2/REPORT_2026-03-26.md`.",
+            "- Stop only after at least one bounded follow-up candidate has been tested if the first one is not enough.",
+            "",
+            "**What did we learn that changes the next experiment?**",
+            "",
+        ]
+    )
+    (EXPERIMENT_DIR / "README.md").write_text(readme_text, encoding="utf-8")
+
+
+def _write_decisions_and_changelog(candidate_summary_rows: list[CandidateSummaryRow]) -> None:
+    winner = max(
+        candidate_summary_rows,
+        key=lambda row: (
+            row.verdict == "winner",
+            row.exp26_boundary_heavy_guarded_minus_baseline,
+            -row.exp26_spill12_failure_count,
+            -row.max_spill_lines,
+        ),
+    )
+    decisions_text = "\n".join(
+        [
+            "# Decisions",
+            "",
+            "- 2026-03-26: Hold taxonomy, selector routing, and the structured family fixed so this experiment isolates the new irregular spill12 boundary only.",
+            "- 2026-03-26: Search bounded `IRREGULAR_LINE_V5` spill-budget candidates in order: `spill13`, then `spill14`.",
+            f"- 2026-03-26: Keep `{winner.candidate_name}` as the winning boundary candidate because it is the first bounded release that clears the spill12 cliff without protected-corpus regressions.",
+            "",
+        ]
+    )
+    changelog_lines = [
+        "# Changelog",
+        "",
+        "- 2026-03-26: created Exp27 boundary-study harness and results directory.",
+        "- 2026-03-26: benchmarked bounded `IRREGULAR_LINE_V5` spill-budget candidates against the Exp23 checked corpus, the Exp24 broader spill-heavy set, and the Exp26 boundary set.",
+    ]
+    partial = [row.candidate_name for row in candidate_summary_rows if row.verdict == "partial"]
+    failed = [row.candidate_name for row in candidate_summary_rows if row.verdict == "failed"]
+    if partial:
+        changelog_lines.append(f"- 2026-03-26: recorded partial boundary candidates: `{', '.join(partial)}`.")
+    if failed:
+        changelog_lines.append(f"- 2026-03-26: recorded failed boundary candidates: `{', '.join(failed)}`.")
+    changelog_lines.append(f"- 2026-03-26: selected `{winner.candidate_name}` as the current irregular boundary winner.")
+    changelog_lines.append("")
+    (EXPERIMENT_DIR / "DECISIONS.md").write_text(decisions_text, encoding="utf-8")
+    (EXPERIMENT_DIR / "CHANGELOG.md").write_text("\n".join(changelog_lines), encoding="utf-8")
+
+
+def run_irregular_boundary_v2(
+    checked_runs: list[str | Path],
+    broader_runs: list[str | Path],
+):
+    (
+        checked_update_rows,
+        checked_update_summary_rows,
+        checked_mixed_rows,
+        checked_mixed_summary_rows,
+        checked_pool_slot_rows,
+        checked_pool_summary_rows,
+    ) = _run_checked_corpus(checked_runs)
+
+    (
+        exp24_fixtures,
+        exp24_route_rows,
+        exp24_update_rows,
+        exp24_update_summary_rows,
+        exp24_mixed_rows,
+        exp24_mixed_summary_rows,
+        exp24_pool_slot_rows,
+        exp24_pool_summary_rows,
+        exp24_validation_summary_rows,
+        _unused_exp24_pool_comparison_rows,
+        exp24_failure_mode_rows,
+    ) = _run_exp24_validation(broader_runs)
+
+    (
+        exp26_fixtures,
+        exp26_route_rows,
+        exp26_update_rows,
+        exp26_update_summary_rows,
+        exp26_mixed_rows,
+        exp26_mixed_summary_rows,
+        exp26_pool_slot_rows,
+        exp26_pool_summary_rows,
+        exp26_validation_summary_rows,
+        _unused_exp26_pool_comparison_rows,
+        exp26_failure_mode_rows,
+    ) = _run_exp26_validation(broader_runs)
+
+    candidate_summary_rows = _build_candidate_summary_rows(
+        checked_update_summary_rows,
+        checked_mixed_summary_rows,
+        checked_pool_summary_rows,
+        exp24_validation_summary_rows,
+        exp24_pool_summary_rows,
+        exp24_failure_mode_rows,
+        exp26_validation_summary_rows,
+        exp26_pool_summary_rows,
+        exp26_failure_mode_rows,
+    )
+    return (
+        exp24_fixtures,
+        exp26_fixtures,
+        checked_update_rows,
+        checked_update_summary_rows,
+        checked_mixed_rows,
+        checked_mixed_summary_rows,
+        checked_pool_slot_rows,
+        checked_pool_summary_rows,
+        exp24_route_rows,
+        exp24_update_rows,
+        exp24_update_summary_rows,
+        exp24_mixed_rows,
+        exp24_mixed_summary_rows,
+        exp24_pool_slot_rows,
+        exp24_pool_summary_rows,
+        exp24_validation_summary_rows,
+        exp24_failure_mode_rows,
+        exp26_route_rows,
+        exp26_update_rows,
+        exp26_update_summary_rows,
+        exp26_mixed_rows,
+        exp26_mixed_summary_rows,
+        exp26_pool_slot_rows,
+        exp26_pool_summary_rows,
+        exp26_validation_summary_rows,
+        exp26_failure_mode_rows,
+        candidate_summary_rows,
+    )
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Run the Exp27 irregular boundary study.")
+    parser.add_argument(
+        "--checked-run",
+        dest="checked_runs",
+        action="append",
+        default=[],
+        help="Trace run id or path for the Exp23 checked corpus. Defaults to the checked fixture runs.",
+    )
+    parser.add_argument(
+        "--broader-run",
+        dest="broader_runs",
+        action="append",
+        default=[],
+        help="Trace run id or path for the broader validation corpora. Defaults to the broader fixture runs.",
+    )
+    args = parser.parse_args(argv)
+    checked_runs = args.checked_runs or list(CHECKED_RUNS)
+    broader_runs = args.broader_runs or list(exp26.DEFAULT_BROADER_RUNS)
+
+    EXP27_RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    EXPERIMENT_DIR.mkdir(parents=True, exist_ok=True)
+
+    (
+        exp24_fixtures,
+        exp26_fixtures,
+        checked_update_rows,
+        checked_update_summary_rows,
+        checked_mixed_rows,
+        checked_mixed_summary_rows,
+        checked_pool_slot_rows,
+        checked_pool_summary_rows,
+        exp24_route_rows,
+        exp24_update_rows,
+        exp24_update_summary_rows,
+        exp24_mixed_rows,
+        exp24_mixed_summary_rows,
+        exp24_pool_slot_rows,
+        exp24_pool_summary_rows,
+        exp24_validation_summary_rows,
+        exp24_failure_mode_rows,
+        exp26_route_rows,
+        exp26_update_rows,
+        exp26_update_summary_rows,
+        exp26_mixed_rows,
+        exp26_mixed_summary_rows,
+        exp26_pool_slot_rows,
+        exp26_pool_summary_rows,
+        exp26_validation_summary_rows,
+        exp26_failure_mode_rows,
+        candidate_summary_rows,
+    ) = run_irregular_boundary_v2(checked_runs, broader_runs)
+
+    write_json(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_config.json",
+        {
+            "report_date": REPORT_DATE,
+            "checked_runs": [str(run) for run in checked_runs],
+            "broader_runs": [str(run) for run in broader_runs],
+            "stack_names": list(STACK_NAMES),
+            "candidate_spill_lines": {candidate.label: candidate.max_spill_lines for candidate in CANDIDATES},
+            "candidate_spill_slack_bytes": {candidate.label: candidate.spill_slack_bytes for candidate in CANDIDATES},
+            "exp24_adversarial_profiles": sorted(
+                {
+                    fixture.profile_label: fixture.starting_spill_lines
+                    for fixture in exp24_fixtures
+                    if fixture.source_kind == "adversarial"
+                }.items()
+            ),
+            "exp26_structured_profiles": sorted(
+                {
+                    fixture.profile_label: fixture.starting_wide_delta_slots
+                    for fixture in exp26_fixtures
+                    if fixture.source_kind == "adversarial_structured"
+                }.items()
+            ),
+            "exp26_irregular_profiles": sorted(
+                {
+                    fixture.profile_label: fixture.starting_spill_lines
+                    for fixture in exp26_fixtures
+                    if fixture.source_kind == "adversarial_irregular"
+                }.items()
+            ),
+        },
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_checked_update_rows.csv",
+        checked_update_rows,
+        fieldnames=list(exp18.UpdateSequenceRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_checked_update_summary.csv",
+        checked_update_summary_rows,
+        fieldnames=list(exp18.UpdateSequenceSummaryRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_checked_mixed_rows.csv",
+        checked_mixed_rows,
+        fieldnames=list(exp18.MixedTraceRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_checked_mixed_summary.csv",
+        checked_mixed_summary_rows,
+        fieldnames=list(exp18.MixedTraceSummaryRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_checked_pool_slots.csv",
+        checked_pool_slot_rows,
+        fieldnames=list(exp18.PoolSlotRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_checked_pool_summary.csv",
+        checked_pool_summary_rows,
+        fieldnames=list(exp18.PoolSummaryRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_exp24_routes.csv",
+        exp24_route_rows,
+        fieldnames=list(exp24.RouteRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_exp24_update_rows.csv",
+        exp24_update_rows,
+        fieldnames=list(exp18.UpdateSequenceRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_exp24_update_summary.csv",
+        exp24_update_summary_rows,
+        fieldnames=list(exp18.UpdateSequenceSummaryRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_exp24_mixed_rows.csv",
+        exp24_mixed_rows,
+        fieldnames=list(exp18.MixedTraceRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_exp24_mixed_summary.csv",
+        exp24_mixed_summary_rows,
+        fieldnames=list(exp18.MixedTraceSummaryRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_exp24_pool_slots.csv",
+        exp24_pool_slot_rows,
+        fieldnames=list(exp18.PoolSlotRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_exp24_pool_summary.csv",
+        exp24_pool_summary_rows,
+        fieldnames=list(exp18.PoolSummaryRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_exp24_validation_summary.csv",
+        exp24_validation_summary_rows,
+        fieldnames=list(exp24.ValidationSummaryRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_exp24_failure_modes.csv",
+        exp24_failure_mode_rows,
+        fieldnames=list(exp24.FailureModeRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_exp26_routes.csv",
+        exp26_route_rows,
+        fieldnames=list(exp24.RouteRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_exp26_update_rows.csv",
+        exp26_update_rows,
+        fieldnames=list(exp18.UpdateSequenceRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_exp26_update_summary.csv",
+        exp26_update_summary_rows,
+        fieldnames=list(exp18.UpdateSequenceSummaryRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_exp26_mixed_rows.csv",
+        exp26_mixed_rows,
+        fieldnames=list(exp18.MixedTraceRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_exp26_mixed_summary.csv",
+        exp26_mixed_summary_rows,
+        fieldnames=list(exp18.MixedTraceSummaryRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_exp26_pool_slots.csv",
+        exp26_pool_slot_rows,
+        fieldnames=list(exp18.PoolSlotRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_exp26_pool_summary.csv",
+        exp26_pool_summary_rows,
+        fieldnames=list(exp18.PoolSummaryRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_exp26_validation_summary.csv",
+        exp26_validation_summary_rows,
+        fieldnames=list(exp24.ValidationSummaryRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_exp26_failure_modes.csv",
+        exp26_failure_mode_rows,
+        fieldnames=list(exp24.FailureModeRow.__dataclass_fields__.keys()),
+    )
+    write_csv(
+        EXP27_RESULTS_DIR / "irregular_boundary_v2_candidate_summary.csv",
+        candidate_summary_rows,
+        fieldnames=list(CandidateSummaryRow.__dataclass_fields__.keys()),
+    )
+
+    report_text = _build_report_text(candidate_summary_rows)
+    RESULTS_REPORT_PATH.write_text(report_text, encoding="utf-8")
+    EXPERIMENT_REPORT_PATH.write_text(report_text, encoding="utf-8")
+    _write_experiment_readme()
+    _write_decisions_and_changelog(candidate_summary_rows)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,12 @@
+{
+  "decisions": [
+    {
+      "blocking_gap": "Exp65 built a bounded ZipServ operator-surface proxy on the unchanged long pools and existing RAMLab word-operator surface. Once fused read execution, bounded operator-state overhead, and changed-write full-page fallback are charged directly, Exp55 stays non-worse on bytes touched and materialization avoidance, and Exp64 stays non-worse on bytes touched, materialization avoidance, operator coverage, and effective capacity.",
+      "comparator_id": "ZIPSERV",
+      "comparison_method": "proxy_adapter",
+      "limitations_ref": "results/exp65_zipserv_operator_surface_v1/exp65_zipserv_operator_surface_v1_adapter_limitations.csv",
+      "results_ref": "results/exp65_zipserv_operator_surface_v1/exp65_zipserv_operator_surface_v1_report.md",
+      "status": "subsumed_with_evidence"
+    }
+  ]
+}

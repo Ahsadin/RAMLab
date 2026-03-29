@@ -1,0 +1,2 @@
+model_name,exact_correct_all_pools,promotion_free_all_pools,pool_count_beating_baseline_by_point_zero_one,pool_count_same_policy_positive,min_guarded_v7_delta_vs_baseline,max_guarded_v7_delta_vs_baseline,min_same_policy_guarded_v7_minus_guarded_v6,max_same_policy_guarded_v7_minus_guarded_v6,verdict,note
+BACKING_COMPRESSED_WORKING_SET_V1,True,True,2,3,0.008,0.056,0.003,0.009,winner,The deployment-model pivot recovered a real RAM-relief gain over the current byte-gain controller.

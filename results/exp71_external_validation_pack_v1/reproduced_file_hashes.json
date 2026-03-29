@@ -1,0 +1,42 @@
+[
+  {
+    "path": "results/exp56_literature_scorecard_v1/comparison_matrix.csv",
+    "clean_exists": true,
+    "snapshot_exists": true,
+    "clean_sha256": "b1cb0708545b998591eb4172b407d2aaa2fa825dbd437dfd3db2c1f8bd07f521",
+    "snapshot_sha256": "b1cb0708545b998591eb4172b407d2aaa2fa825dbd437dfd3db2c1f8bd07f521",
+    "byte_equal": true,
+    "match": true,
+    "required_comparators_exact": true
+  },
+  {
+    "path": "results/exp56_literature_scorecard_v1/open_gaps.json",
+    "clean_exists": true,
+    "snapshot_exists": true,
+    "clean_sha256": "edee0b41575dfec75e9fdf9b7a00ef84f1fac19eb05a5d69f1d4efccdcd10c52",
+    "snapshot_sha256": "edee0b41575dfec75e9fdf9b7a00ef84f1fac19eb05a5d69f1d4efccdcd10c52",
+    "byte_equal": true,
+    "match": true
+  },
+  {
+    "path": "results/exp56_literature_scorecard_v1/claim_gate.md",
+    "clean_exists": true,
+    "snapshot_exists": true,
+    "clean_sha256": "66276386fab293387f7b8362dd6950922e14bbafe9f7a015e883328fd976aa0b",
+    "snapshot_sha256": "66276386fab293387f7b8362dd6950922e14bbafe9f7a015e883328fd976aa0b",
+    "byte_equal": true,
+    "match": true,
+    "markdown_status_clean": "No",
+    "markdown_status_snapshot": "No",
+    "markdown_status_match": true
+  },
+  {
+    "path": "results/exp56_literature_scorecard_v1/literature_scorecard_v1_report.md",
+    "clean_exists": true,
+    "snapshot_exists": true,
+    "clean_sha256": "79455e0a9aa121fba7dea1f729ac616dc57c9b77a4dca88b59a88b54bea28a13",
+    "snapshot_sha256": "79455e0a9aa121fba7dea1f729ac616dc57c9b77a4dca88b59a88b54bea28a13",
+    "byte_equal": true,
+    "match": true
+  }
+]

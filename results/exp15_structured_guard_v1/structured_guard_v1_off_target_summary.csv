@@ -1,0 +1,4 @@
+variant_name,off_target_page_count,abstain_count,abstain_fraction,newly_abstained_vs_exp14_count,protective_abstain_count,abstain_left_capacity_count,routed_compressed_count,routed_raw_fallback_count,delta_raw_fallback_count,raw_fallbacks_reduced_vs_baseline,raw_fallbacks_reduced_vs_exp14_guard,delta_raw_fallbacks_reduced_vs_exp14_guard,note
+baseline,28,2,0.071,0,2,0,4,22,9,0,-13,0,Off-target browser and IDE pages under the Exp15 structured-route guard.
+byte_repeat_guard_0_50,28,15,0.536,0,15,0,4,9,9,13,0,0,Off-target browser and IDE pages under the Exp15 structured-route guard.
+delta_route_repeat_guard_0_50,28,24,0.857,9,24,0,4,0,0,22,9,9,Off-target browser and IDE pages under the Exp15 structured-route guard.

@@ -1,0 +1,36 @@
+{
+  "baseline_models": [
+    "OPERATOR_AWARE_TAIL_COST_REDUCTION_V1",
+    "OPERATOR_AWARE_FAMILY_REDESIGN_V2"
+  ],
+  "candidate_model": "OPERATOR_AWARE_PARTIAL_COMMIT_COVERAGE_V1",
+  "hot_window_budgets": {
+    "controller_crossfire_mix_96": 8,
+    "controller_full_stack_mix_120": 10,
+    "controller_rotation_mix_72": 7
+  },
+  "report_date": "2026-03-27",
+  "runs": [
+    "browser_fixture_run",
+    "ide_fixture_run",
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "spill14_operator_aware_format": {
+    "allow_write_local_tail_mode": false,
+    "allow_write_local_tail_update_mode": true,
+    "armed_tail_reserve_bytes": 192,
+    "clone_live_armed_state": true,
+    "format_name": "IRREGULAR_LINE_V11_OPERATOR_PARTIAL_COMMIT_COVERAGE_SPILL14",
+    "max_inline_raw_lines": 1,
+    "max_spill_lines": 14,
+    "partial_commit_coverage": [
+      "stable_tail_lines",
+      "stable_non_tail_spill_lines",
+      "stable_4_byte_delta_lines"
+    ],
+    "spill_slack_bytes": 24
+  },
+  "spill16_control_format": "IRREGULAR_LINE_V6_SPILL16"
+}

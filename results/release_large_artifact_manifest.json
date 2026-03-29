@@ -1,0 +1,97 @@
+{
+  "release_date": "2026-03-29",
+  "reason": "GitHub rejects tracked files above 100 MB. These exact CSV artifacts are kept in gzip form for the public snapshot.",
+  "restore_note": "Run gunzip <file>.csv.gz to recreate the original CSV bytes.",
+  "artifacts": [
+    {
+      "original_path": "results/exp33_controller_observability_v1/controller_observability_v1_decision_rows.csv",
+      "published_path": "results/exp33_controller_observability_v1/controller_observability_v1_decision_rows.csv.gz",
+      "row_count": 149623,
+      "original_size_bytes": 69789173,
+      "published_size_bytes": 1742317,
+      "original_sha256": "4afa5ec3b9f1e08c4174c7d95ac7b77bc6d5f1d8899d9d05e1aa569ad2b6ff7c",
+      "published_sha256": "7030adec979d527b7d867c97a639f7da96eadba3c7902b17a3ddb4937158c1f8"
+    },
+    {
+      "original_path": "results/exp34_controller_short_history_v1/controller_short_history_v1_decision_rows.csv",
+      "published_path": "results/exp34_controller_short_history_v1/controller_short_history_v1_decision_rows.csv.gz",
+      "row_count": 228553,
+      "original_size_bytes": 110075450,
+      "published_size_bytes": 2788014,
+      "original_sha256": "ddf4e502c5b4f9d883b248562fc231de1af76a04149d7239dceed770fb207c79",
+      "published_sha256": "01e22f1c3b1b50b9c65699c28591538538123f9d21f47a033923569e00627759"
+    },
+    {
+      "original_path": "results/exp35_controller_margin_memory_v1/controller_margin_memory_v1_decision_rows.csv",
+      "published_path": "results/exp35_controller_margin_memory_v1/controller_margin_memory_v1_decision_rows.csv.gz",
+      "row_count": 302029,
+      "original_size_bytes": 150316539,
+      "published_size_bytes": 3722992,
+      "original_sha256": "b11e5df70f057995b85c7c5d8445657a2220a27c30ee3876885e17f68154d75c",
+      "published_sha256": "daa66255badf581ddddb6bbc86b746c51d8c2ce008bd3a388f739870199664c0"
+    },
+    {
+      "original_path": "results/exp36_controller_preview_class_v1/controller_preview_class_v1_decision_rows.csv",
+      "published_path": "results/exp36_controller_preview_class_v1/controller_preview_class_v1_decision_rows.csv.gz",
+      "row_count": 375481,
+      "original_size_bytes": 196026693,
+      "published_size_bytes": 4731840,
+      "original_sha256": "7d51c5178512aad7943a53ac82bcf1fc17d5da8c6c6c96a862204e3088d831e6",
+      "published_sha256": "7ff7b6228c0e85283db8e285c656e9babc7517065c41756668c6f403c0dce64d"
+    },
+    {
+      "original_path": "results/exp37_controller_blocker_tier_v1/controller_blocker_tier_v1_decision_rows.csv",
+      "published_path": "results/exp37_controller_blocker_tier_v1/controller_blocker_tier_v1_decision_rows.csv.gz",
+      "row_count": 448933,
+      "original_size_bytes": 250483398,
+      "published_size_bytes": 5897275,
+      "original_sha256": "ffbd2d4195ddd5bc45f7bd746b0d4028371ad5a62a6ad65c9044440927483062",
+      "published_sha256": "310c7ed3847c760d050d64b394fe4d458c7c6d8457acd5384264b91fe9406cde"
+    },
+    {
+      "original_path": "results/exp38_controller_blocker_signature_v1/controller_blocker_signature_v1_decision_rows.csv",
+      "published_path": "results/exp38_controller_blocker_signature_v1/controller_blocker_signature_v1_decision_rows.csv.gz",
+      "row_count": 522329,
+      "original_size_bytes": 311927813,
+      "published_size_bytes": 7221252,
+      "original_sha256": "e8621ba5f74453605685e0a057dbc4d67e8d09b325c7a2bdbee2f343bb39fade",
+      "published_sha256": "c8539d9481cdf58b513994b25ba7a99b093e384da860bb8e97b3c55eb042cf9a"
+    },
+    {
+      "original_path": "results/exp39_controller_blocker_continuity_v1/controller_blocker_continuity_v1_decision_rows.csv",
+      "published_path": "results/exp39_controller_blocker_continuity_v1/controller_blocker_continuity_v1_decision_rows.csv.gz",
+      "row_count": 595427,
+      "original_size_bytes": 368467015,
+      "published_size_bytes": 8462338,
+      "original_sha256": "8b74b97aed73e8a99f9cffac99dc3bac35434940ef3a5a113bfaa1cdb9d81b6b",
+      "published_sha256": "4dfa728f29ad0d6fbd9402da81a30938cccdf9caff9696da17936ccbd7ab3559"
+    },
+    {
+      "original_path": "results/exp40_controller_blocker_identity_v1/controller_blocker_identity_v1_decision_rows.csv",
+      "published_path": "results/exp40_controller_blocker_identity_v1/controller_blocker_identity_v1_decision_rows.csv.gz",
+      "row_count": 668479,
+      "original_size_bytes": 434581663,
+      "published_size_bytes": 9924175,
+      "original_sha256": "3a8668da85c3541fd8e93c57f66c7c607a0c740f0c98d934080f6cb81cdc6c01",
+      "published_sha256": "aa92f62bed928ece8afeb1594fddaff201d8bf645fbe04ea04fe4676bdf95fc4"
+    },
+    {
+      "original_path": "results/exp41_controller_frontier_depth_v1/controller_frontier_depth_v1_decision_rows.csv",
+      "published_path": "results/exp41_controller_frontier_depth_v1/controller_frontier_depth_v1_decision_rows.csv.gz",
+      "row_count": 741271,
+      "original_size_bytes": 544435446,
+      "published_size_bytes": 12020560,
+      "original_sha256": "8fdf05abdc4e0bf1ee76bf1d2f753bef8f1ae94939970ba466d38fac46ea93db",
+      "published_sha256": "514ca78ca1d0827cda944cea1716ee9f04707e842445d4d7f964338f6ecd89dc"
+    },
+    {
+      "original_path": "results/exp42_stack_frontier_interface_v1/stack_frontier_interface_v1_decision_rows.csv",
+      "published_path": "results/exp42_stack_frontier_interface_v1/stack_frontier_interface_v1_decision_rows.csv.gz",
+      "row_count": 148887,
+      "original_size_bytes": 113749050,
+      "published_size_bytes": 2688041,
+      "original_sha256": "37b639faf5cf828bb7bc3adcf35e475676435171bf0314c43f65fe6f436a0ec5",
+      "published_sha256": "4a249108f4ba13600be17674cf36444b282b6afc6c3e4a7c1a5ddfca2e616a27"
+    }
+  ]
+}

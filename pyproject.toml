@@ -1,0 +1,9 @@
+[project]
+name = "ramlab"
+version = "0.1.0"
+description = "Research scaffold for exact memory compression discovery"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

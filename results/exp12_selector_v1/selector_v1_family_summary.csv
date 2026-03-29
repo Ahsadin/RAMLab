@@ -1,0 +1,4 @@
+truth_family_label,page_count,correct_fraction,abstain_fraction,predicted_pointer_rich_count,predicted_delta_friendly_count,predicted_mixed_irregular_count,predicted_raw_count,note
+delta-friendly,2,1.0,0.0,0,2,0,0,Family-level selector agreement on the checked pages.
+mixed-irregular,2,1.0,0.0,0,0,2,0,Family-level selector agreement on the checked pages.
+pointer-rich,2,1.0,0.0,2,0,0,0,Family-level selector agreement on the checked pages.

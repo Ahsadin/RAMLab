@@ -1,0 +1,12 @@
+{
+  "decisions": [
+    {
+      "comparator_id": "DYLECT",
+      "comparison_method": "proxy_adapter",
+      "status": "subsumed_with_evidence",
+      "blocking_gap": "Exp61 added a bounded DyLeCT translation-surface proxy with an 8B unified CTE per page, a 2-bit pre-gathered short-CTE table, 5-bit access counters, a 128KB single CTE cache, and explicit ML0/ML1/ML2 translation-update counting. On the unchanged long pools, Exp55 stays non-worse on effective capacity, bytes touched, hot materialization, and promotion rate, so DyLeCT closes as evidence-backed subsumption.",
+      "results_ref": "results/exp61_dylect_translation_surface_v1/exp61_dylect_translation_surface_v1_report.md",
+      "limitations_ref": "results/exp61_dylect_translation_surface_v1/exp61_dylect_translation_surface_v1_adapter_limitations.csv"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+run_id,workload,page_count,event_count,alloc_count,read_count,write_count,avg_entropy,avg_zero_fraction,avg_read_rate,avg_write_rate
+browser_fixture_run,browser,17,69,17,42,10,3.192,0.343,2.471,0.588
+ide_fixture_run,ide,11,43,11,25,7,2.63,0.555,2.273,0.636
+pointer_heavy_fixture_run,pointer-heavy,2,4,2,2,0,2.979,0.524,1.0,0.0
+delta_heavy_fixture_run,delta-heavy,2,4,2,2,0,2.882,0.63,1.0,0.0

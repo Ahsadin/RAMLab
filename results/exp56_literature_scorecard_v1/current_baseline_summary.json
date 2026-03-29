@@ -1,0 +1,19 @@
+{
+  "baseline_commit": "a8dca766f6689073be4b49b68af39d0348756061",
+  "baseline_experiment": "exp55_operator_aware_family_redesign_v2",
+  "baseline_model": "OPERATOR_AWARE_FAMILY_REDESIGN_V2",
+  "exact_correct_all_pools": true,
+  "max_pool_capacity_multiplier": 1.475,
+  "max_pool_spill14_capacity_multiplier": 1.473,
+  "max_same_model_guarded_v7_minus_guarded_v6": 0.003,
+  "min_pool_capacity_multiplier": 1.436,
+  "min_pool_spill14_capacity_multiplier": 1.433,
+  "min_same_model_guarded_v7_minus_guarded_v6": 0.002,
+  "no_new_spill16_promotion_regression": true,
+  "results_ref": "results/exp55_operator_aware_family_redesign_v2/operator_aware_family_redesign_v2_model_comparison.csv",
+  "spill14_lower_bytes_touched_than_exp53_pools": 3,
+  "spill14_non_worse_capacity_than_exp53_pools": 3,
+  "spill14_zero_hot_materialization_pools": 3,
+  "spill16_same_model_positive_count": 3,
+  "spill16_within_negative_0_005_vs_exp49_pools": 3
+}

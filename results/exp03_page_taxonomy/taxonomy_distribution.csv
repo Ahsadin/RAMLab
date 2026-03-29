@@ -1,0 +1,12 @@
+workload,family_label,page_count,fraction,candidate_formats
+browser,repeated-structure,8,0.4706,"DICT_TILE,RLE"
+browser,sparse-bitmap,2,0.1176,"RLE,ZERO,DICT_TILE"
+browser,tokenizable-text-code,4,0.2353,"DICT_TILE,RAW"
+browser,zero-heavy,3,0.1765,"ZERO,RLE"
+delta-heavy,delta-friendly,2,1.0,"BASE_DELTA,FIXED_SIZE_LINE"
+ide,delta-friendly,2,0.1818,"BASE_DELTA,FIXED_SIZE_LINE"
+ide,pointer-rich,2,0.1818,"BASE_DELTA,FIXED_SIZE_LINE,RAW"
+ide,repeated-structure,3,0.2727,"DICT_TILE,RLE"
+ide,sparse-bitmap,2,0.1818,"RLE,ZERO,DICT_TILE"
+ide,zero-heavy,2,0.1818,"ZERO,RLE"
+pointer-heavy,pointer-rich,2,1.0,"BASE_DELTA,FIXED_SIZE_LINE,RAW"

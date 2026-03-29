@@ -1,0 +1,22 @@
+{
+  "references": {
+    "exp55": "EXP55",
+    "exp64": "EXP64_CHUNK_LZ_512"
+  },
+  "report_date": "2026-03-28",
+  "surface": "unchanged_long_pools_plus_existing_mixed_operator_surface",
+  "zipcxl_proxy": {
+    "adapter_kind": "proxy_adapter",
+    "adaptive_modes": [
+      "raw4k",
+      "compressed4k",
+      "compressed1k"
+    ],
+    "block_advantage_threshold": 1.1,
+    "mapping_cache_capacity": 32,
+    "mapping_entry_bytes": 32,
+    "remote_allocation_granularity_bytes": 64,
+    "remote_latency_weight": 3,
+    "write_buffer_entry_bytes": 16
+  }
+}

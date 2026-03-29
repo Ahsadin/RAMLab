@@ -1,0 +1,45 @@
+Continue RAMLab.
+
+Read AGENTS.md first.
+Then read:
+- projects/literature_supersession_v1/AGENTS.override.md
+- projects/literature_supersession_v1/PROJECT_README.md
+- projects/literature_supersession_v1/DECISIONS.md
+- projects/literature_supersession_v1/00_admin/external_validation_manifest_v1.json
+- projects/literature_supersession_v1/00_admin/windows_external_validation_handoff_2026-03-28.txt
+- experiments/exp71_external_validation_pack_v1/REPORT_2026-03-28.md
+- results/exp56_literature_scorecard_v1/claim_gate.md
+- results/exp56_literature_scorecard_v1/comparison_matrix.csv
+- results/exp71_external_validation_pack_v1/reviewer_note_template.json
+
+Mission
+Perform the outside rerun on this Windows MSI machine as the independent validation machine.
+
+Rules
+- Do not reopen redesign work.
+- Do not change any code unless a real environment bug blocks the rerun and you record it clearly.
+- Treat Exp55, Exp64_CHUNK_LZ_512, Exp69_ADAPTIVE_CHUNK_1K_4K_T36, and Exp70_STAGED_CHUNK_ARCHIVE_2K as frozen.
+- Use a fresh clone or fresh extracted folder on this machine.
+- If a command fails, stop and report exact failure text.
+
+Run from repo root:
+- make literature-scorecard-v1
+- make test
+- make realworld
+- make residency-policy
+- make lint
+
+Then verify these files exist:
+- results/exp56_literature_scorecard_v1/comparison_matrix.csv
+- results/exp56_literature_scorecard_v1/open_gaps.json
+- results/exp56_literature_scorecard_v1/claim_gate.md
+- results/exp56_literature_scorecard_v1/literature_scorecard_v1_report.md
+
+Then fill:
+- results/exp71_external_validation_pack_v1/reviewer_note_template.json
+
+When done, provide only:
+1. whether all 5 commands passed
+2. whether all 4 expected files were reproduced
+3. the filled reviewer note JSON
+4. any blockers or mismatches

@@ -1,0 +1,4 @@
+pool_name,irregular_v1_capacity_multiplier,irregular_v2_capacity_multiplier,split_v1_capacity_multiplier,split_v2_capacity_multiplier,split_v3_capacity_multiplier,guarded_split_v2_capacity_multiplier,guarded_split_v3_capacity_multiplier,irregular_v2_minus_v1_capacity_multiplier,split_v3_minus_split_v2_capacity_multiplier,guarded_split_v3_minus_guarded_split_v2_capacity_multiplier,note
+balanced_structured_irregular_pages,1.263,1.483,1.301,1.522,1.619,1.522,1.619,0.22,0.097,0.097,Pool-level irregular v2 comparison.
+churn_heavy_mix,1.309,1.356,1.406,1.458,1.478,1.458,1.478,0.047,0.02,0.02,Pool-level irregular v2 comparison.
+mostly_structured_pages,1.322,1.564,1.384,1.803,1.803,1.803,1.803,0.242,0.0,0.0,Pool-level irregular v2 comparison.

@@ -1,0 +1,46 @@
+variant_name,truth_family_label,predicted_family_label,page_count,note
+baseline,delta-friendly,delta-friendly,2,Correct prediction.
+baseline,mixed-irregular,mixed-irregular,2,Correct prediction.
+baseline,pointer-rich,pointer-rich,2,Correct prediction.
+pointer_min_0_35,delta-friendly,delta-friendly,2,Correct prediction.
+pointer_min_0_35,mixed-irregular,mixed-irregular,2,Correct prediction.
+pointer_min_0_35,pointer-rich,pointer-rich,2,Correct prediction.
+pointer_min_0_65,delta-friendly,delta-friendly,2,Correct prediction.
+pointer_min_0_65,mixed-irregular,mixed-irregular,2,Correct prediction.
+pointer_min_0_65,pointer-rich,pointer-rich,2,Correct prediction.
+delta_min_0_70,delta-friendly,delta-friendly,2,Correct prediction.
+delta_min_0_70,mixed-irregular,mixed-irregular,2,Correct prediction.
+delta_min_0_70,pointer-rich,pointer-rich,2,Correct prediction.
+delta_min_0_90,delta-friendly,delta-friendly,2,Correct prediction.
+delta_min_0_90,mixed-irregular,mixed-irregular,2,Correct prediction.
+delta_min_0_90,pointer-rich,pointer-rich,2,Correct prediction.
+irregular_entropy_min_3_20,delta-friendly,delta-friendly,2,Correct prediction.
+irregular_entropy_min_3_20,mixed-irregular,mixed-irregular,2,Correct prediction.
+irregular_entropy_min_3_20,pointer-rich,pointer-rich,2,Correct prediction.
+irregular_entropy_min_3_80,delta-friendly,delta-friendly,2,Correct prediction.
+irregular_entropy_min_3_80,mixed-irregular,RAW,1,Selector mistake or abstain.
+irregular_entropy_min_3_80,mixed-irregular,mixed-irregular,1,Correct prediction.
+irregular_entropy_min_3_80,pointer-rich,pointer-rich,2,Correct prediction.
+irregular_entropy_min_4_50,delta-friendly,delta-friendly,2,Correct prediction.
+irregular_entropy_min_4_50,mixed-irregular,RAW,2,Selector mistake or abstain.
+irregular_entropy_min_4_50,pointer-rich,pointer-rich,2,Correct prediction.
+irregular_delta_max_0_05,delta-friendly,delta-friendly,2,Correct prediction.
+irregular_delta_max_0_05,mixed-irregular,mixed-irregular,2,Correct prediction.
+irregular_delta_max_0_05,pointer-rich,pointer-rich,2,Correct prediction.
+irregular_delta_max_0_20,delta-friendly,delta-friendly,2,Correct prediction.
+irregular_delta_max_0_20,mixed-irregular,mixed-irregular,2,Correct prediction.
+irregular_delta_max_0_20,pointer-rich,pointer-rich,2,Correct prediction.
+irregular_pointer_max_0_08,delta-friendly,delta-friendly,2,Correct prediction.
+irregular_pointer_max_0_08,mixed-irregular,RAW,1,Selector mistake or abstain.
+irregular_pointer_max_0_08,mixed-irregular,mixed-irregular,1,Correct prediction.
+irregular_pointer_max_0_08,pointer-rich,pointer-rich,2,Correct prediction.
+irregular_pointer_max_0_20,delta-friendly,delta-friendly,2,Correct prediction.
+irregular_pointer_max_0_20,mixed-irregular,mixed-irregular,2,Correct prediction.
+irregular_pointer_max_0_20,pointer-rich,pointer-rich,2,Correct prediction.
+irregular_zero_max_0_50,delta-friendly,delta-friendly,2,Correct prediction.
+irregular_zero_max_0_50,mixed-irregular,RAW,1,Selector mistake or abstain.
+irregular_zero_max_0_50,mixed-irregular,mixed-irregular,1,Correct prediction.
+irregular_zero_max_0_50,pointer-rich,pointer-rich,2,Correct prediction.
+irregular_zero_max_0_70,delta-friendly,delta-friendly,2,Correct prediction.
+irregular_zero_max_0_70,mixed-irregular,mixed-irregular,2,Correct prediction.
+irregular_zero_max_0_70,pointer-rich,pointer-rich,2,Correct prediction.

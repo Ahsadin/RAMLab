@@ -1,0 +1,20 @@
+{
+  "decisions": [
+    {
+      "blocking_gap": "Exp67 converted ZipCXL into a bounded tiered-CXL proxy, and Exp69 then added one scorecard-linked operator-aware redesign that keeps exactness, deterministic lookup, direct updates, fused Tier B support, and zero staged or remote movement. On the unchanged long pools the kept Exp69 adaptive 1KiB hot / 4KiB cold chunk family now clears the remaining ZipCXL capacity crossover while still touching far fewer bytes and avoiding ZipCXL's whole-page remote writeback fallback.",
+      "comparator_id": "ZIPCXL",
+      "comparison_method": "proxy_adapter",
+      "limitations_ref": "results/exp67_zipcxl_tiered_cxl_surface_v1/exp67_zipcxl_tiered_cxl_surface_v1_adapter_limitations.csv",
+      "results_ref": "results/exp69_operator_aware_gap_targeted_redesign_v1/exp69_operator_aware_gap_targeted_redesign_v1_report.md",
+      "status": "subsumed_with_evidence"
+    },
+    {
+      "blocking_gap": "Exp66 converted Baryon from a paper-only row into a bounded staged hybrid-memory proxy, and Exp69 then added the first scorecard-linked operator-aware redesign against that gap. The kept Exp69 adaptive 1KiB hot / 4KiB cold chunk family removes the remaining ZipCXL crossover and materially narrows Baryon, but Baryon still leads on fast-tier effective capacity on controller_crossfire_mix_96 (1.198x), controller_full_stack_mix_120 (2.205x), controller_rotation_mix_72 (1.681x). The remaining operator-aware gap is now a genuine hard staged-memory system gap, not a missing literature row.",
+      "comparator_id": "BARYON",
+      "comparison_method": "proxy_adapter",
+      "limitations_ref": "results/exp66_baryon_hybrid_staging_surface_v1/exp66_baryon_hybrid_staging_surface_v1_adapter_limitations.csv",
+      "results_ref": "results/exp69_operator_aware_gap_targeted_redesign_v1/exp69_operator_aware_gap_targeted_redesign_v1_report.md",
+      "status": "open_gap"
+    }
+  ]
+}

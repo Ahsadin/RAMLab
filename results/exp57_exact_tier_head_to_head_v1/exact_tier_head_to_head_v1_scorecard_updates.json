@@ -1,0 +1,16 @@
+{
+  "decisions": [
+    {
+      "comparator_id": "LCP",
+      "comparison_method": "runnable_adapter",
+      "status": "open_gap",
+      "blocking_gap": "Exp57 narrowed LCP to a runnable adapter, but at least one unchanged long pool still leaves a metric crossover against the deterministic fixed-slot-plus-exception path."
+    },
+    {
+      "comparator_id": "COMPRESSO",
+      "comparison_method": "proxy_adapter",
+      "status": "open_gap",
+      "blocking_gap": "Exp57 reduced Compresso to a bounded proxy with LinePack, chunk allocation, and inflation-room behavior, but metadata-cache, BPC-specific compression, and repack-policy details still keep at least one comparison axis open."
+    }
+  ]
+}

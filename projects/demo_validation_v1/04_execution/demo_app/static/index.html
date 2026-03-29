@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RAMLab Honest Replay Demo</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">RAMLab honest replay demo</p>
+        <h1>Same workload. Same memory budget. RAW vs RAMLab.</h1>
+        <p class="hero-copy">
+          Pick one replayed workload, choose one memory budget, and watch where RAW runs out of room
+          before RAMLab does. This page shows behavior first. Proof files live on a separate screen.
+        </p>
+      </header>
+
+      <nav class="top-nav" aria-label="Demo screens">
+        <button class="nav-button active" data-screen="live-screen">Live comparison</button>
+        <button class="nav-button" data-screen="timeline-screen">Timeline</button>
+        <button class="nav-button" data-screen="proof-screen">Proof</button>
+      </nav>
+
+      <main>
+        <section id="live-screen" class="screen screen-active">
+          <div class="panel controls-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Choose a replay</h2>
+                <p class="panel-copy">
+                  The three preset cases are honest on purpose: one easy case, one crossover, and one hard case.
+                </p>
+              </div>
+              <div id="mode-status" class="mode-note"></div>
+            </div>
+
+            <div class="controls-grid">
+              <div class="control-block control-block-wide">
+                <span class="control-label">Workload</span>
+                <div id="workload-cards" class="workload-cards"></div>
+              </div>
+
+              <div class="control-block">
+                <span class="control-label">Replay source</span>
+                <div id="mode-toggle" class="segmented-control"></div>
+              </div>
+
+              <div class="control-block control-block-wide">
+                <span class="control-label">Preset cases</span>
+                <div id="preset-buttons" class="preset-buttons"></div>
+                <p id="preset-description" class="panel-copy preset-description"></p>
+              </div>
+
+              <label class="control-block control-block-wide">
+                <span class="control-label">Memory budget</span>
+                <div class="slider-row">
+                  <input id="budget-slider" type="range" min="4096" max="4096" step="4096" value="4096" />
+                  <strong id="budget-readout" class="budget-readout"></strong>
+                </div>
+              </label>
+            </div>
+
+            <div class="action-row">
+              <button id="run-button">Replay from start</button>
+              <button id="play-toggle" class="secondary-button" disabled>Replay from start</button>
+              <span id="run-message" class="run-message">Loading replay…</span>
+            </div>
+          </div>
+
+          <section class="verdict-strip panel">
+            <div class="panel-header">
+              <div>
+                <h2>What happened under this budget</h2>
+                <p id="verdict-text" class="panel-copy"></p>
+              </div>
+              <span id="case-pill" class="case-pill"></span>
+            </div>
+            <div id="replay-progress" class="progress-row"></div>
+          </section>
+
+          <section class="comparison-grid">
+            <article class="panel comparison-card">
+              <div class="card-header">
+                <div>
+                  <p class="system-eyebrow">System A</p>
+                  <h2>RAW baseline</h2>
+                </div>
+                <span id="raw-state" class="status-pill"></span>
+              </div>
+              <dl id="raw-metrics" class="metric-list"></dl>
+            </article>
+
+            <article class="panel comparison-card">
+              <div class="card-header">
+                <div>
+                  <p class="system-eyebrow">System B</p>
+                  <h2>RAMLab accepted stack</h2>
+                </div>
+                <span id="ramlab-state" class="status-pill"></span>
+              </div>
+              <dl id="ramlab-metrics" class="metric-list"></dl>
+            </article>
+          </section>
+        </section>
+
+        <section id="timeline-screen" class="screen" hidden>
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Step-by-step replay</h2>
+                <p id="timeline-summary" class="panel-copy"></p>
+              </div>
+              <div class="timeline-actions">
+                <button id="timeline-play" class="secondary-button" disabled>Play</button>
+                <button id="timeline-reset" class="ghost-button" disabled>Reset</button>
+              </div>
+            </div>
+
+            <label class="control-block">
+              <span class="control-label">Current step</span>
+              <div class="slider-row">
+                <input id="timeline-slider" type="range" min="0" max="1" step="1" value="0" disabled />
+                <strong id="timeline-step-readout" class="budget-readout">Step 0</strong>
+              </div>
+            </label>
+
+            <div id="timeline-chart" class="timeline-chart"></div>
+
+            <div class="timeline-insights">
+              <article class="panel insight-card">
+                <h3>Current pressure</h3>
+                <p id="pressure-text" class="panel-copy"></p>
+              </article>
+              <article class="panel insight-card">
+                <h3>Key events</h3>
+                <ul id="event-list" class="event-list"></ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="proof-screen" class="screen" hidden>
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Proof behind this replay</h2>
+                <p class="panel-copy">
+                  These are the exact files and commands behind the replay you are looking at right now.
+                </p>
+              </div>
+            </div>
+
+            <div class="proof-quick-actions">
+              <h3>Quick proof access</h3>
+              <div id="proof-quick-links" class="quick-proof-links"></div>
+            </div>
+
+            <div class="proof-summary">
+              <article class="proof-note">
+                <h3>What this demo proves</h3>
+                <p id="proof-claim"></p>
+              </article>
+              <article class="proof-note">
+                <h3>What this demo does not prove</h3>
+                <p id="proof-limit"></p>
+              </article>
+              <article class="proof-note">
+                <h3>Replay command</h3>
+                <pre id="proof-command" class="code-block"></pre>
+              </article>
+            </div>
+
+            <div id="proof-files" class="proof-grid"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="proof-card-template">
+      <article class="proof-card">
+        <h3 class="proof-label"></h3>
+        <p class="proof-path"></p>
+        <div class="button-row">
+          <a class="ghost-button proof-open" target="_blank" rel="noreferrer">Open</a>
+          <button class="ghost-button proof-copy">Copy path</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

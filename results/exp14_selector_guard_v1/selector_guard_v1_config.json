@@ -1,0 +1,56 @@
+{
+  "off_target_workloads": [
+    "browser",
+    "ide"
+  ],
+  "report_date": "2026-03-25",
+  "runs": [
+    "browser_fixture_run",
+    "ide_fixture_run",
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "variants": [
+    {
+      "delta_min": 0.8,
+      "irregular_byte_repeat_max": null,
+      "irregular_delta_max": 0.1,
+      "irregular_entropy_min": 3.5,
+      "irregular_pointer_max": 0.125,
+      "irregular_zero_max": 0.6,
+      "pointer_min": 0.5,
+      "variant_name": "baseline"
+    },
+    {
+      "delta_min": 0.9,
+      "irregular_byte_repeat_max": null,
+      "irregular_delta_max": 0.1,
+      "irregular_entropy_min": 3.5,
+      "irregular_pointer_max": 0.125,
+      "irregular_zero_max": 0.6,
+      "pointer_min": 0.5,
+      "variant_name": "delta_min_0_90"
+    },
+    {
+      "delta_min": 0.8,
+      "irregular_byte_repeat_max": null,
+      "irregular_delta_max": 0.05,
+      "irregular_entropy_min": 3.5,
+      "irregular_pointer_max": 0.125,
+      "irregular_zero_max": 0.6,
+      "pointer_min": 0.5,
+      "variant_name": "irregular_delta_max_0_05"
+    },
+    {
+      "delta_min": 0.8,
+      "irregular_byte_repeat_max": 0.5,
+      "irregular_delta_max": 0.1,
+      "irregular_entropy_min": 3.5,
+      "irregular_pointer_max": 0.125,
+      "irregular_zero_max": 0.6,
+      "pointer_min": 0.5,
+      "variant_name": "byte_repeat_guard_0_50"
+    }
+  ]
+}

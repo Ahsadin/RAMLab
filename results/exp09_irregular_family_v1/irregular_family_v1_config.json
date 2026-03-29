@@ -1,0 +1,26 @@
+{
+  "date_stamp": "2026-03-24",
+  "pool_targets": [
+    "RAW",
+    "BASE_DELTA",
+    "FIXED_SIZE_LINE",
+    "STRUCTURED_DELTA_V1",
+    "IRREGULAR_LINE_V1",
+    "SPLIT_FAMILY_V1"
+  ],
+  "runs": [
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "spill_slack_bytes": 24,
+  "target_trace_length": 128,
+  "target_update_count": 128,
+  "trace_formats": [
+    "RAW",
+    "BASE_DELTA",
+    "FIXED_SIZE_LINE",
+    "STRUCTURED_DELTA_V1",
+    "IRREGULAR_LINE_V1"
+  ]
+}

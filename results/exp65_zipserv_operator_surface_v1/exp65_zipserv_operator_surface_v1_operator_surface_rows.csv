@@ -1,0 +1,4 @@
+pool_name,total_access_count,point_read_word_count,equality_first_match_count,point_write_word_count,point_increment_word_count,compare_and_swap_count,exp55_operator_coverage,exp64_operator_coverage,zipserv_operator_coverage,note
+controller_crossfire_mix_96,4096,866,832,816,800,782,1.0,1.0,0.415,ZipServ proxy counts only point-read and equality-first-match as complete fused operator coverage on this mixed operator surface.
+controller_full_stack_mix_120,5120,1076,1054,1020,994,976,1.0,1.0,0.416,ZipServ proxy counts only point-read and equality-first-match as complete fused operator coverage on this mixed operator surface.
+controller_rotation_mix_72,3072,644,624,614,602,588,1.0,1.0,0.413,ZipServ proxy counts only point-read and equality-first-match as complete fused operator coverage on this mixed operator surface.

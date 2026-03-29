@@ -1,0 +1,49 @@
+{
+  "benchmark_caps": {
+    "churn_cap_bytes": 81920,
+    "crossover_cap_bytes": 49152
+  },
+  "budget_accounting": {
+    "directory_bytes_by_engine": {
+      "ramlab": 40199,
+      "raw": 9336,
+      "truth": 9336
+    },
+    "ramlab_total_possible_resident_bytes": 50976,
+    "raw_total_possible_resident_bytes": 447608,
+    "shared_headroom_bytes": 67108864
+  },
+  "headroom_bytes": 67108864,
+  "normalized_dataset_path": "results/hotset_service_v1/mini/normalized_records.jsonl",
+  "normalized_dataset_sha256": "be138c694bcaf725571c9fcfdb1400b6491e340b9720ef9c78b7f0ca08771e58",
+  "prepared_files": {
+    "facet_directory_path": "results/hotset_service_v1/mini/prepared/facet_directory.json",
+    "facet_pack_path": "results/hotset_service_v1/mini/prepared/facet_postings.pack",
+    "ramlab_catalog_path": "results/hotset_service_v1/mini/prepared/ramlab_block_catalog.json",
+    "ramlab_pack_path": "results/hotset_service_v1/mini/prepared/ramlab_blocks.pack",
+    "record_directory_path": "results/hotset_service_v1/mini/prepared/records_directory.json",
+    "record_pack_path": "results/hotset_service_v1/mini/prepared/records.pack",
+    "token_directory_path": "results/hotset_service_v1/mini/prepared/token_directory.json",
+    "token_pack_path": "results/hotset_service_v1/mini/prepared/token_postings.pack"
+  },
+  "record_count": 12,
+  "source": {
+    "record_limit": null,
+    "source_checksum_sha256": "190c953c57c697ef06459b4294e500919c995806e814316e0789906caba7ffef",
+    "source_path": "projects/hotset_service_v1/05_testing/fixtures/mini_arxiv_feed.xml",
+    "source_type": "fixture"
+  },
+  "tier": "mini",
+  "traces": {
+    "churn_trace_path": "results/hotset_service_v1/mini/traces/churn_trace.json",
+    "crossover_trace_path": "results/hotset_service_v1/mini/traces/crossover_trace.json"
+  },
+  "years": [
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998
+  ]
+}

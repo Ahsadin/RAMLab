@@ -1,0 +1,88 @@
+{
+  "default_broader_runs": [
+    "browser_fixture_run",
+    "ide_fixture_run",
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "irregular_raw_line_counts": [
+    13,
+    14
+  ],
+  "irregular_seeds": [
+    1,
+    7,
+    11,
+    13
+  ],
+  "pool_names": [
+    "existing_all_pages_34",
+    "boundary_pressure_mix_34",
+    "boundary_crossfire_mix_46",
+    "full_stack_mix_54"
+  ],
+  "report_date": "2026-03-26",
+  "runs": [
+    "browser_fixture_run",
+    "ide_fixture_run",
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "stack_names": [
+    "RAW",
+    "IRREGULAR_LINE_V4_SPILL12",
+    "IRREGULAR_LINE_V5_SPILL14",
+    "REFRESHED_GUARDED_SPLIT_EXACT_V5_SPILL12",
+    "REFRESHED_SPLIT_EXACT_V6_SPILL14",
+    "REFRESHED_GUARDED_SPLIT_EXACT_V6_SPILL14"
+  ],
+  "structured_profiles": {
+    "edge_pair_wide8": [
+      0,
+      1,
+      2,
+      3,
+      508,
+      509,
+      510,
+      511
+    ],
+    "hot_wide8": [
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255
+    ],
+    "stripe_wide8": [
+      0,
+      64,
+      128,
+      192,
+      256,
+      320,
+      384,
+      448
+    ],
+    "tail_wide8": [
+      504,
+      505,
+      506,
+      507,
+      508,
+      509,
+      510,
+      511
+    ]
+  },
+  "structured_seeds": [
+    1,
+    5,
+    11
+  ]
+}

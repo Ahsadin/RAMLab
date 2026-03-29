@@ -1,0 +1,21 @@
+{
+  "guarded_selector_thresholds": {
+    "delta_byte_repeat_max": 0.5,
+    "delta_min": 0.8,
+    "irregular_byte_repeat_max": 0.5,
+    "irregular_delta_max": 0.1,
+    "irregular_entropy_min": 3.5,
+    "irregular_pointer_max": 0.125,
+    "irregular_zero_max": 0.6,
+    "pointer_min": 0.5
+  },
+  "guarded_selector_variant": "delta_route_repeat_guard_0_50",
+  "report_date": "2026-03-25",
+  "runs": [
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "target_trace_length": 128,
+  "target_update_count": 128
+}

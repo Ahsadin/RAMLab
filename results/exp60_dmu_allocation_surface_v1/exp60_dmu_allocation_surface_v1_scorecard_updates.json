@@ -1,0 +1,12 @@
+{
+  "decisions": [
+    {
+      "comparator_id": "DMU",
+      "comparison_method": "proxy_adapter",
+      "status": "open_gap",
+      "blocking_gap": "Exp60 converted DMU from a paper-only row into a bounded allocation-surface proxy, but `controller_crossfire_mix_96`, `controller_full_stack_mix_120`, `controller_rotation_mix_72` still leaves DMU ahead of Exp55 on effective capacity after accounting for size classes, packing-tail slack, translation metadata, and size-change relocations. The remaining DMU gap is now a real exact-tier system gap on this benchmark surface, not just a missing literature row.",
+      "results_ref": "results/exp60_dmu_allocation_surface_v1/exp60_dmu_allocation_surface_v1_report.md",
+      "limitations_ref": "results/exp60_dmu_allocation_surface_v1/exp60_dmu_allocation_surface_v1_adapter_limitations.csv"
+    }
+  ]
+}

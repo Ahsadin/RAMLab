@@ -1,0 +1,1 @@
+/opt/homebrew/opt/python@3.14/bin/python3.14 projects/hotset_service_v1/04_execution/hotset_service.py --mode truth --tier mini --port 55770 --internal-budget-bytes 0

@@ -1,0 +1,1331 @@
+$ make test
+[start] 2026-03-28T08:14:54Z
+python3 -m unittest discover -s tests -p "test_*.py"
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...EEEEEEE........EEEEEE...........EEEEEEEEEEEEEEEE
+======================================================================
+ERROR: test_backing_compressed_working_set_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_backing_compressed_working_set_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_backing_compressed_working_set_v1.py", line 5, in <module>
+    from benchmarks.realworld import backing_compressed_working_set_v1 as exp43
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/backing_compressed_working_set_v1.py", line 10, in <module>
+    from . import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_backing_direct_update_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_backing_direct_update_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_backing_direct_update_v1.py", line 5, in <module>
+    from benchmarks.realworld import backing_direct_update_v1 as exp44
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/backing_direct_update_v1.py", line 10, in <module>
+    from . import backing_compressed_working_set_v1 as exp43
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/backing_compressed_working_set_v1.py", line 10, in <module>
+    from . import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_bounded_exact_patch_overlay_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_bounded_exact_patch_overlay_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_bounded_exact_patch_overlay_v1.py", line 6, in <module>
+    from benchmarks.realworld import bounded_exact_patch_overlay_v1 as exp45
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/bounded_exact_patch_overlay_v1.py", line 8, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_broader_validation_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_broader_validation_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_broader_validation_v1.py", line 5, in <module>
+    from benchmarks.realworld.broader_validation_v1 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/broader_validation_v1.py", line 10, in <module>
+    from . import irregular_family_v3 as exp23
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_family_v3.py", line 7, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_collapse_envelope_refresh (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_collapse_envelope_refresh
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_collapse_envelope_refresh.py", line 8, in <module>
+    from benchmarks.realworld.collapse_envelope_refresh import run_collapse_envelope_refresh
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/collapse_envelope_refresh.py", line 19, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_collapse_envelope_refresh_v2 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_collapse_envelope_refresh_v2
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_collapse_envelope_refresh_v2.py", line 7, in <module>
+    from benchmarks.realworld.collapse_envelope_refresh_v2 import run_collapse_envelope_refresh_v2
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/collapse_envelope_refresh_v2.py", line 26, in <module>
+    from . import collapse_envelope_refresh as exp17
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/collapse_envelope_refresh.py", line 19, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_controller_blocker_continuity_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_controller_blocker_continuity_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_controller_blocker_continuity_v1.py", line 6, in <module>
+    from benchmarks.realworld import controller_blocker_continuity_v1 as exp39
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_blocker_continuity_v1.py", line 10, in <module>
+    from . import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_controller_blocker_identity_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_controller_blocker_identity_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_controller_blocker_identity_v1.py", line 6, in <module>
+    from benchmarks.realworld import controller_blocker_identity_v1 as exp40
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_blocker_identity_v1.py", line 10, in <module>
+    from . import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_controller_blocker_signature_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_controller_blocker_signature_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_controller_blocker_signature_v1.py", line 6, in <module>
+    from benchmarks.realworld import controller_blocker_signature_v1 as exp38
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_blocker_signature_v1.py", line 10, in <module>
+    from . import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_controller_blocker_tier_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_controller_blocker_tier_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_controller_blocker_tier_v1.py", line 6, in <module>
+    from benchmarks.realworld import controller_blocker_tier_v1 as exp37
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_blocker_tier_v1.py", line 10, in <module>
+    from . import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_controller_deployment_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_controller_deployment_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_controller_deployment_v1.py", line 5, in <module>
+    from benchmarks.realworld import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_controller_frontier_depth_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_controller_frontier_depth_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_controller_frontier_depth_v1.py", line 6, in <module>
+    from benchmarks.realworld import controller_blocker_identity_v1 as exp40
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_blocker_identity_v1.py", line 10, in <module>
+    from . import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_controller_margin_memory_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_controller_margin_memory_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_controller_margin_memory_v1.py", line 6, in <module>
+    from benchmarks.realworld import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_controller_observability_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_controller_observability_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_controller_observability_v1.py", line 6, in <module>
+    from benchmarks.realworld import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_controller_policy_v2 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_controller_policy_v2
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_controller_policy_v2.py", line 6, in <module>
+    from benchmarks.realworld import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_controller_policy_v3 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_controller_policy_v3
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_controller_policy_v3.py", line 6, in <module>
+    from benchmarks.realworld import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_controller_preview_class_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_controller_preview_class_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_controller_preview_class_v1.py", line 6, in <module>
+    from benchmarks.realworld import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_controller_short_history_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_controller_short_history_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_controller_short_history_v1.py", line 6, in <module>
+    from benchmarks.realworld import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_exact_tier_head_to_head_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_exact_tier_head_to_head_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_exact_tier_head_to_head_v1.py", line 5, in <module>
+    from benchmarks.realworld import exact_tier_head_to_head_v1 as exp57
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/exact_tier_head_to_head_v1.py", line 18, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_exp58_compresso_fidelity_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_exp58_compresso_fidelity_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_exp58_compresso_fidelity_v1.py", line 5, in <module>
+    from benchmarks.realworld import exp58_compresso_fidelity_v1 as exp58
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/exp58_compresso_fidelity_v1.py", line 13, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_exp59_lcp_resolution_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_exp59_lcp_resolution_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_exp59_lcp_resolution_v1.py", line 5, in <module>
+    from benchmarks.realworld import exp59_lcp_resolution_v1 as exp59
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/exp59_lcp_resolution_v1.py", line 13, in <module>
+    from . import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_exp60_dmu_allocation_surface_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_exp60_dmu_allocation_surface_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_exp60_dmu_allocation_surface_v1.py", line 6, in <module>
+    from benchmarks.realworld import exp60_dmu_allocation_surface_v1 as exp60
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/exp60_dmu_allocation_surface_v1.py", line 14, in <module>
+    from . import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_exp61_dylect_translation_surface_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_exp61_dylect_translation_surface_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_exp61_dylect_translation_surface_v1.py", line 8, in <module>
+    from benchmarks.realworld import exp61_dylect_translation_surface_v1 as exp61
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/exp61_dylect_translation_surface_v1.py", line 12, in <module>
+    from . import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_exp62_dmu_gap_targeted_redesign_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_exp62_dmu_gap_targeted_redesign_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_exp62_dmu_gap_targeted_redesign_v1.py", line 5, in <module>
+    from benchmarks.realworld import exp62_dmu_gap_targeted_redesign_v1 as exp62
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/exp62_dmu_gap_targeted_redesign_v1.py", line 9, in <module>
+    from . import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_exp63_dmu_larger_family_redesign_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_exp63_dmu_larger_family_redesign_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_exp63_dmu_larger_family_redesign_v1.py", line 6, in <module>
+    from benchmarks.realworld import exp63_dmu_larger_family_redesign_v1 as exp63
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/exp63_dmu_larger_family_redesign_v1.py", line 10, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_exp64_dmu_architecture_redesign_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_exp64_dmu_architecture_redesign_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_exp64_dmu_architecture_redesign_v1.py", line 5, in <module>
+    from benchmarks.realworld import exp64_dmu_architecture_redesign_v1 as exp64
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/exp64_dmu_architecture_redesign_v1.py", line 11, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_exp65_zipserv_operator_surface_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_exp65_zipserv_operator_surface_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_exp65_zipserv_operator_surface_v1.py", line 5, in <module>
+    from benchmarks.realworld import exp65_zipserv_operator_surface_v1 as exp65
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/exp65_zipserv_operator_surface_v1.py", line 11, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_exp66_baryon_hybrid_staging_surface_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_exp66_baryon_hybrid_staging_surface_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_exp66_baryon_hybrid_staging_surface_v1.py", line 5, in <module>
+    from benchmarks.realworld import exp66_baryon_hybrid_staging_surface_v1 as exp66
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/exp66_baryon_hybrid_staging_surface_v1.py", line 9, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_exp67_zipcxl_tiered_cxl_surface_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_exp67_zipcxl_tiered_cxl_surface_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_exp67_zipcxl_tiered_cxl_surface_v1.py", line 5, in <module>
+    from benchmarks.realworld import exp67_zipcxl_tiered_cxl_surface_v1 as exp67
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/exp67_zipcxl_tiered_cxl_surface_v1.py", line 9, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_exp68_archer_grouped_page_surface_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_exp68_archer_grouped_page_surface_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_exp68_archer_grouped_page_surface_v1.py", line 5, in <module>
+    from benchmarks.realworld import exp68_archer_grouped_page_surface_v1 as exp68
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/exp68_archer_grouped_page_surface_v1.py", line 11, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_exp69_operator_aware_gap_targeted_redesign_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_exp69_operator_aware_gap_targeted_redesign_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_exp69_operator_aware_gap_targeted_redesign_v1.py", line 5, in <module>
+    from benchmarks.realworld import exp69_operator_aware_gap_targeted_redesign_v1 as exp69
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/exp69_operator_aware_gap_targeted_redesign_v1.py", line 9, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_exp70_baryon_system_program_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_exp70_baryon_system_program_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_exp70_baryon_system_program_v1.py", line 5, in <module>
+    from benchmarks.realworld import exp70_baryon_system_program_v1 as exp70
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/exp70_baryon_system_program_v1.py", line 8, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_irregular_boundary_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_irregular_boundary_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_irregular_boundary_v1.py", line 5, in <module>
+    from benchmarks.realworld.broader_validation_v1 import _build_adversarial_pages
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/broader_validation_v1.py", line 10, in <module>
+    from . import irregular_family_v3 as exp23
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_family_v3.py", line 7, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_irregular_boundary_v2 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_irregular_boundary_v2
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_irregular_boundary_v2.py", line 5, in <module>
+    from benchmarks.realworld import broader_validation_v1 as exp24
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/broader_validation_v1.py", line 10, in <module>
+    from . import irregular_family_v3 as exp23
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_family_v3.py", line 7, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_irregular_boundary_v3 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_irregular_boundary_v3
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_irregular_boundary_v3.py", line 5, in <module>
+    from benchmarks.realworld import broader_validation_v1 as exp24
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/broader_validation_v1.py", line 10, in <module>
+    from . import irregular_family_v3 as exp23
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_family_v3.py", line 7, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_irregular_line_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_irregular_line_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_irregular_line_v1.py", line 8, in <module>
+    from benchmarks.realworld.irregular_family_v1 import run_irregular_family_v1
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_family_v1.py", line 8, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_irregular_line_v2 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_irregular_line_v2
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_irregular_line_v2.py", line 8, in <module>
+    from benchmarks.realworld.irregular_family_v2 import run_irregular_family_v2
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_family_v2.py", line 7, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_irregular_line_v3 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_irregular_line_v3
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_irregular_line_v3.py", line 8, in <module>
+    from benchmarks.realworld.irregular_family_v3 import run_irregular_family_v3
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_family_v3.py", line 7, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_mutation_gap (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mutation_gap
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_mutation_gap.py", line 5, in <module>
+    from benchmarks.realworld.mutation_gap import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/mutation_gap.py", line 23, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_operator_aware_family_redesign_v2 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_operator_aware_family_redesign_v2
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_operator_aware_family_redesign_v2.py", line 5, in <module>
+    from benchmarks.realworld import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_operator_aware_format_redesign_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_operator_aware_format_redesign_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_operator_aware_format_redesign_v1.py", line 5, in <module>
+    from benchmarks.realworld import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_operator_aware_partial_commit_coverage_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_operator_aware_partial_commit_coverage_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_operator_aware_partial_commit_coverage_v1.py", line 5, in <module>
+    from benchmarks.realworld import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_operator_aware_reserve_release_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_operator_aware_reserve_release_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_operator_aware_reserve_release_v1.py", line 5, in <module>
+    from benchmarks.realworld import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_operator_aware_tail_cost_reduction_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_operator_aware_tail_cost_reduction_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_operator_aware_tail_cost_reduction_v1.py", line 5, in <module>
+    from benchmarks.realworld import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_operator_probes (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_operator_probes
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_operator_probes.py", line 8, in <module>
+    from benchmarks.realworld.operator_probes import probe_trace_runs
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/operator_probes.py", line 9, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_requirements_ablation (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_requirements_ablation
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_requirements_ablation.py", line 5, in <module>
+    from benchmarks.realworld.requirements_ablation import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/requirements_ablation.py", line 8, in <module>
+    from simulator.operators.word64 import execute_raw_actual_update, words_from_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_residency_policy (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_residency_policy
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_residency_policy.py", line 5, in <module>
+    from benchmarks.realworld.residency_policy import run_residency_policy_simulation
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/residency_policy.py", line 9, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_selector_broader_validation (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_selector_broader_validation
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_selector_broader_validation.py", line 8, in <module>
+    from benchmarks.realworld.selector_broader_validation import run_selector_broader_validation
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/selector_broader_validation.py", line 8, in <module>
+    from .operator_probes import DEFAULT_RUNS, TARGET_PROBE_FAMILIES
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/operator_probes.py", line 9, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_selector_frontier (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_selector_frontier
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_selector_frontier.py", line 8, in <module>
+    from benchmarks.realworld.selector_frontier import run_selector_frontier
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/selector_frontier.py", line 9, in <module>
+    from .operator_probes import DEFAULT_RUNS
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/operator_probes.py", line 9, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_selector_guard_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_selector_guard_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_selector_guard_v1.py", line 8, in <module>
+    from benchmarks.realworld.selector_guard_v1 import run_selector_guard_v1
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/selector_guard_v1.py", line 9, in <module>
+    from .operator_probes import DEFAULT_RUNS
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/operator_probes.py", line 9, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_selector_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_selector_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_selector_v1.py", line 8, in <module>
+    from benchmarks.realworld.selector_v1 import SELECTOR_POLICY_NAME, run_selector_v1
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/selector_v1.py", line 9, in <module>
+    from .operator_probes import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/operator_probes.py", line 9, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_split_architecture_v2 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_split_architecture_v2
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_split_architecture_v2.py", line 8, in <module>
+    from benchmarks.realworld.split_architecture_v2 import run_split_architecture_v2
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/split_architecture_v2.py", line 7, in <module>
+    from . import irregular_family_v2 as exp19
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_family_v2.py", line 7, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_split_exact_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_split_exact_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_split_exact_v1.py", line 8, in <module>
+    from benchmarks.realworld.split_architecture_v1 import run_split_architecture_v1
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/split_architecture_v1.py", line 8, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_split_policy_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_split_policy_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_split_policy_v1.py", line 8, in <module>
+    from benchmarks.realworld.split_policy_v1 import run_split_policy_v1
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/split_policy_v1.py", line 8, in <module>
+    from .operator_probes import DEFAULT_RUNS
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/operator_probes.py", line 9, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_stack_broader_v2 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_stack_broader_v2
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_stack_broader_v2.py", line 5, in <module>
+    from benchmarks.realworld import irregular_boundary_v1 as exp25
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v1.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_stack_broader_v3 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_stack_broader_v3
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_stack_broader_v3.py", line 5, in <module>
+    from benchmarks.realworld import stack_broader_v3 as exp28
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/stack_broader_v3.py", line 10, in <module>
+    from . import broader_validation_v1 as exp24
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/broader_validation_v1.py", line 10, in <module>
+    from . import irregular_family_v3 as exp23
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_family_v3.py", line 7, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_stack_frontier_interface_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_stack_frontier_interface_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_stack_frontier_interface_v1.py", line 6, in <module>
+    from benchmarks.realworld import controller_frontier_depth_v1 as exp41
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_frontier_depth_v1.py", line 10, in <module>
+    from . import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_structured_delta_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_structured_delta_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_structured_delta_v1.py", line 8, in <module>
+    from benchmarks.realworld.structured_family_v1 import run_structured_family_v1
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/structured_family_v1.py", line 8, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_structured_delta_v2 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_structured_delta_v2
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_structured_delta_v2.py", line 8, in <module>
+    from benchmarks.realworld.structured_family_v2 import run_structured_family_v2
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/structured_family_v2.py", line 8, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_structured_delta_v3 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_structured_delta_v3
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_structured_delta_v3.py", line 8, in <module>
+    from benchmarks.realworld.structured_family_v3 import run_structured_family_v3
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/structured_family_v3.py", line 7, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_structured_guard_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_structured_guard_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_structured_guard_v1.py", line 8, in <module>
+    from benchmarks.realworld.structured_guard_v1 import run_structured_guard_v1
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/structured_guard_v1.py", line 9, in <module>
+    from .operator_probes import DEFAULT_RUNS
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/operator_probes.py", line 9, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_tier_b_fused_decode_op_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_tier_b_fused_decode_op_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_tier_b_fused_decode_op_v1.py", line 5, in <module>
+    from benchmarks.realworld import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_tier_b_rmw_preview_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_tier_b_rmw_preview_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_tier_b_rmw_preview_v1.py", line 5, in <module>
+    from benchmarks.realworld import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_tier_b_write_coverage_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_tier_b_write_coverage_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_tier_b_write_coverage_v1.py", line 5, in <module>
+    from benchmarks.realworld import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_tier_b_write_fused_commit_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_tier_b_write_fused_commit_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_tier_b_write_fused_commit_v1.py", line 5, in <module>
+    from benchmarks.realworld import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_write_aware_page_family_redesign_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_write_aware_page_family_redesign_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_write_aware_page_family_redesign_v1.py", line 5, in <module>
+    from benchmarks.realworld import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+======================================================================
+ERROR: test_write_local_irregular_lineage_v1 (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_write_local_irregular_lineage_v1
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/tests/test_write_local_irregular_lineage_v1.py", line 5, in <module>
+    from benchmarks.realworld import controller_deployment_v1 as exp30
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/controller_deployment_v1.py", line 10, in <module>
+    from . import irregular_boundary_v3 as exp29
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/irregular_boundary_v3.py", line 7, in <module>
+    from simulator.operators.word64 import build_irregular_line_v3_probe_page
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+
+
+----------------------------------------------------------------------
+Ran 89 tests in 0.207s
+
+FAILED (errors=67)
+make: *** [test] Error 1
+[exit_code] 2
+[duration_s] 1

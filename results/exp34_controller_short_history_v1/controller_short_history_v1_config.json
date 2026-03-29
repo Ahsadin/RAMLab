@@ -1,0 +1,95 @@
+{
+  "policies": [
+    {
+      "cooldown_after_eviction": 0,
+      "gate_on_bytes_saved": false,
+      "policy_name": "ACTIVE_SLOT_LRU",
+      "rationale": "Exp30 baseline: admit on access and evict the least-recently-used compressed slot.",
+      "retained_reentry_rejection_threshold": 0,
+      "value_mode": "lru"
+    },
+    {
+      "cooldown_after_eviction": 0,
+      "gate_on_bytes_saved": true,
+      "policy_name": "BYTE_GAIN_ADMISSION_V1",
+      "rationale": "Only admit a RAW page when its byte savings beat the weakest resident compressed slot.",
+      "retained_reentry_rejection_threshold": 0,
+      "value_mode": "bytes_only"
+    },
+    {
+      "cooldown_after_eviction": 0,
+      "gate_on_bytes_saved": true,
+      "policy_name": "RISK_TIER_TIEBREAK_V1",
+      "rationale": "Keep byte-gain gating, but break close value ties in favor of lower-risk routed formats.",
+      "retained_reentry_rejection_threshold": 0,
+      "value_mode": "bytes_then_risk"
+    },
+    {
+      "cooldown_after_eviction": 0,
+      "gate_on_bytes_saved": true,
+      "policy_name": "VISIBLE_HEADROOM_TIEBREAK_V1",
+      "rationale": "Keep byte-gain gating, but break close value ties in favor of pages with more currently visible bounded local headroom.",
+      "retained_reentry_rejection_threshold": 0,
+      "value_mode": "bytes_then_headroom"
+    },
+    {
+      "cooldown_after_eviction": 0,
+      "gate_on_bytes_saved": true,
+      "policy_name": "RETAINED_HEADROOM_RETRY2_V1",
+      "rationale": "Keep byte-gain admission, but after two rejected re-entry attempts let a controller-evicted page with retained positive local headroom force one retry into compressed residency.",
+      "retained_reentry_rejection_threshold": 2,
+      "value_mode": "bytes_then_headroom"
+    },
+    {
+      "cooldown_after_eviction": 0,
+      "gate_on_bytes_saved": true,
+      "policy_name": "RETAINED_HEADROOM_RETRY1_V1",
+      "rationale": "Keep byte-gain admission, but after one rejected re-entry attempt let a controller-evicted page with retained positive local headroom force one retry into compressed residency.",
+      "retained_reentry_rejection_threshold": 1,
+      "value_mode": "bytes_then_headroom"
+    }
+  ],
+  "report_date": "2026-03-26",
+  "runs": [
+    "browser_fixture_run",
+    "ide_fixture_run",
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "stack_names": [
+    "RAW",
+    "REFRESHED_GUARDED_SPLIT_EXACT_V6_SPILL14",
+    "REFRESHED_SPLIT_EXACT_V7_SPILL16",
+    "REFRESHED_GUARDED_SPLIT_EXACT_V7_SPILL16"
+  ],
+  "stress_specs": [
+    {
+      "compressed_slot_budget": 28,
+      "global_access_count": 3072,
+      "hot_window": 12,
+      "phase_length": 256,
+      "pool_name": "controller_rotation_mix_72",
+      "rationale": "First controller-pressure mix: full Exp29 stack plus extra frontier pages under rotating hot-set pressure.",
+      "warm_window": 24
+    },
+    {
+      "compressed_slot_budget": 32,
+      "global_access_count": 4096,
+      "hot_window": 16,
+      "phase_length": 256,
+      "pool_name": "controller_crossfire_mix_96",
+      "rationale": "Larger mixed pool with stronger frontier re-entry and boundary crossfire.",
+      "warm_window": 32
+    },
+    {
+      "compressed_slot_budget": 40,
+      "global_access_count": 5120,
+      "hot_window": 20,
+      "phase_length": 256,
+      "pool_name": "controller_full_stack_mix_120",
+      "rationale": "Largest current controller pool with sustained churn and repeated hot-set turnover.",
+      "warm_window": 40
+    }
+  ]
+}

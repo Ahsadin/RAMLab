@@ -1,0 +1,16 @@
+$ make residency-policy
+[start] 2026-03-28T08:14:55Z
+python3 -m benchmarks.realworld.residency_policy
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/benchmarks/realworld/residency_policy.py", line 9, in <module>
+    from simulator.operators.word64 import (
+  File "/Users/ahsadin/Documents/RAMLab_exp71_clean/simulator/operators/word64.py", line 131, in <module>
+    FullScanQuery = EqualityScanQuery | RangeCompareQuery | SumQuery
+TypeError: unsupported operand type(s) for |: 'type' and 'type'
+make: *** [residency-policy] Error 1
+[exit_code] 2
+[duration_s] 1

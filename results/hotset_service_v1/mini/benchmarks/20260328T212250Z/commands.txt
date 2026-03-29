@@ -1,0 +1,9 @@
+[crossover_trace]
+/opt/homebrew/opt/python@3.14/bin/python3.14 projects/hotset_service_v1/04_execution/hotset_service.py --mode truth --tier mini --port 55770 --internal-budget-bytes 0
+/opt/homebrew/opt/python@3.14/bin/python3.14 projects/hotset_service_v1/04_execution/hotset_service.py --mode raw --tier mini --port 55803 --internal-budget-bytes 49152
+/opt/homebrew/opt/python@3.14/bin/python3.14 projects/hotset_service_v1/04_execution/hotset_service.py --mode ramlab --tier mini --port 55813 --internal-budget-bytes 49152
+
+[churn_trace]
+/opt/homebrew/opt/python@3.14/bin/python3.14 projects/hotset_service_v1/04_execution/hotset_service.py --mode truth --tier mini --port 55853 --internal-budget-bytes 0
+/opt/homebrew/opt/python@3.14/bin/python3.14 projects/hotset_service_v1/04_execution/hotset_service.py --mode raw --tier mini --port 55886 --internal-budget-bytes 81920
+/opt/homebrew/opt/python@3.14/bin/python3.14 projects/hotset_service_v1/04_execution/hotset_service.py --mode ramlab --tier mini --port 55908 --internal-budget-bytes 81920

@@ -1,0 +1,25 @@
+{
+  "default_runs": [
+    "browser_fixture_run",
+    "ide_fixture_run",
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "frozen_exp55_stack": "REFRESHED_GUARDED_SPLIT_EXACT_V7_SPILL16",
+  "reference_dmu_results_path": "results/exp60_dmu_allocation_surface_v1/exp60_dmu_allocation_surface_v1_pool_rows.csv",
+  "report_date": "2026-03-27",
+  "selected_main_variant": "EXP62_ZERO_SPARSE",
+  "variant_rules": [
+    {
+      "rescue_kind": "zero_only",
+      "rescue_rule_text": "guarded RAW abstains upgrade to the existing irregular family when zero_fraction >= 0.95",
+      "system_id": "EXP62_ZERO_ONLY"
+    },
+    {
+      "rescue_kind": "zero_sparse",
+      "rescue_rule_text": "guarded RAW abstains upgrade to the existing irregular family when zero_fraction >= 0.95 or when zero_fraction >= 0.75 and entropy <= 2.5",
+      "system_id": "EXP62_ZERO_SPARSE"
+    }
+  ]
+}

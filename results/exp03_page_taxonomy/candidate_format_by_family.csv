@@ -1,0 +1,7 @@
+family_label,best_format,avg_ratio,promotion_frequency,avg_random_read_latency
+delta-friendly,BASE_DELTA,3.938,0.0,9.0
+pointer-rich,BASE_DELTA,3.938,0.0,9.0
+repeated-structure,DICT_TILE,2.537,0.0,9.0
+sparse-bitmap,DICT_TILE,8.38,0.0,3.0
+tokenizable-text-code,DICT_TILE,1.236,0.0,9.0
+zero-heavy,RLE,22.454,1.0,15.8

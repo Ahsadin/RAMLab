@@ -1,0 +1,33 @@
+{
+  "baseline_models": [
+    "BYTE_GAIN_ADMISSION_V1",
+    "BACKING_COMPRESSED_WORKING_SET_V1",
+    "BACKING_DIRECT_UPDATE_V1",
+    "TIER_B_FUSED_DECODE_OP_V1",
+    "TIER_B_WRITE_FUSED_COMMIT_V1",
+    "TIER_B_WRITE_COVERAGE_V1",
+    "WRITE_AWARE_PAGE_FAMILY_REDESIGN_V1"
+  ],
+  "candidate_model": "WRITE_LOCAL_IRREGULAR_LINEAGE_V1",
+  "hot_window_budgets": {
+    "controller_crossfire_mix_96": 8,
+    "controller_full_stack_mix_120": 10,
+    "controller_rotation_mix_72": 7
+  },
+  "report_date": "2026-03-27",
+  "runs": [
+    "browser_fixture_run",
+    "ide_fixture_run",
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "spill14_write_local_format": {
+    "allow_write_local_tail_mode": true,
+    "format_name": "IRREGULAR_LINE_V8_WRITE_LOCAL_SPILL14",
+    "max_inline_raw_lines": 0,
+    "max_spill_lines": 14,
+    "spill_slack_bytes": 24
+  },
+  "spill16_control_format": "IRREGULAR_LINE_V6_SPILL16"
+}

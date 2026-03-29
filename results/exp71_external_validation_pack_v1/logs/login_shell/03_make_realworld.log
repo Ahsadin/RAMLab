@@ -1,0 +1,13 @@
+$ make realworld
+[start] 2026-03-28T08:41:07.992057+00:00
+python3 -m benchmarks.realworld.demo
+Wrote results/exp02_trace_mining/collection_summary.csv
+Wrote results/exp02_trace_mining/collection_report.md
+Wrote experiments/exp02_trace_mining/REPORT_2026-03-24.md
+Wrote results/exp03_page_taxonomy/taxonomy_page_summaries.csv
+Wrote results/exp03_page_taxonomy/taxonomy_distribution.csv
+Wrote results/exp03_page_taxonomy/realworld_baseline_results.csv
+Wrote results/exp03_page_taxonomy/family_examples.csv
+Wrote experiments/exp03_page_taxonomy/REPORT_2026-03-24.md
+[exit_code] 0
+[duration_s] 0.119

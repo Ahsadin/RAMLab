@@ -1,0 +1,26 @@
+[
+  {
+    "path": "results/exp56_literature_scorecard_v1/comparison_matrix.csv",
+    "accepted_sha256": "a49e4b50a49ac7f6ef2c9863421f0dcb92d87f7d1e56f64ba52930af2d930d6f",
+    "accepted_on": "2026-03-28",
+    "accepted_source": "results/exp72_outside_validation_intake_v1/outside_validation_intake_status.json"
+  },
+  {
+    "path": "results/exp56_literature_scorecard_v1/open_gaps.json",
+    "accepted_sha256": "e8b81c8323e4a8973c6c399d8bfaabebf79c94e7c6eb7eb85f68fd16d9eda791",
+    "accepted_on": "2026-03-28",
+    "accepted_source": "results/exp72_outside_validation_intake_v1/outside_validation_intake_status.json"
+  },
+  {
+    "path": "results/exp56_literature_scorecard_v1/claim_gate.md",
+    "accepted_sha256": "266e75aff57dc5a735332cbc42a1d0afd4aed9f82c13bc70dfef5cde534eed02",
+    "accepted_on": "2026-03-28",
+    "accepted_source": "results/exp72_outside_validation_intake_v1/outside_validation_intake_status.json"
+  },
+  {
+    "path": "results/exp56_literature_scorecard_v1/literature_scorecard_v1_report.md",
+    "accepted_sha256": "6ade7f4ae73706177dd476a3f6d003283f81d2bdc6756b888785369e2a6773f0",
+    "accepted_on": "2026-03-28",
+    "accepted_source": "results/exp72_outside_validation_intake_v1/outside_validation_intake_status.json"
+  }
+]

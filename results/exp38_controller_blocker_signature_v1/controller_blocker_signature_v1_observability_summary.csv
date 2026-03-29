@@ -1,0 +1,9 @@
+pool_name,policy_name,paired_decision_count,identical_decision_count,identical_decision_fraction,current_visible_signature_equal_count,current_visible_signature_equal_fraction,v7_only_preview_success_count,v7_headroom_advantage_visible_count,v7_headroom_advantage_with_same_bytes_count,v7_headroom_advantage_rejected_in_both_count,v7_only_admit_count,v6_only_admit_count,note
+ALL_POOLS,BYTE_GAIN_ADMISSION_V1,7971,7755,0.973,3137,0.394,216,3744,3528,3681,0,0,"Some bounded signal differences are visible, but they may not change the controller decision."
+ALL_POOLS,RISK_TIER_TIEBREAK_V1,7971,7755,0.973,3137,0.394,216,3744,3528,3681,0,0,"Some bounded signal differences are visible, but they may not change the controller decision."
+controller_crossfire_mix_96,BYTE_GAIN_ADMISSION_V1,2766,2692,0.973,1352,0.489,74,1296,1222,1274,0,0,"Some bounded signal differences are visible, but they may not change the controller decision."
+controller_crossfire_mix_96,RISK_TIER_TIEBREAK_V1,2766,2692,0.973,1352,0.489,74,1296,1222,1274,0,0,"Some bounded signal differences are visible, but they may not change the controller decision."
+controller_full_stack_mix_120,BYTE_GAIN_ADMISSION_V1,3305,3257,0.985,1566,0.474,48,1439,1391,1413,0,0,"Some bounded signal differences are visible, but they may not change the controller decision."
+controller_full_stack_mix_120,RISK_TIER_TIEBREAK_V1,3305,3257,0.985,1566,0.474,48,1439,1391,1413,0,0,"Some bounded signal differences are visible, but they may not change the controller decision."
+controller_rotation_mix_72,BYTE_GAIN_ADMISSION_V1,1900,1806,0.951,219,0.115,94,1009,915,994,0,0,"Some bounded signal differences are visible, but they may not change the controller decision."
+controller_rotation_mix_72,RISK_TIER_TIEBREAK_V1,1900,1806,0.951,219,0.115,94,1009,915,994,0,0,"Some bounded signal differences are visible, but they may not change the controller decision."

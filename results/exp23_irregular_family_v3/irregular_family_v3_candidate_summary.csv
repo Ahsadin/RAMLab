@@ -1,0 +1,4 @@
+candidate_name,spill_slack_bytes,max_spill_lines,exact_correct,update_mixed_hot_cold_earliest_collapse_step,update_bursty_earliest_collapse_step,mixed_mixed_hot_cold_earliest_promotion_step,mixed_bursty_earliest_promotion_step,balanced_guarded_capacity_multiplier,balanced_guarded_minus_baseline,churn_guarded_capacity_multiplier,churn_guarded_minus_baseline,mostly_structured_guarded_capacity_multiplier,mostly_structured_guarded_minus_baseline,verdict,note
+IRREGULAR_LINE_V3_SPILL3,24,3,True,31,54,63,78,1.915,0.028,1.792,0.028,2.365,0.0,partial,Smallest useful bounded release after irregular v2.
+IRREGULAR_LINE_V3_SPILL5,24,5,True,0,66,0,90,1.934,0.047,1.888,0.124,2.365,0.0,partial,First bounded step that analytically clears checked mixed_hot_cold.
+IRREGULAR_LINE_V3_SPILL8,24,8,True,0,0,0,0,1.997,0.11,1.888,0.124,2.365,0.0,winner,First bounded step that analytically carries the checked bursty mixed-irregular envelope.

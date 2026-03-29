@@ -1,0 +1,17 @@
+{
+  "report_date": "2026-03-25",
+  "runs": [
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "target_trace_length": 128,
+  "trace_formats": [
+    "RAW",
+    "BASE_DELTA",
+    "FIXED_SIZE_LINE",
+    "STRUCTURED_DELTA_V1",
+    "IRREGULAR_LINE_V1",
+    "SPLIT_EXACT_V1"
+  ]
+}

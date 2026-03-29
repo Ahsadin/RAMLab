@@ -1,0 +1,315 @@
+{
+  "churn_trace": {
+    "budget_bytes": 81920,
+    "prepared_record_count": 12,
+    "ramlab": {
+      "budget_bytes": 81920,
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "projects/hotset_service_v1/04_execution/hotset_service.py",
+        "--mode",
+        "ramlab",
+        "--tier",
+        "mini",
+        "--port",
+        "55908",
+        "--internal-budget-bytes",
+        "81920"
+      ],
+      "log_payload": {
+        "stderr": "",
+        "stdout": "{\"mode\": \"ramlab\", \"tier\": \"mini\", \"host\": \"127.0.0.1\", \"port\": 55908, \"internal_budget_bytes\": 81920}\n"
+      },
+      "mode": "ramlab",
+      "runner": "local",
+      "trace_result": {
+        "failure_reason": null,
+        "failure_request_index": null,
+        "first_failure_request_id": null,
+        "requests_served": 22,
+        "response_hashes": {
+          "churn-0001": "ea0d9352268b86b863cfe86ebaf1d523b95bbbc5070d56add936e27768e091de",
+          "churn-0002": "d6383fc728f0f707d656870b6d5e7f9766c785671fbf3bdcac10e3bacb3ecc51",
+          "churn-0003": "1f655025c4e800bd119da6d3a66443afadeb0f9d9e870da30a87e110ef6c1ca0",
+          "churn-0004": "5db990a5f4f8f6142941d569c656d18ed21a6f4f4995754346fed70f53af4f8a",
+          "churn-0005": "81919ed41995b13e32cc97b31e3f6610d334af96999004b1d79e648eaba3cef7",
+          "churn-0006": "81f6353cffccec26836badc1feca48fa00c14b85f6c29cedba02c9add17a8ace",
+          "churn-0007": "296266d043d39ac008d09b293e38687528d4fa390180fc8ea7a2850afad7b50e",
+          "churn-0008": "3e91e1c7ff56fb42fa83bab3709e27e10b6ea3521887c7abfb96ba70f26c5661",
+          "churn-0009": "8bbb11a2379c2bcd60117031e24963eed03a1369186e3a7f612a5a6e87f0c03e",
+          "churn-0010": "5ca8630311630518763ce4d767868beb051b8039d220c0c7a905782df2445e28",
+          "churn-0011": "8bb54c9f2693c8596c2c209a4c8469df72e11bd09ffa356e0835a4877d2c217c",
+          "churn-0012": "d83e7eb6443c0cc95b1352bb7995a71348ebd1401ec8ee1bff32a1bd48451dd0",
+          "churn-filter-0001": "3c63491a76ce79b455b4c8cf68f25259862ed3d66c095cc451b1db9ea56e3948",
+          "churn-filter-0006": "3c63491a76ce79b455b4c8cf68f25259862ed3d66c095cc451b1db9ea56e3948",
+          "churn-filter-0011": "3c63491a76ce79b455b4c8cf68f25259862ed3d66c095cc451b1db9ea56e3948",
+          "churn-search-a-0001": "bfa2e94e5deae205e0a99375bf9830f158d51648384dec8854d239d90503bb2b",
+          "churn-search-a-0004": "bfa2e94e5deae205e0a99375bf9830f158d51648384dec8854d239d90503bb2b",
+          "churn-search-a-0007": "bfa2e94e5deae205e0a99375bf9830f158d51648384dec8854d239d90503bb2b",
+          "churn-search-a-0010": "bfa2e94e5deae205e0a99375bf9830f158d51648384dec8854d239d90503bb2b",
+          "churn-search-b-0001": "f2eda007056c0a9019c21ae5ffc7aa3a7ef4fced948e35fe91424e9156decfe4",
+          "churn-search-b-0005": "f2eda007056c0a9019c21ae5ffc7aa3a7ef4fced948e35fe91424e9156decfe4",
+          "churn-search-b-0009": "f2eda007056c0a9019c21ae5ffc7aa3a7ef4fced948e35fe91424e9156decfe4"
+        }
+      }
+    },
+    "ramlab_exact_match": true,
+    "ramlab_mismatches": [],
+    "raw": {
+      "budget_bytes": 81920,
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "projects/hotset_service_v1/04_execution/hotset_service.py",
+        "--mode",
+        "raw",
+        "--tier",
+        "mini",
+        "--port",
+        "55886",
+        "--internal-budget-bytes",
+        "81920"
+      ],
+      "log_payload": {
+        "stderr": "",
+        "stdout": "{\"mode\": \"raw\", \"tier\": \"mini\", \"host\": \"127.0.0.1\", \"port\": 55886, \"internal_budget_bytes\": 81920}\n"
+      },
+      "mode": "raw",
+      "runner": "local",
+      "trace_result": {
+        "failure_reason": "BUDGET_EXCEEDED",
+        "failure_request_index": 15,
+        "first_failure_request_id": "churn-search-a-0007",
+        "requests_served": 13,
+        "response_hashes": {
+          "churn-0001": "ea0d9352268b86b863cfe86ebaf1d523b95bbbc5070d56add936e27768e091de",
+          "churn-0002": "d6383fc728f0f707d656870b6d5e7f9766c785671fbf3bdcac10e3bacb3ecc51",
+          "churn-0003": "1f655025c4e800bd119da6d3a66443afadeb0f9d9e870da30a87e110ef6c1ca0",
+          "churn-0004": "5db990a5f4f8f6142941d569c656d18ed21a6f4f4995754346fed70f53af4f8a",
+          "churn-0005": "81919ed41995b13e32cc97b31e3f6610d334af96999004b1d79e648eaba3cef7",
+          "churn-0006": "81f6353cffccec26836badc1feca48fa00c14b85f6c29cedba02c9add17a8ace",
+          "churn-0007": "296266d043d39ac008d09b293e38687528d4fa390180fc8ea7a2850afad7b50e",
+          "churn-filter-0001": "3c63491a76ce79b455b4c8cf68f25259862ed3d66c095cc451b1db9ea56e3948",
+          "churn-filter-0006": "3c63491a76ce79b455b4c8cf68f25259862ed3d66c095cc451b1db9ea56e3948",
+          "churn-search-a-0001": "bfa2e94e5deae205e0a99375bf9830f158d51648384dec8854d239d90503bb2b",
+          "churn-search-a-0004": "bfa2e94e5deae205e0a99375bf9830f158d51648384dec8854d239d90503bb2b",
+          "churn-search-b-0001": "f2eda007056c0a9019c21ae5ffc7aa3a7ef4fced948e35fe91424e9156decfe4",
+          "churn-search-b-0005": "f2eda007056c0a9019c21ae5ffc7aa3a7ef4fced948e35fe91424e9156decfe4"
+        }
+      }
+    },
+    "raw_exact_match": true,
+    "raw_mismatches": [],
+    "truth": {
+      "budget_bytes": null,
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "projects/hotset_service_v1/04_execution/hotset_service.py",
+        "--mode",
+        "truth",
+        "--tier",
+        "mini",
+        "--port",
+        "55853",
+        "--internal-budget-bytes",
+        "0"
+      ],
+      "log_payload": {
+        "stderr": "",
+        "stdout": "{\"mode\": \"truth\", \"tier\": \"mini\", \"host\": \"127.0.0.1\", \"port\": 55853, \"internal_budget_bytes\": null}\n"
+      },
+      "mode": "truth",
+      "runner": "local",
+      "trace_result": {
+        "failure_reason": null,
+        "failure_request_index": null,
+        "first_failure_request_id": null,
+        "requests_served": 22,
+        "response_hashes": {
+          "churn-0001": "ea0d9352268b86b863cfe86ebaf1d523b95bbbc5070d56add936e27768e091de",
+          "churn-0002": "d6383fc728f0f707d656870b6d5e7f9766c785671fbf3bdcac10e3bacb3ecc51",
+          "churn-0003": "1f655025c4e800bd119da6d3a66443afadeb0f9d9e870da30a87e110ef6c1ca0",
+          "churn-0004": "5db990a5f4f8f6142941d569c656d18ed21a6f4f4995754346fed70f53af4f8a",
+          "churn-0005": "81919ed41995b13e32cc97b31e3f6610d334af96999004b1d79e648eaba3cef7",
+          "churn-0006": "81f6353cffccec26836badc1feca48fa00c14b85f6c29cedba02c9add17a8ace",
+          "churn-0007": "296266d043d39ac008d09b293e38687528d4fa390180fc8ea7a2850afad7b50e",
+          "churn-0008": "3e91e1c7ff56fb42fa83bab3709e27e10b6ea3521887c7abfb96ba70f26c5661",
+          "churn-0009": "8bbb11a2379c2bcd60117031e24963eed03a1369186e3a7f612a5a6e87f0c03e",
+          "churn-0010": "5ca8630311630518763ce4d767868beb051b8039d220c0c7a905782df2445e28",
+          "churn-0011": "8bb54c9f2693c8596c2c209a4c8469df72e11bd09ffa356e0835a4877d2c217c",
+          "churn-0012": "d83e7eb6443c0cc95b1352bb7995a71348ebd1401ec8ee1bff32a1bd48451dd0",
+          "churn-filter-0001": "3c63491a76ce79b455b4c8cf68f25259862ed3d66c095cc451b1db9ea56e3948",
+          "churn-filter-0006": "3c63491a76ce79b455b4c8cf68f25259862ed3d66c095cc451b1db9ea56e3948",
+          "churn-filter-0011": "3c63491a76ce79b455b4c8cf68f25259862ed3d66c095cc451b1db9ea56e3948",
+          "churn-search-a-0001": "bfa2e94e5deae205e0a99375bf9830f158d51648384dec8854d239d90503bb2b",
+          "churn-search-a-0004": "bfa2e94e5deae205e0a99375bf9830f158d51648384dec8854d239d90503bb2b",
+          "churn-search-a-0007": "bfa2e94e5deae205e0a99375bf9830f158d51648384dec8854d239d90503bb2b",
+          "churn-search-a-0010": "bfa2e94e5deae205e0a99375bf9830f158d51648384dec8854d239d90503bb2b",
+          "churn-search-b-0001": "f2eda007056c0a9019c21ae5ffc7aa3a7ef4fced948e35fe91424e9156decfe4",
+          "churn-search-b-0005": "f2eda007056c0a9019c21ae5ffc7aa3a7ef4fced948e35fe91424e9156decfe4",
+          "churn-search-b-0009": "f2eda007056c0a9019c21ae5ffc7aa3a7ef4fced948e35fe91424e9156decfe4"
+        }
+      }
+    }
+  },
+  "crossover_trace": {
+    "budget_bytes": 49152,
+    "prepared_record_count": 12,
+    "ramlab": {
+      "budget_bytes": 49152,
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "projects/hotset_service_v1/04_execution/hotset_service.py",
+        "--mode",
+        "ramlab",
+        "--tier",
+        "mini",
+        "--port",
+        "55813",
+        "--internal-budget-bytes",
+        "49152"
+      ],
+      "log_payload": {
+        "stderr": "",
+        "stdout": "{\"mode\": \"ramlab\", \"tier\": \"mini\", \"host\": \"127.0.0.1\", \"port\": 55813, \"internal_budget_bytes\": 49152}\n"
+      },
+      "mode": "ramlab",
+      "runner": "local",
+      "trace_result": {
+        "failure_reason": null,
+        "failure_request_index": null,
+        "first_failure_request_id": null,
+        "requests_served": 30,
+        "response_hashes": {
+          "crossover-0001": "ea0d9352268b86b863cfe86ebaf1d523b95bbbc5070d56add936e27768e091de",
+          "crossover-0002": "d6383fc728f0f707d656870b6d5e7f9766c785671fbf3bdcac10e3bacb3ecc51",
+          "crossover-0003": "1f655025c4e800bd119da6d3a66443afadeb0f9d9e870da30a87e110ef6c1ca0",
+          "crossover-0004": "5db990a5f4f8f6142941d569c656d18ed21a6f4f4995754346fed70f53af4f8a",
+          "crossover-0005": "81919ed41995b13e32cc97b31e3f6610d334af96999004b1d79e648eaba3cef7",
+          "crossover-0006": "81f6353cffccec26836badc1feca48fa00c14b85f6c29cedba02c9add17a8ace",
+          "crossover-0007": "296266d043d39ac008d09b293e38687528d4fa390180fc8ea7a2850afad7b50e",
+          "crossover-0008": "3e91e1c7ff56fb42fa83bab3709e27e10b6ea3521887c7abfb96ba70f26c5661",
+          "crossover-0009": "8bbb11a2379c2bcd60117031e24963eed03a1369186e3a7f612a5a6e87f0c03e",
+          "crossover-0010": "5ca8630311630518763ce4d767868beb051b8039d220c0c7a905782df2445e28",
+          "crossover-0011": "8bb54c9f2693c8596c2c209a4c8469df72e11bd09ffa356e0835a4877d2c217c",
+          "crossover-0012": "d83e7eb6443c0cc95b1352bb7995a71348ebd1401ec8ee1bff32a1bd48451dd0",
+          "crossover-0013": "ea0d9352268b86b863cfe86ebaf1d523b95bbbc5070d56add936e27768e091de",
+          "crossover-0014": "d6383fc728f0f707d656870b6d5e7f9766c785671fbf3bdcac10e3bacb3ecc51",
+          "crossover-0015": "1f655025c4e800bd119da6d3a66443afadeb0f9d9e870da30a87e110ef6c1ca0",
+          "crossover-0016": "5db990a5f4f8f6142941d569c656d18ed21a6f4f4995754346fed70f53af4f8a",
+          "crossover-0017": "81919ed41995b13e32cc97b31e3f6610d334af96999004b1d79e648eaba3cef7",
+          "crossover-0018": "81f6353cffccec26836badc1feca48fa00c14b85f6c29cedba02c9add17a8ace",
+          "crossover-0019": "296266d043d39ac008d09b293e38687528d4fa390180fc8ea7a2850afad7b50e",
+          "crossover-0020": "3e91e1c7ff56fb42fa83bab3709e27e10b6ea3521887c7abfb96ba70f26c5661",
+          "crossover-0021": "8bbb11a2379c2bcd60117031e24963eed03a1369186e3a7f612a5a6e87f0c03e",
+          "crossover-0022": "5ca8630311630518763ce4d767868beb051b8039d220c0c7a905782df2445e28",
+          "crossover-0023": "8bb54c9f2693c8596c2c209a4c8469df72e11bd09ffa356e0835a4877d2c217c",
+          "crossover-0024": "d83e7eb6443c0cc95b1352bb7995a71348ebd1401ec8ee1bff32a1bd48451dd0",
+          "crossover-filter-0001": "91a7ecca8b76f122efc4f03568d67a07f942abb0a598cbc541c8484fb33d1cb7",
+          "crossover-filter-0002": "56b5df27e64d7699f247c6ef4f999b2656fb7b1e6a451e6f7f2ef96f0bb12f68",
+          "crossover-search-0006": "a420acc663e41c982822e6e778232ef4ccd491c7a4c34f4063034db4aebfe9df",
+          "crossover-search-0012": "a420acc663e41c982822e6e778232ef4ccd491c7a4c34f4063034db4aebfe9df",
+          "crossover-search-0018": "a420acc663e41c982822e6e778232ef4ccd491c7a4c34f4063034db4aebfe9df",
+          "crossover-search-0024": "a420acc663e41c982822e6e778232ef4ccd491c7a4c34f4063034db4aebfe9df"
+        }
+      }
+    },
+    "ramlab_exact_match": true,
+    "ramlab_mismatches": [],
+    "raw": {
+      "budget_bytes": 49152,
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "projects/hotset_service_v1/04_execution/hotset_service.py",
+        "--mode",
+        "raw",
+        "--tier",
+        "mini",
+        "--port",
+        "55803",
+        "--internal-budget-bytes",
+        "49152"
+      ],
+      "log_payload": {
+        "stderr": "",
+        "stdout": "{\"mode\": \"raw\", \"tier\": \"mini\", \"host\": \"127.0.0.1\", \"port\": 55803, \"internal_budget_bytes\": 49152}\n"
+      },
+      "mode": "raw",
+      "runner": "local",
+      "trace_result": {
+        "failure_reason": "BUDGET_EXCEEDED",
+        "failure_request_index": 8,
+        "first_failure_request_id": "crossover-search-0006",
+        "requests_served": 6,
+        "response_hashes": {
+          "crossover-0001": "ea0d9352268b86b863cfe86ebaf1d523b95bbbc5070d56add936e27768e091de",
+          "crossover-0002": "d6383fc728f0f707d656870b6d5e7f9766c785671fbf3bdcac10e3bacb3ecc51",
+          "crossover-0003": "1f655025c4e800bd119da6d3a66443afadeb0f9d9e870da30a87e110ef6c1ca0",
+          "crossover-0004": "5db990a5f4f8f6142941d569c656d18ed21a6f4f4995754346fed70f53af4f8a",
+          "crossover-0005": "81919ed41995b13e32cc97b31e3f6610d334af96999004b1d79e648eaba3cef7",
+          "crossover-0006": "81f6353cffccec26836badc1feca48fa00c14b85f6c29cedba02c9add17a8ace"
+        }
+      }
+    },
+    "raw_exact_match": true,
+    "raw_mismatches": [],
+    "truth": {
+      "budget_bytes": null,
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "projects/hotset_service_v1/04_execution/hotset_service.py",
+        "--mode",
+        "truth",
+        "--tier",
+        "mini",
+        "--port",
+        "55770",
+        "--internal-budget-bytes",
+        "0"
+      ],
+      "log_payload": {
+        "stderr": "",
+        "stdout": "{\"mode\": \"truth\", \"tier\": \"mini\", \"host\": \"127.0.0.1\", \"port\": 55770, \"internal_budget_bytes\": null}\n"
+      },
+      "mode": "truth",
+      "runner": "local",
+      "trace_result": {
+        "failure_reason": null,
+        "failure_request_index": null,
+        "first_failure_request_id": null,
+        "requests_served": 30,
+        "response_hashes": {
+          "crossover-0001": "ea0d9352268b86b863cfe86ebaf1d523b95bbbc5070d56add936e27768e091de",
+          "crossover-0002": "d6383fc728f0f707d656870b6d5e7f9766c785671fbf3bdcac10e3bacb3ecc51",
+          "crossover-0003": "1f655025c4e800bd119da6d3a66443afadeb0f9d9e870da30a87e110ef6c1ca0",
+          "crossover-0004": "5db990a5f4f8f6142941d569c656d18ed21a6f4f4995754346fed70f53af4f8a",
+          "crossover-0005": "81919ed41995b13e32cc97b31e3f6610d334af96999004b1d79e648eaba3cef7",
+          "crossover-0006": "81f6353cffccec26836badc1feca48fa00c14b85f6c29cedba02c9add17a8ace",
+          "crossover-0007": "296266d043d39ac008d09b293e38687528d4fa390180fc8ea7a2850afad7b50e",
+          "crossover-0008": "3e91e1c7ff56fb42fa83bab3709e27e10b6ea3521887c7abfb96ba70f26c5661",
+          "crossover-0009": "8bbb11a2379c2bcd60117031e24963eed03a1369186e3a7f612a5a6e87f0c03e",
+          "crossover-0010": "5ca8630311630518763ce4d767868beb051b8039d220c0c7a905782df2445e28",
+          "crossover-0011": "8bb54c9f2693c8596c2c209a4c8469df72e11bd09ffa356e0835a4877d2c217c",
+          "crossover-0012": "d83e7eb6443c0cc95b1352bb7995a71348ebd1401ec8ee1bff32a1bd48451dd0",
+          "crossover-0013": "ea0d9352268b86b863cfe86ebaf1d523b95bbbc5070d56add936e27768e091de",
+          "crossover-0014": "d6383fc728f0f707d656870b6d5e7f9766c785671fbf3bdcac10e3bacb3ecc51",
+          "crossover-0015": "1f655025c4e800bd119da6d3a66443afadeb0f9d9e870da30a87e110ef6c1ca0",
+          "crossover-0016": "5db990a5f4f8f6142941d569c656d18ed21a6f4f4995754346fed70f53af4f8a",
+          "crossover-0017": "81919ed41995b13e32cc97b31e3f6610d334af96999004b1d79e648eaba3cef7",
+          "crossover-0018": "81f6353cffccec26836badc1feca48fa00c14b85f6c29cedba02c9add17a8ace",
+          "crossover-0019": "296266d043d39ac008d09b293e38687528d4fa390180fc8ea7a2850afad7b50e",
+          "crossover-0020": "3e91e1c7ff56fb42fa83bab3709e27e10b6ea3521887c7abfb96ba70f26c5661",
+          "crossover-0021": "8bbb11a2379c2bcd60117031e24963eed03a1369186e3a7f612a5a6e87f0c03e",
+          "crossover-0022": "5ca8630311630518763ce4d767868beb051b8039d220c0c7a905782df2445e28",
+          "crossover-0023": "8bb54c9f2693c8596c2c209a4c8469df72e11bd09ffa356e0835a4877d2c217c",
+          "crossover-0024": "d83e7eb6443c0cc95b1352bb7995a71348ebd1401ec8ee1bff32a1bd48451dd0",
+          "crossover-filter-0001": "91a7ecca8b76f122efc4f03568d67a07f942abb0a598cbc541c8484fb33d1cb7",
+          "crossover-filter-0002": "56b5df27e64d7699f247c6ef4f999b2656fb7b1e6a451e6f7f2ef96f0bb12f68",
+          "crossover-search-0006": "a420acc663e41c982822e6e778232ef4ccd491c7a4c34f4063034db4aebfe9df",
+          "crossover-search-0012": "a420acc663e41c982822e6e778232ef4ccd491c7a4c34f4063034db4aebfe9df",
+          "crossover-search-0018": "a420acc663e41c982822e6e778232ef4ccd491c7a4c34f4063034db4aebfe9df",
+          "crossover-search-0024": "a420acc663e41c982822e6e778232ef4ccd491c7a4c34f4063034db4aebfe9df"
+        }
+      }
+    }
+  }
+}

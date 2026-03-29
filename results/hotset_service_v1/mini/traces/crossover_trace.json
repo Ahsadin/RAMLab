@@ -1,0 +1,206 @@
+{
+  "requests": [
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9308101v1",
+      "request_id": "crossover-0001"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9308102v1",
+      "request_id": "crossover-0002"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9308103v1",
+      "request_id": "crossover-0003"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9402104v1",
+      "request_id": "crossover-0004"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9501105v1",
+      "request_id": "crossover-0005"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9501106v1",
+      "request_id": "crossover-0006"
+    },
+    {
+      "body": {
+        "limit": 10,
+        "query": "exact"
+      },
+      "method": "POST",
+      "path": "/search",
+      "request_id": "crossover-search-0006"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9601207v1",
+      "request_id": "crossover-0007"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9601208v1",
+      "request_id": "crossover-0008"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9702209v1",
+      "request_id": "crossover-0009"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9702210v1",
+      "request_id": "crossover-0010"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9803311v1",
+      "request_id": "crossover-0011"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9803312v1",
+      "request_id": "crossover-0012"
+    },
+    {
+      "body": {
+        "limit": 10,
+        "query": "exact"
+      },
+      "method": "POST",
+      "path": "/search",
+      "request_id": "crossover-search-0012"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9308101v1",
+      "request_id": "crossover-0013"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9308102v1",
+      "request_id": "crossover-0014"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9308103v1",
+      "request_id": "crossover-0015"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9402104v1",
+      "request_id": "crossover-0016"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9501105v1",
+      "request_id": "crossover-0017"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9501106v1",
+      "request_id": "crossover-0018"
+    },
+    {
+      "body": {
+        "limit": 10,
+        "query": "exact"
+      },
+      "method": "POST",
+      "path": "/search",
+      "request_id": "crossover-search-0018"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9601207v1",
+      "request_id": "crossover-0019"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9601208v1",
+      "request_id": "crossover-0020"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9702209v1",
+      "request_id": "crossover-0021"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9702210v1",
+      "request_id": "crossover-0022"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9803311v1",
+      "request_id": "crossover-0023"
+    },
+    {
+      "body": null,
+      "method": "GET",
+      "path": "/record/cs/9803312v1",
+      "request_id": "crossover-0024"
+    },
+    {
+      "body": {
+        "limit": 10,
+        "query": "exact"
+      },
+      "method": "POST",
+      "path": "/search",
+      "request_id": "crossover-search-0024"
+    },
+    {
+      "body": {
+        "limit": 10,
+        "primary_category": "cs.IR",
+        "year_from": 1993,
+        "year_to": 1998
+      },
+      "method": "POST",
+      "path": "/filter",
+      "request_id": "crossover-filter-0001"
+    },
+    {
+      "body": {
+        "limit": 8,
+        "primary_category": "cs.IR",
+        "year_from": 1993,
+        "year_to": 1994
+      },
+      "method": "POST",
+      "path": "/filter",
+      "request_id": "crossover-filter-0002"
+    }
+  ]
+}

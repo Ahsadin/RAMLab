@@ -1,0 +1,4 @@
+pool_name,raw_capacity_multiplier,irregular_v2_capacity_multiplier,irregular_v3_capacity_multiplier,guarded_v3_capacity_multiplier,split_v4_capacity_multiplier,guarded_v4_capacity_multiplier,guarded_v4_minus_guarded_v3,guarded_v4_minus_split_v4,guarded_v4_minus_irregular_v3,note
+adversarial_spill_heavy_18,1.0,1.111,1.325,1.224,1.343,1.343,0.119,0.0,0.018,Broader pool comparison against the fixed Exp23 baselines.
+background_heavy_existing_24,1.0,1.107,1.262,1.204,1.215,1.215,0.011,0.0,-0.047,Broader pool comparison against the fixed Exp23 baselines.
+existing_target_plus_background_18,1.0,1.089,1.24,1.198,1.212,1.212,0.014,0.0,-0.028,Broader pool comparison against the fixed Exp23 baselines.

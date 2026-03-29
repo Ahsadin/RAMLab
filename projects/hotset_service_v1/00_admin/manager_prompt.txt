@@ -1,0 +1,29 @@
+Continue RAMLab.
+
+Read AGENTS.md first.
+Then read:
+- projects/hotset_service_v1/AGENTS.override.md
+- projects/hotset_service_v1/PROJECT_README.md
+- projects/hotset_service_v1/DECISIONS.md
+
+Mission
+Build the first outsider-runnable live RAMLab product slice under `projects/hotset_service_v1/`.
+
+Rules
+- Keep the claim narrow.
+- Do not claim OS RAM expansion.
+- Keep `truth`, `raw`, and `ramlab` on the same API, same dataset, same traces, and same logical block layout.
+- Every served `raw` and `ramlab` response must hash-match `truth`.
+- If a request cannot be served exactly inside budget, return `BUDGET_EXCEEDED`.
+
+Deliver only:
+1. plain-English result
+2. exact files changed
+3. what claim is now supported
+4. what claim is still not supported
+5. commands run
+6. what passed and what failed
+7. key benchmark outputs
+8. known limitations
+9. checkpoint commit hash and final commit hash
+10. recommendation: ready for governor acceptance review or not ready

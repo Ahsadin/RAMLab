@@ -1,0 +1,25 @@
+pool_name,stack_name,page_slot_count,exact_correct,average_compressed_page_count_over_time,average_compressed_page_fraction_over_time,compressed_page_count_timeline_rle,fraction_total_operations_before_raw_promotion,fraction_writes_before_raw_promotion,time_weighted_average_compressed_bytes_resident,effective_capacity_multiplier,average_useful_compressed_lifetime_per_page,long_enough_to_matter,supports_original_ram_idea,note
+balanced_structured_irregular_pages,RAW,6,True,0.0,0.0,0x128,0.0,0.0,24576.0,1.0,0.0,False,not_at_all,RAW pool summary.
+balanced_structured_irregular_pages,STRUCTURED_DELTA_V1,6,True,1.562,0.26,4x47|2x6|0x75,0.26,0.254,20026.312,1.227,33.333,True,strongly,STRUCTURED_DELTA_V1 pool summary.
+balanced_structured_irregular_pages,STRUCTURED_DELTA_V2,6,True,2.922,0.487,4x59|2x69,0.487,0.487,17279.156,1.422,62.333,True,strongly,STRUCTURED_DELTA_V2 pool summary.
+balanced_structured_irregular_pages,IRREGULAR_LINE_V1,6,True,2.344,0.391,6x47|3x6|0x75,0.391,0.382,19451.375,1.263,50.0,True,strongly,IRREGULAR_LINE_V1 pool summary.
+balanced_structured_irregular_pages,SPLIT_EXACT_V1,6,True,2.344,0.391,6x47|3x6|0x75,0.391,0.382,18891.438,1.301,50.0,True,strongly,SPLIT_EXACT_V1 pool summary.
+balanced_structured_irregular_pages,SPLIT_EXACT_V2,6,True,3.703,0.617,6x47|5x6|4x6|2x69,0.617,0.614,16144.281,1.522,79.0,True,strongly,SPLIT_EXACT_V2 pool summary.
+balanced_structured_irregular_pages,GUARDED_SELECTOR_SPLIT_V1,6,True,2.344,0.391,6x47|3x6|0x75,0.391,0.382,18891.438,1.301,50.0,True,strongly,GUARDED_SELECTOR_SPLIT_V1 pool summary.
+balanced_structured_irregular_pages,GUARDED_SELECTOR_SPLIT_V2,6,True,3.703,0.617,6x47|5x6|4x6|2x69,0.617,0.614,16144.281,1.522,79.0,True,strongly,GUARDED_SELECTOR_SPLIT_V2 pool summary.
+churn_heavy_mix,RAW,6,True,0.0,0.0,0x128,0.0,0.0,24576.0,1.0,0.0,False,not_at_all,RAW pool summary.
+churn_heavy_mix,STRUCTURED_DELTA_V1,6,True,2.344,0.391,4x22|2x106,0.391,0.386,19168.219,1.282,50.0,True,strongly,STRUCTURED_DELTA_V1 pool summary.
+churn_heavy_mix,STRUCTURED_DELTA_V2,6,True,2.656,0.443,4x42|2x86,0.443,0.439,18536.969,1.326,56.667,True,strongly,STRUCTURED_DELTA_V2 pool summary.
+churn_heavy_mix,IRREGULAR_LINE_V1,6,True,3.516,0.586,6x22|3x106,0.586,0.579,18780.062,1.309,75.0,True,strongly,IRREGULAR_LINE_V1 pool summary.
+churn_heavy_mix,SPLIT_EXACT_V1,6,True,3.516,0.586,6x22|3x106,0.586,0.579,17483.156,1.406,75.0,True,strongly,SPLIT_EXACT_V1 pool summary.
+churn_heavy_mix,SPLIT_EXACT_V2,6,True,3.828,0.638,6x22|5x20|3x86,0.638,0.632,16851.906,1.458,81.667,True,strongly,SPLIT_EXACT_V2 pool summary.
+churn_heavy_mix,GUARDED_SELECTOR_SPLIT_V1,6,True,3.516,0.586,6x22|3x106,0.586,0.579,17483.156,1.406,75.0,True,strongly,GUARDED_SELECTOR_SPLIT_V1 pool summary.
+churn_heavy_mix,GUARDED_SELECTOR_SPLIT_V2,6,True,3.828,0.638,6x22|5x20|3x86,0.638,0.632,16851.906,1.458,81.667,True,strongly,GUARDED_SELECTOR_SPLIT_V2 pool summary.
+mostly_structured_pages,RAW,4,True,0.0,0.0,0x128,0.0,0.0,16384.0,1.0,0.0,False,not_at_all,RAW pool summary.
+mostly_structured_pages,STRUCTURED_DELTA_V1,4,True,1.562,0.391,4x47|2x6|0x75,0.391,0.382,11834.312,1.384,50.0,True,strongly,STRUCTURED_DELTA_V1 pool summary.
+mostly_structured_pages,STRUCTURED_DELTA_V2,4,True,2.922,0.731,4x59|2x69,0.73,0.73,9087.156,1.803,93.5,True,strongly,STRUCTURED_DELTA_V2 pool summary.
+mostly_structured_pages,IRREGULAR_LINE_V1,4,True,1.562,0.391,4x47|2x6|0x75,0.391,0.382,12394.25,1.322,50.0,True,strongly,IRREGULAR_LINE_V1 pool summary.
+mostly_structured_pages,SPLIT_EXACT_V1,4,True,1.562,0.391,4x47|2x6|0x75,0.391,0.382,11834.312,1.384,50.0,True,strongly,SPLIT_EXACT_V1 pool summary.
+mostly_structured_pages,SPLIT_EXACT_V2,4,True,2.922,0.731,4x59|2x69,0.73,0.73,9087.156,1.803,93.5,True,strongly,SPLIT_EXACT_V2 pool summary.
+mostly_structured_pages,GUARDED_SELECTOR_SPLIT_V1,4,True,1.562,0.391,4x47|2x6|0x75,0.391,0.382,11834.312,1.384,50.0,True,strongly,GUARDED_SELECTOR_SPLIT_V1 pool summary.
+mostly_structured_pages,GUARDED_SELECTOR_SPLIT_V2,4,True,2.922,0.731,4x59|2x69,0.73,0.73,9087.156,1.803,93.5,True,strongly,GUARDED_SELECTOR_SPLIT_V2 pool summary.

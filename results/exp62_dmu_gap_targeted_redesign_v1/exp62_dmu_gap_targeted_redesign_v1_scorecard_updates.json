@@ -1,0 +1,12 @@
+{
+  "decisions": [
+    {
+      "blocking_gap": "Exp62 selected `EXP62_ZERO_SPARSE` and narrowed the remaining DMU capacity deficit by `0.080x` to `0.091x` across the unchanged long pools while keeping exactness, deterministic lookup, direct updates, fused Tier B support, and zero hot materializations. DMU still leads on effective capacity by `0.137x` to `0.394x`, so the gap remains real.",
+      "comparator_id": "DMU",
+      "comparison_method": "proxy_adapter",
+      "limitations_ref": "results/exp60_dmu_allocation_surface_v1/exp60_dmu_allocation_surface_v1_adapter_limitations.csv",
+      "results_ref": "results/exp62_dmu_gap_targeted_redesign_v1/exp62_dmu_gap_targeted_redesign_v1_report.md",
+      "status": "open_gap"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use RAMLab, please cite it using the metadata below."
+title: "RAMLab"
+type: software
+version: "0.1.0"
+abstract: "Research scaffold for exact memory compression discovery."
+license: "Apache-2.0"
+authors:
+  - given-names: "Danish Z."
+    family-names: "Khan"

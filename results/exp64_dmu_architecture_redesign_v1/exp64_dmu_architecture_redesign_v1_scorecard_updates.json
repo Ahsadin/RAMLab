@@ -1,0 +1,12 @@
+{
+  "decisions": [
+    {
+      "blocking_gap": "Exp64 selected `EXP64_CHUNK_LZ_512` and removed the remaining DMU capacity crossover on the unchanged long pools with one bounded chunk-local exact LZ architecture while keeping exactness, deterministic lookup, direct updates, fused Tier B support, and zero hot materializations.",
+      "comparator_id": "DMU",
+      "comparison_method": "proxy_adapter",
+      "limitations_ref": "results/exp60_dmu_allocation_surface_v1/exp60_dmu_allocation_surface_v1_adapter_limitations.csv",
+      "results_ref": "results/exp64_dmu_architecture_redesign_v1/exp64_dmu_architecture_redesign_v1_report.md",
+      "status": "subsumed_with_evidence"
+    }
+  ]
+}

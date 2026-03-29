@@ -1,0 +1,4 @@
+candidate_name,max_wide_delta_slots,exact_correct,update_mixed_hot_cold_earliest_collapse_step,update_bursty_earliest_collapse_step,mixed_mixed_hot_cold_earliest_promotion_step,mixed_bursty_earliest_promotion_step,balanced_guarded_capacity_multiplier,balanced_guarded_minus_baseline,churn_guarded_capacity_multiplier,churn_guarded_minus_baseline,mostly_structured_guarded_capacity_multiplier,mostly_structured_guarded_minus_baseline,verdict,note
+STRUCTURED_DELTA_V3_SLOT3,3,True,31,54,63,78,1.681,0.062,1.536,0.058,1.923,0.12,partial,Smallest useful bounded release after v2.
+STRUCTURED_DELTA_V3_SLOT4,4,True,0,60,0,84,1.703,0.084,1.764,0.286,1.966,0.163,partial,First bounded step that analytically clears checked mixed_hot_cold.
+STRUCTURED_DELTA_V3_SLOT8,8,True,0,0,0,0,1.887,0.268,1.764,0.286,2.365,0.562,winner,First bounded step that analytically carries the checked structured updates.

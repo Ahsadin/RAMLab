@@ -1,0 +1,6 @@
+tier=mini
+source_type=fixture
+record_count=12
+normalized_dataset_sha256=be138c694bcaf725571c9fcfdb1400b6491e340b9720ef9c78b7f0ca08771e58
+crossover_cap_bytes=49152
+churn_cap_bytes=81920

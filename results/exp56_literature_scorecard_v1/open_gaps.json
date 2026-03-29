@@ -1,0 +1,21 @@
+{
+  "baseline_commit": "a8dca766f6689073be4b49b68af39d0348756061",
+  "baseline_experiment": "exp55_operator_aware_family_redesign_v2",
+  "baseline_model": "OPERATOR_AWARE_FAMILY_REDESIGN_V2",
+  "claim_allowed": true,
+  "external_validation": {
+    "local_manifest_passed": true,
+    "local_reproduction_passed": true,
+    "outside_reviewer_note_path": "results/exp72_outside_validation_intake_v1/outside_reviewer_note.json",
+    "outside_reviewer_result": "MATCHED"
+  },
+  "next_priority_gaps": [],
+  "open_gaps": [],
+  "summary": {
+    "exact_tier_open_gap_count": 0,
+    "local_validation_passed": true,
+    "mandatory_comparator_count": 8,
+    "operator_aware_open_gap_count": 0,
+    "outside_reviewer_result": "MATCHED"
+  }
+}

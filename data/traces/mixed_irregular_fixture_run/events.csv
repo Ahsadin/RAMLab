@@ -1,0 +1,5 @@
+timestamp,workload,page_id,op,offset,length,page_size,bytes_changed,is_hot,region_tag
+1,mixed-irregular,mixed-irregular_mixed_lines_bin_0000_82b11e3d7edb,alloc,0,4096,4096,0,False,mixed-irregular
+2,mixed-irregular,mixed-irregular_mixed_lines_bin_0000_82b11e3d7edb,read,0,64,4096,0,False,mixed-irregular
+3,mixed-irregular,mixed-irregular_mixed_lines_bin_0001_a3a7146655e9,alloc,0,4096,4096,0,False,mixed-irregular
+4,mixed-irregular,mixed-irregular_mixed_lines_bin_0001_a3a7146655e9,read,0,64,4096,0,False,mixed-irregular

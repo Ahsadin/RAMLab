@@ -1,0 +1,22 @@
+{
+  "comparison_method": "scorecard_linked_operator_aware_redesign",
+  "report_date": "2026-03-28",
+  "variants": [
+    {
+      "cold_chunk_size_bytes": 4096,
+      "cold_slot_threshold": 36,
+      "design_rule_text": "keep Exp63 as the route baseline, then route lower-pressure slots to one 4KiB whole-page chunk-local exact LZ family and keep higher-pressure slots on 1KiB chunks so capacity moves up without staged or remote movement",
+      "hot_chunk_size_bytes": 1024,
+      "system_id": "EXP69_ADAPTIVE_CHUNK_1K_4K_T36",
+      "system_label": "Exp69 adaptive chunk-local exact LZ (1KiB hot / 4KiB cold, threshold 36)"
+    },
+    {
+      "cold_chunk_size_bytes": 4096,
+      "cold_slot_threshold": 32,
+      "design_rule_text": "same operator-aware adaptive chunk family as the main candidate, but keep fewer slots on the 4KiB cold route to test the bytes-touched tradeoff",
+      "hot_chunk_size_bytes": 1024,
+      "system_id": "EXP69_ADAPTIVE_CHUNK_1K_4K_T32",
+      "system_label": "Exp69 adaptive chunk-local exact LZ (1KiB hot / 4KiB cold, threshold 32)"
+    }
+  ]
+}

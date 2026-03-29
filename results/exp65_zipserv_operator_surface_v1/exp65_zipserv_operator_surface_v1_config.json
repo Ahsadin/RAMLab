@@ -1,0 +1,29 @@
+{
+  "default_runs": [
+    "browser_fixture_run",
+    "ide_fixture_run",
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "references": {
+    "exp55_stack_name": "REFRESHED_GUARDED_SPLIT_EXACT_V7_SPILL16",
+    "exp64_system_id": "EXP64_CHUNK_LZ_512"
+  },
+  "report_date": "2026-03-28",
+  "zipserv_proxy": {
+    "adapter_kind": "proxy_adapter",
+    "changed_write_policy": "fail_closed_to_full_page_materialization",
+    "complete_fused_query_families": [
+      "point_read_word",
+      "equality_first_match"
+    ],
+    "operator_state_bytes": 64,
+    "preview_only_query_families": [
+      "point_write_word",
+      "point_increment_word",
+      "compare_and_swap_word"
+    ],
+    "reused_exp64_chunk_size_bytes": 512
+  }
+}

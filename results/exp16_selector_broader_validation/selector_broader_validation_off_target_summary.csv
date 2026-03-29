@@ -1,0 +1,4 @@
+variant_name,page_count,abstain_count,abstain_fraction,routed_page_count,routed_compressed_count,routed_compressed_hit_rate,false_abstain_count,harmful_route_count,note
+baseline,28,2,0.071,26,4,0.154,0,22,Broader validation summary on all existing browser and IDE pages.
+byte_repeat_guard_0_50,28,15,0.536,13,4,0.308,0,9,Broader validation summary on all existing browser and IDE pages.
+delta_route_repeat_guard_0_50,28,24,0.857,4,4,1.0,0,0,Broader validation summary on all existing browser and IDE pages.

@@ -1,0 +1,281 @@
+from __future__ import annotations
+
+import unittest
+from types import SimpleNamespace
+
+from benchmarks.realworld import controller_blocker_signature_v1 as exp38
+from benchmarks.realworld import controller_deployment_v1 as exp30
+from benchmarks.realworld import controller_blocker_tier_v1 as exp37
+from benchmarks.realworld import stack_broader_v3 as exp28
+from benchmarks.realworld.operator_probes import _run_mixed_trace_raw_baseline
+from benchmarks.realworld.residency_policy import PagePoolSlot
+
+
+class _FakePage:
+    def __init__(self, page_bytes: bytes, stored_size: int, metadata_bytes: int = 64) -> None:
+        self._page_bytes = page_bytes
+        self._stored_size = stored_size
+        self._metadata_bytes = metadata_bytes
+        self.is_promoted = False
+
+    def decompress(self) -> bytes:
+        return self._page_bytes
+
+    def stats(self):
+        return SimpleNamespace(stored_size=self._stored_size, metadata_bytes=self._metadata_bytes, notes={})
+
+
+def _near_miss_preview(
+    page_bytes: bytes,
+    *,
+    bytes_saved: int = 1120,
+    headroom_remaining: int = 2,
+) -> exp38.AdmissionPreview:
+    return exp38.AdmissionPreview(
+        success=True,
+        next_format="IRREGULAR_LINE_V6_SPILL16",
+        next_page=_FakePage(page_bytes, stored_size=4096 - bytes_saved),
+        current_bytes=page_bytes,
+        bytes_saved=bytes_saved,
+        visible_headroom_kind="spill_lines",
+        visible_headroom_used=16 - headroom_remaining,
+        visible_headroom_remaining=headroom_remaining,
+        visible_headroom_limit=16,
+        repack_bytes_touched_proxy=4096,
+        repack_metadata_access_bytes_proxy=64,
+        repack_decode_work_proxy=512,
+        repack_write_amplification_proxy=4096 - bytes_saved,
+    )
+
+
+def _candidate_state(
+    page_bytes: bytes,
+    *,
+    preview_class: str,
+    blocker_tier: str,
+    blocker_signature: str,
+    rejected_margin: int = -24,
+    rejection_count: int = 1,
+) -> exp38.ControllerPageState:
+    return exp38.ControllerPageState(
+        slot_id="candidate",
+        raw_size_bytes=4096,
+        current_format="RAW",
+        page=_FakePage(page_bytes, stored_size=4096),
+        routed_family_label="mixed-irregular",
+        routed_format_name="IRREGULAR_LINE_V6_SPILL16",
+        ever_compressed=True,
+        last_eviction_reason="controller_eviction",
+        last_visible_headroom_kind="spill_lines",
+        last_visible_headroom_used=14,
+        last_visible_headroom_remaining=2,
+        last_visible_headroom_limit=16,
+        last_rejected_byte_margin=rejected_margin,
+        last_rejected_preview_class=preview_class,
+        last_rejected_blocker_tier=blocker_tier,
+        last_rejected_blocker_signature=blocker_signature,
+        recent_reentry_rejection_count=rejection_count,
+    )
+
+
+def _resident_state(
+    page_bytes: bytes,
+    *,
+    stored_size: int,
+    routed_format_name: str = "IRREGULAR_LINE_V6_SPILL16",
+) -> exp38.ControllerPageState:
+    return exp38.ControllerPageState(
+        slot_id="resident",
+        raw_size_bytes=4096,
+        current_format="TEST",
+        page=_FakePage(page_bytes, stored_size=stored_size),
+        routed_family_label="mixed-irregular",
+        routed_format_name=routed_format_name,
+        last_access_tick=10,
+    )
+
+
+class ControllerBlockerSignatureV1Test(unittest.TestCase):
+    def test_active_slot_lru_matches_exp37_on_frontier_smoke(self) -> None:
+        fixtures, guarded_predictions = exp28._load_validation_inputs(list(exp28.DEFAULT_BROADER_RUNS))
+        fixture = next(fixture for fixture in fixtures if fixture.page_id == "exp28_irregular_spill14_seed1")
+        case = exp30._build_long_mixed_trace_case(
+            fixture.sample_bytes,
+            pattern_label="append_hot_region",
+            target_operation_count=192,
+        )
+        _, canonical_steps = _run_mixed_trace_raw_baseline(sample_bytes=fixture.sample_bytes, case=case)
+        slot = PagePoolSlot(
+            pool_name="exp38_frontier_smoke",
+            slot_id="exp38_frontier_smoke_001",
+            probe_family_label=fixture.probe_family_label,
+            pattern_label="append_hot_region",
+            fixture=fixture,
+            target_operation_count=192,
+            canonical_steps=canonical_steps,
+        )
+        access_schedule = [slot.slot_id] * 192
+
+        _exp37_rows, _exp37_slots, exp37_summary = exp37._simulate_pool(
+            pool_name="exp38_frontier_smoke",
+            policy=exp37.POLICY_BY_NAME[exp37.ACTIVE_SLOT_LRU],
+            stack_name=exp30.GUARDED_V7_STACK,
+            slots=[slot],
+            access_schedule=access_schedule,
+            compressed_slot_budget=1,
+            guarded_predictions=guarded_predictions,
+        )
+        _exp38_rows, _exp38_slots, exp38_summary = exp38._simulate_pool(
+            pool_name="exp38_frontier_smoke",
+            policy=exp38.POLICY_BY_NAME[exp38.ACTIVE_SLOT_LRU],
+            stack_name=exp30.GUARDED_V7_STACK,
+            slots=[slot],
+            access_schedule=access_schedule,
+            compressed_slot_budget=1,
+            guarded_predictions=guarded_predictions,
+        )
+
+        self.assertEqual(exp38_summary.effective_capacity_multiplier, exp37_summary.effective_capacity_multiplier)
+        self.assertEqual(exp38_summary.controller_eviction_count, exp37_summary.controller_eviction_count)
+        self.assertEqual(exp38_summary.admission_rejection_rate, exp37_summary.admission_rejection_rate)
+        self.assertEqual(exp38_summary.format_promotion_rate, exp37_summary.format_promotion_rate)
+
+    def test_blocker_signature_helper_uses_family_and_bytes(self) -> None:
+        self.assertEqual(exp38._blocker_signature_from_resident("", 0), exp38.BLOCKER_SIGNATURE_NONE)
+        self.assertEqual(
+            exp38._blocker_signature_from_resident("IRREGULAR_LINE_V6_SPILL16", 1144),
+            "irregular:1144",
+        )
+        self.assertEqual(
+            exp38._blocker_signature_from_resident("STRUCTURED_DELTA_V3_SLOT8", 2020),
+            "structured:2020",
+        )
+
+    def test_blocker_signature_retry2_waits_for_second_matching_reject(self) -> None:
+        page_bytes = bytes(4096)
+        states = {
+            "candidate": _candidate_state(
+                page_bytes,
+                preview_class=exp38.PREVIEW_CLASS_SPILL16_ONLY,
+                blocker_tier=exp38.BLOCKER_TIER_SMALL_BYTES,
+                blocker_signature="irregular:1144",
+                rejection_count=1,
+            ),
+            "resident": _resident_state(page_bytes, stored_size=4096 - 1144),
+        }
+
+        admitted, override_used = exp38._should_admit_preview(
+            states,
+            current_slot_id="candidate",
+            compressed_slot_budget=1,
+            preview=_near_miss_preview(page_bytes),
+            policy=exp38.POLICY_BY_NAME[exp38.RETAINED_BLOCKER_SIGNATURE_RETRY2_V1],
+        )
+
+        self.assertFalse(admitted)
+        self.assertFalse(override_used)
+
+    def test_blocker_signature_retry1_overrides_when_signature_matches(self) -> None:
+        page_bytes = bytes(4096)
+        states = {
+            "candidate": _candidate_state(
+                page_bytes,
+                preview_class=exp38.PREVIEW_CLASS_SPILL16_ONLY,
+                blocker_tier=exp38.BLOCKER_TIER_SMALL_BYTES,
+                blocker_signature="irregular:1144",
+                rejection_count=1,
+            ),
+            "resident": _resident_state(page_bytes, stored_size=4096 - 1144),
+        }
+
+        admitted, override_used = exp38._should_admit_preview(
+            states,
+            current_slot_id="candidate",
+            compressed_slot_budget=1,
+            preview=_near_miss_preview(page_bytes),
+            policy=exp38.POLICY_BY_NAME[exp38.RETAINED_BLOCKER_SIGNATURE_RETRY1_V1],
+        )
+
+        self.assertTrue(admitted)
+        self.assertTrue(override_used)
+
+    def test_blocker_signature_retry1_rejects_if_retained_signature_differs(self) -> None:
+        page_bytes = bytes(4096)
+        states = {
+            "candidate": _candidate_state(
+                page_bytes,
+                preview_class=exp38.PREVIEW_CLASS_SPILL16_ONLY,
+                blocker_tier=exp38.BLOCKER_TIER_SMALL_BYTES,
+                blocker_signature="irregular:1120",
+                rejection_count=1,
+            ),
+            "resident": _resident_state(page_bytes, stored_size=4096 - 1144),
+        }
+
+        admitted, override_used = exp38._should_admit_preview(
+            states,
+            current_slot_id="candidate",
+            compressed_slot_budget=1,
+            preview=_near_miss_preview(page_bytes),
+            policy=exp38.POLICY_BY_NAME[exp38.RETAINED_BLOCKER_SIGNATURE_RETRY1_V1],
+        )
+
+        self.assertFalse(admitted)
+        self.assertFalse(override_used)
+
+    def test_blocker_signature_retry1_rejects_if_current_signature_family_changes(self) -> None:
+        page_bytes = bytes(4096)
+        states = {
+            "candidate": _candidate_state(
+                page_bytes,
+                preview_class=exp38.PREVIEW_CLASS_SPILL16_ONLY,
+                blocker_tier=exp38.BLOCKER_TIER_SMALL_BYTES,
+                blocker_signature="irregular:1144",
+                rejection_count=1,
+            ),
+            "resident": _resident_state(
+                page_bytes,
+                stored_size=4096 - 1144,
+                routed_format_name="STRUCTURED_DELTA_V3_SLOT8",
+            ),
+        }
+
+        admitted, override_used = exp38._should_admit_preview(
+            states,
+            current_slot_id="candidate",
+            compressed_slot_budget=1,
+            preview=_near_miss_preview(page_bytes),
+            policy=exp38.POLICY_BY_NAME[exp38.RETAINED_BLOCKER_SIGNATURE_RETRY1_V1],
+        )
+
+        self.assertFalse(admitted)
+        self.assertFalse(override_used)
+
+    def test_blocker_signature_retry1_still_requires_preview_class_and_margin_gate(self) -> None:
+        page_bytes = bytes(4096)
+        states = {
+            "candidate": _candidate_state(
+                page_bytes,
+                preview_class=exp38.PREVIEW_CLASS_GENERIC_MARGIN_MISS,
+                blocker_tier=exp38.BLOCKER_TIER_SMALL_BYTES,
+                blocker_signature="irregular:1144",
+                rejected_margin=-24,
+                rejection_count=1,
+            ),
+            "resident": _resident_state(page_bytes, stored_size=4096 - 1144),
+        }
+
+        admitted, override_used = exp38._should_admit_preview(
+            states,
+            current_slot_id="candidate",
+            compressed_slot_budget=1,
+            preview=_near_miss_preview(page_bytes, bytes_saved=1096),
+            policy=exp38.POLICY_BY_NAME[exp38.RETAINED_BLOCKER_SIGNATURE_RETRY1_V1],
+        )
+
+        self.assertFalse(admitted)
+        self.assertFalse(override_used)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,29 @@
+{
+  "chunk_lz_header_bytes": 16,
+  "chunk_lz_offset_bytes": 2,
+  "default_runs": [
+    "browser_fixture_run",
+    "ide_fixture_run",
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "frozen_exp55_stack": "REFRESHED_GUARDED_SPLIT_EXACT_V7_SPILL16",
+  "kept_exp62_system_id": "EXP62_ZERO_SPARSE",
+  "kept_exp63_system_id": "EXP63_REPEATED_TOKEN",
+  "reference_dmu_results_path": "results/exp60_dmu_allocation_surface_v1/exp60_dmu_allocation_surface_v1_pool_rows.csv",
+  "report_date": "2026-03-27",
+  "selected_main_variant": "EXP64_CHUNK_LZ_512",
+  "variant_rules": [
+    {
+      "chunk_size_bytes": 256,
+      "design_rule_text": "keep Exp63 as the routing baseline, then replace any Exp63 route with one bounded chunk-local exact LZ family when fixed 256B chunks store fewer bytes",
+      "system_id": "EXP64_CHUNK_LZ_256"
+    },
+    {
+      "chunk_size_bytes": 512,
+      "design_rule_text": "keep Exp63 as the routing baseline, then replace any Exp63 route with one bounded chunk-local exact LZ family when fixed 512B chunks store fewer bytes",
+      "system_id": "EXP64_CHUNK_LZ_512"
+    }
+  ]
+}

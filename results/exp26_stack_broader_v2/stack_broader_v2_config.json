@@ -1,0 +1,69 @@
+{
+  "default_broader_runs": [
+    "browser_fixture_run",
+    "ide_fixture_run",
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "irregular_adversarial_profiles": [
+    [
+      "spill12_seed1",
+      12
+    ],
+    [
+      "spill12_seed11",
+      12
+    ],
+    [
+      "spill12_seed13",
+      12
+    ],
+    [
+      "spill12_seed7",
+      12
+    ]
+  ],
+  "report_date": "2026-03-26",
+  "runs": [
+    "browser_fixture_run",
+    "ide_fixture_run",
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "stack_names": [
+    "RAW",
+    "IRREGULAR_LINE_V3_SPILL8",
+    "IRREGULAR_LINE_V4_SPILL12",
+    "REFRESHED_GUARDED_SPLIT_EXACT_V4_SPILL8",
+    "REFRESHED_SPLIT_EXACT_V5_SPILL12",
+    "REFRESHED_GUARDED_SPLIT_EXACT_V5_SPILL12"
+  ],
+  "structured_adversarial_profiles": [
+    [
+      "hot_wide8_seed1",
+      8
+    ],
+    [
+      "hot_wide8_seed7",
+      8
+    ],
+    [
+      "mixed_wide8_seed1",
+      8
+    ],
+    [
+      "mixed_wide8_seed7",
+      8
+    ],
+    [
+      "tail_wide8_seed1",
+      8
+    ],
+    [
+      "tail_wide8_seed7",
+      8
+    ]
+  ]
+}

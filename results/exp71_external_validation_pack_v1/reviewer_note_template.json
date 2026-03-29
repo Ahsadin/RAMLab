@@ -1,0 +1,7 @@
+{
+  "reviewer_name": "<OUTSIDE_REVIEWER_OR_AGENT>",
+  "rerun_date": "<YYYY-MM-DD>",
+  "environment_note": "<SHORT_ENV_NOTE>",
+  "result": "<MATCHED|MISMATCHED|PARTIAL>",
+  "notes": "<SHORT_NOTES>"
+}

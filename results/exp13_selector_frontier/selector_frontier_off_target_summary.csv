@@ -1,0 +1,15 @@
+variant_name,off_target_page_count,abstain_count,abstain_fraction,newly_routed_count,newly_abstained_count,rerouted_between_families_count,protective_abstain_count,abstain_left_capacity_count,routed_compressed_count,routed_raw_fallback_count,structured_routed_count,irregular_routed_count,note
+baseline,28,2,0.071,0,0,0,2,0,4,22,4,0,Off-target browser and IDE pages under this selector threshold variant.
+pointer_min_0_35,28,2,0.071,0,0,0,2,0,4,22,4,0,Off-target browser and IDE pages under this selector threshold variant.
+pointer_min_0_65,28,2,0.071,0,0,0,2,0,4,22,4,0,Off-target browser and IDE pages under this selector threshold variant.
+delta_min_0_70,28,2,0.071,0,0,0,2,0,4,22,4,0,Off-target browser and IDE pages under this selector threshold variant.
+delta_min_0_90,28,3,0.107,0,1,0,3,0,4,21,4,0,Off-target browser and IDE pages under this selector threshold variant.
+irregular_entropy_min_3_20,28,2,0.071,0,0,0,2,0,4,22,4,0,Off-target browser and IDE pages under this selector threshold variant.
+irregular_entropy_min_3_80,28,2,0.071,0,0,0,2,0,4,22,4,0,Off-target browser and IDE pages under this selector threshold variant.
+irregular_entropy_min_4_50,28,6,0.214,0,4,0,6,0,4,18,4,0,Off-target browser and IDE pages under this selector threshold variant.
+irregular_delta_max_0_05,28,3,0.107,0,1,0,3,0,4,21,4,0,Off-target browser and IDE pages under this selector threshold variant.
+irregular_delta_max_0_20,28,2,0.071,0,0,0,2,0,4,22,4,0,Off-target browser and IDE pages under this selector threshold variant.
+irregular_pointer_max_0_08,28,2,0.071,0,0,0,2,0,4,22,4,0,Off-target browser and IDE pages under this selector threshold variant.
+irregular_pointer_max_0_20,28,2,0.071,0,0,0,2,0,4,22,4,0,Off-target browser and IDE pages under this selector threshold variant.
+irregular_zero_max_0_50,28,2,0.071,0,0,0,2,0,4,22,4,0,Off-target browser and IDE pages under this selector threshold variant.
+irregular_zero_max_0_70,28,2,0.071,0,0,0,2,0,4,22,4,0,Off-target browser and IDE pages under this selector threshold variant.

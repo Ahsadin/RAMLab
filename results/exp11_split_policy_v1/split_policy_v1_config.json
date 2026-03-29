@@ -1,0 +1,17 @@
+{
+  "policy_names": [
+    "ALWAYS_RAW",
+    "PROMOTE_ON_INVALIDATE",
+    "CURRENT_ADAPTIVE",
+    "PRACTICAL_FAMILY_AWARE",
+    "ORACLE_UPPER_BOUND",
+    "SPLIT_MAINTENANCE_V1"
+  ],
+  "report_date": "2026-03-25",
+  "runs": [
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "static_reference_format": "SPLIT_EXACT_V1"
+}

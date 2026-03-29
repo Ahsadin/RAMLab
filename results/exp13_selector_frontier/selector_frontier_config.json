@@ -1,0 +1,142 @@
+{
+  "off_target_workloads": [
+    "browser",
+    "ide"
+  ],
+  "report_date": "2026-03-25",
+  "runs": [
+    "browser_fixture_run",
+    "ide_fixture_run",
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "variants": [
+    {
+      "delta_min": 0.8,
+      "irregular_delta_max": 0.1,
+      "irregular_entropy_min": 3.5,
+      "irregular_pointer_max": 0.125,
+      "irregular_zero_max": 0.6,
+      "pointer_min": 0.5,
+      "variant_name": "baseline"
+    },
+    {
+      "delta_min": 0.8,
+      "irregular_delta_max": 0.1,
+      "irregular_entropy_min": 3.5,
+      "irregular_pointer_max": 0.125,
+      "irregular_zero_max": 0.6,
+      "pointer_min": 0.35,
+      "variant_name": "pointer_min_0_35"
+    },
+    {
+      "delta_min": 0.8,
+      "irregular_delta_max": 0.1,
+      "irregular_entropy_min": 3.5,
+      "irregular_pointer_max": 0.125,
+      "irregular_zero_max": 0.6,
+      "pointer_min": 0.65,
+      "variant_name": "pointer_min_0_65"
+    },
+    {
+      "delta_min": 0.7,
+      "irregular_delta_max": 0.1,
+      "irregular_entropy_min": 3.5,
+      "irregular_pointer_max": 0.125,
+      "irregular_zero_max": 0.6,
+      "pointer_min": 0.5,
+      "variant_name": "delta_min_0_70"
+    },
+    {
+      "delta_min": 0.9,
+      "irregular_delta_max": 0.1,
+      "irregular_entropy_min": 3.5,
+      "irregular_pointer_max": 0.125,
+      "irregular_zero_max": 0.6,
+      "pointer_min": 0.5,
+      "variant_name": "delta_min_0_90"
+    },
+    {
+      "delta_min": 0.8,
+      "irregular_delta_max": 0.1,
+      "irregular_entropy_min": 3.2,
+      "irregular_pointer_max": 0.125,
+      "irregular_zero_max": 0.6,
+      "pointer_min": 0.5,
+      "variant_name": "irregular_entropy_min_3_20"
+    },
+    {
+      "delta_min": 0.8,
+      "irregular_delta_max": 0.1,
+      "irregular_entropy_min": 3.8,
+      "irregular_pointer_max": 0.125,
+      "irregular_zero_max": 0.6,
+      "pointer_min": 0.5,
+      "variant_name": "irregular_entropy_min_3_80"
+    },
+    {
+      "delta_min": 0.8,
+      "irregular_delta_max": 0.1,
+      "irregular_entropy_min": 4.5,
+      "irregular_pointer_max": 0.125,
+      "irregular_zero_max": 0.6,
+      "pointer_min": 0.5,
+      "variant_name": "irregular_entropy_min_4_50"
+    },
+    {
+      "delta_min": 0.8,
+      "irregular_delta_max": 0.05,
+      "irregular_entropy_min": 3.5,
+      "irregular_pointer_max": 0.125,
+      "irregular_zero_max": 0.6,
+      "pointer_min": 0.5,
+      "variant_name": "irregular_delta_max_0_05"
+    },
+    {
+      "delta_min": 0.8,
+      "irregular_delta_max": 0.2,
+      "irregular_entropy_min": 3.5,
+      "irregular_pointer_max": 0.125,
+      "irregular_zero_max": 0.6,
+      "pointer_min": 0.5,
+      "variant_name": "irregular_delta_max_0_20"
+    },
+    {
+      "delta_min": 0.8,
+      "irregular_delta_max": 0.1,
+      "irregular_entropy_min": 3.5,
+      "irregular_pointer_max": 0.08,
+      "irregular_zero_max": 0.6,
+      "pointer_min": 0.5,
+      "variant_name": "irregular_pointer_max_0_08"
+    },
+    {
+      "delta_min": 0.8,
+      "irregular_delta_max": 0.1,
+      "irregular_entropy_min": 3.5,
+      "irregular_pointer_max": 0.2,
+      "irregular_zero_max": 0.6,
+      "pointer_min": 0.5,
+      "variant_name": "irregular_pointer_max_0_20"
+    },
+    {
+      "delta_min": 0.8,
+      "irregular_delta_max": 0.1,
+      "irregular_entropy_min": 3.5,
+      "irregular_pointer_max": 0.125,
+      "irregular_zero_max": 0.5,
+      "pointer_min": 0.5,
+      "variant_name": "irregular_zero_max_0_50"
+    },
+    {
+      "delta_min": 0.8,
+      "irregular_delta_max": 0.1,
+      "irregular_entropy_min": 3.5,
+      "irregular_pointer_max": 0.125,
+      "irregular_zero_max": 0.7,
+      "pointer_min": 0.5,
+      "variant_name": "irregular_zero_max_0_70"
+    }
+  ]
+}

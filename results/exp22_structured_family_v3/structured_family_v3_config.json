@@ -1,0 +1,26 @@
+{
+  "baseline_stacks": [
+    "RAW",
+    "STRUCTURED_DELTA_V1",
+    "STRUCTURED_DELTA_V2",
+    "IRREGULAR_LINE_V1",
+    "IRREGULAR_LINE_V2",
+    "SPLIT_EXACT_V1",
+    "SPLIT_EXACT_V2",
+    "GUARDED_SELECTOR_SPLIT_V1",
+    "GUARDED_SELECTOR_SPLIT_V2",
+    "REFRESHED_SPLIT_EXACT_V2",
+    "REFRESHED_GUARDED_SPLIT_EXACT_V2"
+  ],
+  "candidate_slots": {
+    "slot3": 3,
+    "slot4": 4,
+    "slot8": 8
+  },
+  "report_date": "2026-03-25",
+  "runs": [
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ]
+}

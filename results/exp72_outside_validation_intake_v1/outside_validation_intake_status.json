@@ -1,0 +1,8 @@
+{
+  "result": "passed",
+  "local_validation_pack": "matched",
+  "outside_reviewer_result": "MATCHED",
+  "claim_gate_allowed": true,
+  "outside_reviewer_note_path": "results/exp72_outside_validation_intake_v1/outside_reviewer_note.json",
+  "source_validation_pack": "results/exp71_external_validation_pack_v1"
+}

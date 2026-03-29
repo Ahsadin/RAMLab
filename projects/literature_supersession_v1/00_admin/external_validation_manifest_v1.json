@@ -1,0 +1,29 @@
+{
+  "baseline_commit": "a8dca766f6689073be4b49b68af39d0348756061",
+  "baseline_experiment": "exp55_operator_aware_family_redesign_v2",
+  "commands": [
+    "make literature-scorecard-v1",
+    "make test",
+    "make realworld",
+    "make residency-policy",
+    "make lint"
+  ],
+  "expected_result_files": [
+    "results/exp56_literature_scorecard_v1/comparison_matrix.csv",
+    "results/exp56_literature_scorecard_v1/open_gaps.json",
+    "results/exp56_literature_scorecard_v1/claim_gate.md",
+    "results/exp56_literature_scorecard_v1/literature_scorecard_v1_report.md"
+  ],
+  "tolerance_rules": {
+    "csv_numeric_tolerance": 1e-09,
+    "markdown_status_must_match": true,
+    "required_comparators_must_match_exactly": true
+  },
+  "reviewer_note_template": {
+    "reviewer_name": "<OUTSIDE_REVIEWER_OR_AGENT>",
+    "rerun_date": "<YYYY-MM-DD>",
+    "environment_note": "<SHORT_ENV_NOTE>",
+    "result": "<MATCHED|MISMATCHED|PARTIAL>",
+    "notes": "<SHORT_NOTES>"
+  }
+}

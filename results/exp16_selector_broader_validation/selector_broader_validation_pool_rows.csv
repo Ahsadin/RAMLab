@@ -1,0 +1,10 @@
+variant_name,pool_name,page_count,raw_pool_bytes,stored_bytes,effective_capacity_multiplier,abstain_count,routed_compressed_count,routed_raw_fallback_count,false_abstain_count,note
+baseline,browser_ide_all_pages,28,114688,102464,1.119,2,4,22,0,Static broader-page population under the fixed selector rules.
+baseline,browser_ide_non_target_pages,24,98304,98304,1.0,2,0,22,0,Static broader-page population under the fixed selector rules.
+baseline,existing_corpus_all_pages,34,139264,111904,1.244,2,10,22,0,Static broader-page population under the fixed selector rules.
+byte_repeat_guard_0_50,browser_ide_all_pages,28,114688,102464,1.119,15,4,9,0,Static broader-page population under the fixed selector rules.
+byte_repeat_guard_0_50,browser_ide_non_target_pages,24,98304,98304,1.0,15,0,9,0,Static broader-page population under the fixed selector rules.
+byte_repeat_guard_0_50,existing_corpus_all_pages,34,139264,111904,1.244,15,10,9,0,Static broader-page population under the fixed selector rules.
+delta_route_repeat_guard_0_50,browser_ide_all_pages,28,114688,102464,1.119,24,4,0,0,Static broader-page population under the fixed selector rules.
+delta_route_repeat_guard_0_50,browser_ide_non_target_pages,24,98304,98304,1.0,24,0,0,0,Static broader-page population under the fixed selector rules.
+delta_route_repeat_guard_0_50,existing_corpus_all_pages,34,139264,111904,1.244,24,10,0,0,Static broader-page population under the fixed selector rules.

@@ -1,0 +1,43 @@
+# Changelog
+
+- 2026-03-29: tightened the release-facing wording so the scorecard claim stays bounded and the outside-validation scope is described as one matching outside Windows rerun note, not a broad audit.
+- 2026-03-27: created the `literature_supersession_v1` project folder.
+- 2026-03-27: added `AGENTS.override.md` with merged-track and claim-gate rules.
+- 2026-03-27: added the initial external validation manifest.
+- 2026-03-27: added Exp56 literature scorecard infrastructure and outputs.
+- 2026-03-27: added Exp57 exact-tier head-to-head outputs for `LCP` and `COMPRESSO` under `results/exp57_exact_tier_head_to_head_v1/`.
+- 2026-03-27: updated the scorecard, claim gate, and open-gap files so `LCP` and `COMPRESSO` now have evidence-backed narrower exact-tier rows instead of vague comparison gaps.
+- 2026-03-27: added Exp58 under `experiments/exp58_compresso_fidelity_v1/` and `results/exp58_compresso_fidelity_v1/` for the last bounded `COMPRESSO` fidelity pass.
+- 2026-03-27: updated the scorecard, claim gate, and open-gap files so `COMPRESSO` is now `subsumed_with_evidence` and the next exact-tier priorities are `LCP`, `DMU`, then `DYLECT`.
+- 2026-03-27: added Exp59 under `experiments/exp59_lcp_resolution_v1/` and `results/exp59_lcp_resolution_v1/` for the last bounded `LCP` fidelity pass.
+- 2026-03-27: updated the scorecard, claim gate, and open-gap files so `LCP` is now `subsumed_with_evidence` and the remaining exact-tier priorities are `DMU`, then `DYLECT`.
+- 2026-03-27: added Exp60 under `experiments/exp60_dmu_allocation_surface_v1/` and `results/exp60_dmu_allocation_surface_v1/` for the first bounded `DMU` allocation-surface comparison pass.
+- 2026-03-27: updated the scorecard, claim gate, and open-gap files so `DMU` is now a narrow evidence-backed `open_gap` instead of a paper-only gap, and the next exact-tier priority is `DYLECT`.
+- 2026-03-27: added Exp61 under `experiments/exp61_dylect_translation_surface_v1/` and `results/exp61_dylect_translation_surface_v1/` for the first bounded `DYLECT` translation-surface comparison pass.
+- 2026-03-27: updated the scorecard, claim gate, and open-gap files so `DYLECT` is now `subsumed_with_evidence` and the exact tier now maps to closed rows plus the remaining real `DMU` gap.
+- 2026-03-27: added Exp62 under `experiments/exp62_dmu_gap_targeted_redesign_v1/` and `results/exp62_dmu_gap_targeted_redesign_v1/` for the first redesign aimed directly at the remaining `DMU` gap.
+- 2026-03-27: updated the scorecard inputs so `DMU` stays open with narrower evidence: Exp62 now shows a bounded zero+sparse RAW rescue can raise capacity on all unchanged long pools without drifting toward DMU-like bytes touched or hot materializations.
+- 2026-03-27: added Exp63 under `experiments/exp63_dmu_larger_family_redesign_v1/` and `results/exp63_dmu_larger_family_redesign_v1/` for the first larger-family redesign aimed at the remaining repeated-structure and tokenizable RAW abstains behind the `DMU` gap.
+- 2026-03-27: updated the scorecard inputs so `DMU` stays open with a much narrower evidence-backed gap: Exp63 now shows a bounded dictionary-tile family can beat the current DMU row on one unchanged long pool and stay close on the other two without drifting into DMU-like hot-materialization behavior.
+- 2026-03-27: added Exp64 under `experiments/exp64_dmu_architecture_redesign_v1/` and `results/exp64_dmu_architecture_redesign_v1/` for the broader chunk-local exact-LZ architecture redesign aimed directly at the last remaining `DMU` crossover pools.
+- 2026-03-27: updated the scorecard inputs so `DMU` is now `subsumed_with_evidence` and the exact tier is fully closed, leaving the operator-aware tier as the next live scorecard frontier.
+- 2026-03-28: added Exp65 under `experiments/exp65_zipserv_operator_surface_v1/` and `results/exp65_zipserv_operator_surface_v1/` for the first bounded ZipServ-style operator-surface comparison pass.
+- 2026-03-28: updated the scorecard, claim gate, and open-gap files so `ZIPSERV` is now `subsumed_with_evidence` and the next operator-aware priority order is `BARYON`, then `ZIPCXL`, then `ARCHER`.
+- 2026-03-28: added Exp66 under `experiments/exp66_baryon_hybrid_staging_surface_v1/` and `results/exp66_baryon_hybrid_staging_surface_v1/` for the first bounded Baryon-style staged hybrid-memory comparison pass.
+- 2026-03-28: updated the scorecard, claim gate, and open-gap files so `BARYON` is no longer paper-only; it now stays open only as a narrow evidence-backed staged-memory gap, with `ZIPCXL` as the next operator-aware experiment target.
+- 2026-03-28: added Exp67 under `experiments/exp67_zipcxl_tiered_cxl_surface_v1/` and `results/exp67_zipcxl_tiered_cxl_surface_v1/` for the first bounded ZipCXL-style tiered remote-memory comparison pass.
+- 2026-03-28: updated the scorecard, claim gate, and open-gap files so `ZIPCXL` is no longer paper-only; it now stays open only as a narrow evidence-backed tiered remote-memory gap, with `ARCHER` as the next operator-aware experiment target.
+- 2026-03-28: added Exp68 under `experiments/exp68_archer_grouped_page_surface_v1/` and `results/exp68_archer_grouped_page_surface_v1/` for the first bounded Archer-style grouped-page comparison pass.
+- 2026-03-28: updated the scorecard, claim gate, and open-gap files so `ARCHER` is now `subsumed_with_evidence`, and the remaining live operator-aware scorecard gaps are `BARYON` and `ZIPCXL`.
+- 2026-03-28: added Exp69 under `experiments/exp69_operator_aware_gap_targeted_redesign_v1/` and `results/exp69_operator_aware_gap_targeted_redesign_v1/` for the first scorecard-linked operator-aware redesign against the remaining `BARYON` and `ZIPCXL` gaps.
+- 2026-03-28: updated the scorecard, claim gate, and open-gap files so `ZIPCXL` is now `subsumed_with_evidence` and `BARYON` is the only remaining live operator-aware scorecard gap.
+- 2026-03-28: added Exp70 under `experiments/exp70_baryon_system_program_v1/` and `results/exp70_baryon_system_program_v1/` for the last larger staged-memory redesign attempt against the remaining `BARYON` gap.
+- 2026-03-28: updated the scorecard, claim gate, and open-gap files so `BARYON` is now `subsumed_with_evidence` and the only remaining supersession blocker is outside validation.
+- 2026-03-28: updated repo and supersession agent rules to stop repeating routine branch-name notes and unrelated persistent-untracked-file notes unless they block the task or the user explicitly asks.
+- 2026-03-28: added a Windows external-validation handoff file under `projects/literature_supersession_v1/00_admin/` so the full project can be transferred as a single zip with the run instructions included.
+- 2026-03-28: added Exp71 under `experiments/exp71_external_validation_pack_v1/` and `results/exp71_external_validation_pack_v1/` for the clean-rerun external validation pack.
+- 2026-03-28: saved the accepted clean-worktree login-shell manifest pass, the discarded non-login-shell setup failure, reproduced-file hash checks, the reviewer-note template, and the blocker report under `results/exp71_external_validation_pack_v1/`.
+- 2026-03-28: updated the claim gate so it now says the local clean rerun passed and the only remaining blocker is the missing outside reviewer rerun note.
+- 2026-03-28: added Exp72 under `experiments/exp72_outside_validation_intake_v1/` and `results/exp72_outside_validation_intake_v1/` for the Windows MSI outside-validation intake.
+- 2026-03-28: imported the matching outside reviewer note and Windows environment fix notes, then updated the scorecard and claim gate so outside validation is now attached instead of pending.
+- 2026-03-28: added narrow cross-platform fixes so literature-scorecard outputs and assertions stay stable across Windows and POSIX reruns.

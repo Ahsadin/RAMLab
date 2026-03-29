@@ -1,0 +1,12 @@
+{
+  "decisions": [
+    {
+      "comparator_id": "LCP",
+      "comparison_method": "runnable_adapter",
+      "status": "subsumed_with_evidence",
+      "blocking_gap": "Exp59 corrected LCP to use the paper's fixed 512B/1KB/2KB/4KB physical-page allocation sizes, which closes the earlier capacity crossover; Exp55 is now non-worse on the unchanged long pools, and the remaining LCP caveats are bounded conservative details around metadata caching and exception-slot slack.",
+      "results_ref": "results/exp59_lcp_resolution_v1/exp59_lcp_resolution_v1_report.md",
+      "limitations_ref": "results/exp59_lcp_resolution_v1/exp59_lcp_resolution_v1_adapter_limitations.csv"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+variant_name,off_target_page_count,abstain_count,abstain_fraction,newly_abstained_count,protective_abstain_count,abstain_left_capacity_count,irregular_route_count,harmful_irregular_route_count,harmful_irregular_routes_reduced_vs_baseline,routed_raw_fallback_count,routed_raw_fallbacks_reduced_vs_baseline,note
+baseline,28,2,0.071,0,2,0,13,13,0,22,0,Off-target browser and IDE pages under one minimal byte-repeat guard.
+delta_min_0_90,28,3,0.107,1,3,0,13,13,0,21,1,Off-target browser and IDE pages under one minimal byte-repeat guard.
+irregular_delta_max_0_05,28,3,0.107,1,3,0,12,12,1,21,1,Off-target browser and IDE pages under one minimal byte-repeat guard.
+byte_repeat_guard_0_50,28,15,0.536,13,15,0,0,0,13,9,13,Off-target browser and IDE pages under one minimal byte-repeat guard.

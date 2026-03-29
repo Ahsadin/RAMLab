@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <title>RAMLab mini arXiv fixture</title>
+  <id>https://example.org/ramlab-mini-arxiv</id>
+  <updated>2026-03-28T00:00:00Z</updated>
+  <entry>
+    <id>http://arxiv.org/abs/cs/9308101v1</id>
+    <updated>1993-08-10T00:00:00Z</updated>
+    <published>1993-08-10T00:00:00Z</published>
+    <title>Graph retrieval with exact metadata blocks</title>
+    <summary>Graph retrieval systems need exact lookup, category filters, and compact metadata handling.</summary>
+    <author><name>Alice Exact</name></author>
+    <author><name>Bob Pointer</name></author>
+    <arxiv:primary_category term="cs.IR" />
+    <category term="cs.IR" />
+    <category term="cs.DS" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cs/9308102v1</id>
+    <updated>1993-08-11T00:00:00Z</updated>
+    <published>1993-08-11T00:00:00Z</published>
+    <title>Learning exact ranking from article metadata</title>
+    <summary>Exact ranking over article metadata needs stable search tokens and repeatable filters.</summary>
+    <author><name>Carol Search</name></author>
+    <arxiv:primary_category term="cs.LG" />
+    <category term="cs.LG" />
+    <category term="cs.IR" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cs/9308103v1</id>
+    <updated>1994-02-03T00:00:00Z</updated>
+    <published>1994-02-03T00:00:00Z</published>
+    <title>Database index locality for exact records</title>
+    <summary>Database index locality can reduce active memory while keeping exact record access.</summary>
+    <author><name>David Index</name></author>
+    <arxiv:primary_category term="cs.DB" />
+    <category term="cs.DB" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cs/9402104v1</id>
+    <updated>1994-02-04T00:00:00Z</updated>
+    <published>1994-02-04T00:00:00Z</published>
+    <title>Exact vector search over article summaries</title>
+    <summary>Vector search is out of scope here, but exact metadata search still matters for article services.</summary>
+    <author><name>Eve Filter</name></author>
+    <arxiv:primary_category term="cs.IR" />
+    <category term="cs.IR" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cs/9501105v1</id>
+    <updated>1995-01-10T00:00:00Z</updated>
+    <published>1995-01-10T00:00:00Z</published>
+    <title>Learning graph filters for structured records</title>
+    <summary>Structured record services mix graph terms, learning terms, and stable category filters.</summary>
+    <author><name>Frank Structured</name></author>
+    <arxiv:primary_category term="cs.LG" />
+    <category term="cs.LG" />
+    <category term="cs.IR" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cs/9501106v1</id>
+    <updated>1995-01-11T00:00:00Z</updated>
+    <published>1995-01-11T00:00:00Z</published>
+    <title>Exact indexing for browsing article catalogs</title>
+    <summary>Article catalog browsing needs exact lookup, exact filter paths, and bounded metadata.</summary>
+    <author><name>Grace Catalog</name></author>
+    <arxiv:primary_category term="cs.DB" />
+    <category term="cs.DB" />
+    <category term="cs.IR" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cs/9601207v1</id>
+    <updated>1996-01-12T00:00:00Z</updated>
+    <published>1996-01-12T00:00:00Z</published>
+    <title>Search stability for exact abstract retrieval</title>
+    <summary>Search stability matters when abstract retrieval must remain exact under tight memory.</summary>
+    <author><name>Helen Stable</name></author>
+    <arxiv:primary_category term="cs.IR" />
+    <category term="cs.IR" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cs/9601208v1</id>
+    <updated>1996-01-13T00:00:00Z</updated>
+    <published>1996-01-13T00:00:00Z</published>
+    <title>Graph metadata pipelines for learning systems</title>
+    <summary>Metadata pipelines can mix graph structures and learning-driven ranking over exact records.</summary>
+    <author><name>Ivan Pipeline</name></author>
+    <arxiv:primary_category term="cs.LG" />
+    <category term="cs.LG" />
+    <category term="cs.IR" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cs/9702209v1</id>
+    <updated>1997-02-20T00:00:00Z</updated>
+    <published>1997-02-20T00:00:00Z</published>
+    <title>Bounded memory browsing of database records</title>
+    <summary>Bounded memory browsing should preserve exact answers while touching fewer active blocks.</summary>
+    <author><name>Judy Bounded</name></author>
+    <arxiv:primary_category term="cs.DB" />
+    <category term="cs.DB" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cs/9702210v1</id>
+    <updated>1997-02-21T00:00:00Z</updated>
+    <published>1997-02-21T00:00:00Z</published>
+    <title>Exact search filters for category-ranked retrieval</title>
+    <summary>Category-ranked retrieval still needs exact filters and deterministic record ordering.</summary>
+    <author><name>Kate Order</name></author>
+    <arxiv:primary_category term="cs.IR" />
+    <category term="cs.IR" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cs/9803311v1</id>
+    <updated>1998-03-31T00:00:00Z</updated>
+    <published>1998-03-31T00:00:00Z</published>
+    <title>Learning category boundaries for article services</title>
+    <summary>Article services need exact category boundaries even when learning-based ranking is layered on top.</summary>
+    <author><name>Lars Category</name></author>
+    <arxiv:primary_category term="cs.LG" />
+    <category term="cs.LG" />
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/cs/9803312v1</id>
+    <updated>1998-04-01T00:00:00Z</updated>
+    <published>1998-04-01T00:00:00Z</published>
+    <title>Exact retrieval traces for graph and database metadata</title>
+    <summary>Graph and database metadata traces are useful for exact lookup, search, and filter benchmarking.</summary>
+    <author><name>Mina Trace</name></author>
+    <arxiv:primary_category term="cs.DB" />
+    <category term="cs.DB" />
+    <category term="cs.IR" />
+  </entry>
+</feed>

@@ -1,0 +1,5 @@
+$ make literature-scorecard-v1
+[start] 2026-03-28T08:14:54Z
+python3 -m benchmarks.realworld.literature_scorecard_v1
+[exit_code] 0
+[duration_s] 0

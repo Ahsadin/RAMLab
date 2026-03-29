@@ -1,0 +1,11 @@
+{
+  "result": "passed",
+  "command_count": 5,
+  "failed_commands": [],
+  "pre_git_status_short": [
+    "## HEAD (no branch)"
+  ],
+  "post_git_status_short": [
+    "## HEAD (no branch)"
+  ]
+}

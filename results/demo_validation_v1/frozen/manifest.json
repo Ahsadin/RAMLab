@@ -1,0 +1,117 @@
+{
+  "artifact_version": 2,
+  "generated_at": "2026-03-28T17:33:24Z",
+  "default_workload_id": "controller_crossfire_mix_96",
+  "default_preset_id": "crossover",
+  "available_modes": [
+    {
+      "id": "frozen",
+      "label": "Accepted frozen replay",
+      "description": "Use the accepted replay artifacts already saved in the repo."
+    },
+    {
+      "id": "local_rerun",
+      "label": "Local rerun on this machine",
+      "description": "Rebuild the replay artifact on this machine before comparing RAW and RAMLab."
+    }
+  ],
+  "workloads": [
+    {
+      "id": "controller_crossfire_mix_96",
+      "label": "Crossfire mix 96",
+      "artifact_path": "results/demo_validation_v1/frozen/controller_crossfire_mix_96.json",
+      "operation_count": 4096,
+      "budget_presets": [
+        {
+          "id": "easy",
+          "label": "Easy",
+          "budget_bytes": 401408,
+          "description": "Both RAW and RAMLab complete the full replay under this budget.",
+          "raw_failure_step": null,
+          "ramlab_failure_step": null
+        },
+        {
+          "id": "crossover",
+          "label": "Crossover",
+          "budget_bytes": 81920,
+          "description": "RAW runs out earlier while RAMLab still completes the full replay.",
+          "raw_failure_step": 53,
+          "ramlab_failure_step": null
+        },
+        {
+          "id": "hard",
+          "label": "Hard",
+          "budget_bytes": 57344,
+          "description": "Both are under real pressure, but RAW fails first and RAMLab lasts longer.",
+          "raw_failure_step": 15,
+          "ramlab_failure_step": 418
+        }
+      ]
+    },
+    {
+      "id": "controller_full_stack_mix_120",
+      "label": "Full stack mix 120",
+      "artifact_path": "results/demo_validation_v1/frozen/controller_full_stack_mix_120.json",
+      "operation_count": 5120,
+      "budget_presets": [
+        {
+          "id": "easy",
+          "label": "Easy",
+          "budget_bytes": 499712,
+          "description": "Both RAW and RAMLab complete the full replay under this budget.",
+          "raw_failure_step": null,
+          "ramlab_failure_step": null
+        },
+        {
+          "id": "crossover",
+          "label": "Crossover",
+          "budget_bytes": 102400,
+          "description": "RAW runs out earlier while RAMLab still completes the full replay.",
+          "raw_failure_step": 66,
+          "ramlab_failure_step": null
+        },
+        {
+          "id": "hard",
+          "label": "Hard",
+          "budget_bytes": 69632,
+          "description": "Both are under real pressure, but RAW fails first and RAMLab lasts longer.",
+          "raw_failure_step": 18,
+          "ramlab_failure_step": 491
+        }
+      ]
+    },
+    {
+      "id": "controller_rotation_mix_72",
+      "label": "Rotation mix 72",
+      "artifact_path": "results/demo_validation_v1/frozen/controller_rotation_mix_72.json",
+      "operation_count": 3072,
+      "budget_presets": [
+        {
+          "id": "easy",
+          "label": "Easy",
+          "budget_bytes": 303104,
+          "description": "Both RAW and RAMLab complete the full replay under this budget.",
+          "raw_failure_step": null,
+          "ramlab_failure_step": null
+        },
+        {
+          "id": "crossover",
+          "label": "Crossover",
+          "budget_bytes": 73728,
+          "description": "RAW runs out earlier while RAMLab still completes the full replay.",
+          "raw_failure_step": 43,
+          "ramlab_failure_step": null
+        },
+        {
+          "id": "hard",
+          "label": "Hard",
+          "budget_bytes": 49152,
+          "description": "Both are under real pressure, but RAW fails first and RAMLab lasts longer.",
+          "raw_failure_step": 37,
+          "ramlab_failure_step": 562
+        }
+      ]
+    }
+  ],
+  "build_command": "python3 projects/demo_validation_v1/04_execution/demo_app/replay_engine.py --write-frozen-artifacts"
+}

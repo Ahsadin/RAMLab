@@ -1,0 +1,103 @@
+{
+  "command": "python -m benchmarks.realworld.mutation_gap",
+  "failure_causes": {
+    "already_incompressible_or_raw_only": "The page is already RAW-only or never had a viable compressed path.",
+    "base_shift_invalidation": "Changing the local value would require the base to move or duplicate.",
+    "delta_width_overflow": "The updated value no longer fits in the current bounded delta width.",
+    "fixed_line_slot_overflow": "The updated line no longer fits in the current fixed slot.",
+    "metadata_bound_hit": "The updated page still encodes, but the bounded metadata/payload no longer beats RAW.",
+    "policy_missed_direct_update": "The policy missed a real direct compressed update and repacked too early.",
+    "recompress_budget_exhaustion": "The practical policy ran out of allowed rescue recompress events."
+  },
+  "headroom_estimation_rules": {
+    "already_incompressible_or_raw_only": "No bounded local headroom estimate within the current family.",
+    "base_shift_invalidation": "8 local bytes for one absolute exception/base override estimate.",
+    "delta_width_overflow": "Extra local delta bytes needed for the touched word.",
+    "fixed_line_slot_overflow": "Extra slot bytes needed for the touched line.",
+    "metadata_bound_hit": "Extra bounded page bytes needed to stay below the RAW cutoff.",
+    "policy_missed_direct_update": "Policy fix, not extra headroom.",
+    "recompress_budget_exhaustion": "One extra recompress credit."
+  },
+  "page_pool_mixes": {
+    "balanced_structured_irregular_pages": [
+      {
+        "family": "pointer-rich",
+        "pattern": "append_hot_region"
+      },
+      {
+        "family": "pointer-rich",
+        "pattern": "bursty_local_then_scattered"
+      },
+      {
+        "family": "delta-friendly",
+        "pattern": "append_hot_region"
+      },
+      {
+        "family": "delta-friendly",
+        "pattern": "bursty_local_then_scattered"
+      },
+      {
+        "family": "mixed-irregular",
+        "pattern": "append_hot_region"
+      },
+      {
+        "family": "mixed-irregular",
+        "pattern": "bursty_local_then_scattered"
+      }
+    ],
+    "churn_heavy_mix": [
+      {
+        "family": "pointer-rich",
+        "pattern": "pointer_churn_hotset"
+      },
+      {
+        "family": "pointer-rich",
+        "pattern": "mixed_hot_cold"
+      },
+      {
+        "family": "delta-friendly",
+        "pattern": "pointer_churn_hotset"
+      },
+      {
+        "family": "delta-friendly",
+        "pattern": "mixed_hot_cold"
+      },
+      {
+        "family": "mixed-irregular",
+        "pattern": "pointer_churn_hotset"
+      },
+      {
+        "family": "mixed-irregular",
+        "pattern": "mixed_hot_cold"
+      }
+    ],
+    "mostly_structured_pages": [
+      {
+        "family": "pointer-rich",
+        "pattern": "append_hot_region"
+      },
+      {
+        "family": "pointer-rich",
+        "pattern": "bursty_local_then_scattered"
+      },
+      {
+        "family": "delta-friendly",
+        "pattern": "append_hot_region"
+      },
+      {
+        "family": "delta-friendly",
+        "pattern": "bursty_local_then_scattered"
+      }
+    ]
+  },
+  "residency_policies": [
+    "CURRENT_ADAPTIVE",
+    "PRACTICAL_FAMILY_AWARE"
+  ],
+  "runs": [
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "target_update_sequence_length": 128
+}

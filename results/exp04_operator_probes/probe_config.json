@@ -1,0 +1,142 @@
+{
+  "baseline": "RAW correctness checks plus existing whole-representation compressed scans",
+  "command": "python -m benchmarks.realworld.operator_probes --run pointer_heavy_fixture_run --run delta_heavy_fixture_run --run mixed_irregular_fixture_run",
+  "mixed_trace_baselines": {
+    "ALWAYS_RAW": "page is always kept RAW and never gets compressed residency",
+    "CURRENT_ADAPTIVE": "use the actual current compressed fast path when possible, then fall back to full recompress or RAW promotion when needed",
+    "PROMOTE_ON_INVALIDATE": "compress once, serve reads in compressed form, and promote immediately on the first write that cannot stay bounded in compressed form"
+  },
+  "mixed_trace_operator_cycle": [
+    "point_read_word",
+    "equality_scan_first_match",
+    "point_write_word",
+    "point_increment_word",
+    "compare_and_swap_word"
+  ],
+  "mixed_trace_residency": {
+    "long_enough_for_capacity_relief": "read correctness == 1.0, write correctness == 1.0, fraction_operations_before_raw_promotion >= 0.5, average_effective_compressed_lifetime_ops >= 32, and average_compressed_writes_before_raw_promotion >= 8",
+    "operations_before_raw_promotion": "number of interleaved read/write operations served while the page still remained compressed",
+    "reads_before_raw_promotion": "number of read operations served while the page still remained compressed",
+    "writes_before_raw_promotion": "number of write operations served while the page still remained compressed"
+  },
+  "probe_families": {
+    "delta-friendly": "taxonomy-derived page family",
+    "mixed-irregular": "local operator-probe family; taxonomy remains unchanged",
+    "pointer-rich": "taxonomy-derived page family"
+  },
+  "probe_formats": [
+    "BASE_DELTA",
+    "FIXED_SIZE_LINE"
+  ],
+  "proxies": {
+    "bytes_touched_proxy": "total bytes inspected from the chosen representation",
+    "decode_work_proxy": "64-bit words reconstructed in the operator path",
+    "metadata_access_bytes_proxy": "metadata subset of the touched bytes",
+    "read_latency_proxy": "ceil(bytes_touched_proxy / 64) + ceil(decode_work_proxy / 64)",
+    "write_amplification_proxy": "representation bytes rewritten by the selected update path"
+  },
+  "ram_support_labels": {
+    "not_at_all": "the case promotes to RAW, is unavailable, or fails correctness",
+    "strongly": "exact update is correct, avoids RAW promotion, and stays bounded enough to look RAM-like on this checked case",
+    "weakly": "exact update stays compressed but needs a heavier recompress path, so it only weakly supports the RAM idea"
+  },
+  "runs": [
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "selective_operators": {
+    "equality_scan_first_match": {
+      "cases": [
+        "beginning_match",
+        "middle_match",
+        "end_match",
+        "no_match"
+      ],
+      "semantics": "first matching logical index for the target 64-bit word, or null if absent"
+    },
+    "point_read_word": {
+      "cases": [
+        "first_word",
+        "middle_word",
+        "last_word",
+        "pseudorandom_word_137"
+      ],
+      "semantics": "return the logical 64-bit word at the requested index"
+    },
+    "range_compare_count": {
+      "cases": [
+        "middle_word_threshold"
+      ],
+      "semantics": "count logical words where word <= threshold under unsigned 64-bit comparison"
+    }
+  },
+  "stability_frontier_semantics": {
+    "max_updates_stayed_compressed": "largest checked target length where every checked page in the grouped summary stayed compressed to the end",
+    "max_updates_without_full_recompress_dominating": "largest checked target length with final compressed survival, no RAW promotion, and full-recompress fraction less than or equal to true bounded compressed-write fraction",
+    "max_updates_without_raw_promotion": "largest checked target length with final compressed survival and no RAW transition or RAW fallback in the grouped summary"
+  },
+  "trace_sequence_lengths": [
+    8,
+    32,
+    128
+  ],
+  "trace_shaped_update_patterns": {
+    "append_hot_region": "append-like growth in one hot region derived from the saved page",
+    "bursty_local_then_scattered": "bursty local edits followed by scattered edits",
+    "mixed_hot_cold": "mixed hot and cold updates across the page",
+    "pointer_churn_hotset": "pointer-like churn across a small hot set derived from pointer-like words or a fallback hot region"
+  },
+  "update_operators": {
+    "compare_and_swap_word": {
+      "index_cases": [
+        "first_word",
+        "middle_word",
+        "last_word",
+        "pseudorandom_word_137"
+      ],
+      "semantics": "if the logical word equals expected, replace it with new_value; otherwise leave it unchanged",
+      "value_cases": [
+        "no_op_update",
+        "small_in_range_update",
+        "boundary_crossing_update",
+        "structure_shift_update"
+      ]
+    },
+    "point_increment_word": {
+      "index_cases": [
+        "first_word",
+        "middle_word",
+        "last_word",
+        "pseudorandom_word_137"
+      ],
+      "semantics": "add an unsigned 64-bit delta modulo 2^64 to one logical word",
+      "value_cases": [
+        "no_op_update",
+        "small_in_range_update",
+        "boundary_crossing_update",
+        "structure_shift_update"
+      ]
+    },
+    "point_write_word": {
+      "index_cases": [
+        "first_word",
+        "middle_word",
+        "last_word",
+        "pseudorandom_word_137"
+      ],
+      "semantics": "replace one logical 64-bit word with the supplied unsigned 64-bit value",
+      "value_cases": [
+        "no_op_update",
+        "small_in_range_update",
+        "boundary_crossing_update",
+        "structure_shift_update"
+      ]
+    }
+  },
+  "whole_representation_operators": {
+    "equality_scan": "zero-based indices where the 64-bit word equals the first word of the page",
+    "range_compare": "inclusive unsigned 64-bit compare over [min_word, min_word + floor((max_word - min_word) / 4)]",
+    "sum": "unsigned 64-bit modular sum with wraparound modulo 2^64"
+  }
+}

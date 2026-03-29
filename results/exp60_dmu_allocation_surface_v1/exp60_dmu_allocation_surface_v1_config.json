@@ -1,0 +1,24 @@
+{
+  "comparators": [
+    {
+      "adapter_stack_name": "DMU_ALLOCATION_SURFACE_PROXY_V1",
+      "allocation_unit_bytes": 64,
+      "comparator_id": "DMU",
+      "comparison_method": "proxy_adapter",
+      "control_block_bytes_per_pool": 64,
+      "minimum_useful_compression_ratio": 1.15,
+      "page_payload_proxy": "raw_deflate_level_1",
+      "translation_bytes_per_page": 8
+    }
+  ],
+  "frozen_exp55_commit": "a8dca766f6689073be4b49b68af39d0348756061",
+  "frozen_exp55_stack": "REFRESHED_GUARDED_SPLIT_EXACT_V7_SPILL16",
+  "report_date": "2026-03-27",
+  "runs": [
+    "browser_fixture_run",
+    "ide_fixture_run",
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ]
+}

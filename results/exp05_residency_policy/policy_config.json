@@ -1,0 +1,94 @@
+{
+  "command": "python -m benchmarks.realworld.residency_policy",
+  "effective_capacity_relief_proxy": {
+    "average_useful_compressed_lifetime_per_page": "average mixed operations per page completed while that page remained compressed before first RAW promotion",
+    "effective_capacity_multiplier": "always_raw_pool_bytes / time_weighted_average_compressed_bytes_resident",
+    "time_weighted_average_compressed_bytes_resident": "average total resident bytes across the page pool after each mixed operation"
+  },
+  "long_enough_to_matter_rule": "exact_correct and effective_capacity_multiplier >= 1.15 and average_useful_compressed_lifetime_per_page >= 32 and average_compressed_page_fraction_over_time >= 0.25",
+  "page_pool_mixes": {
+    "balanced_structured_irregular_pages": [
+      {
+        "family": "pointer-rich",
+        "pattern": "append_hot_region"
+      },
+      {
+        "family": "pointer-rich",
+        "pattern": "bursty_local_then_scattered"
+      },
+      {
+        "family": "delta-friendly",
+        "pattern": "append_hot_region"
+      },
+      {
+        "family": "delta-friendly",
+        "pattern": "bursty_local_then_scattered"
+      },
+      {
+        "family": "mixed-irregular",
+        "pattern": "append_hot_region"
+      },
+      {
+        "family": "mixed-irregular",
+        "pattern": "bursty_local_then_scattered"
+      }
+    ],
+    "churn_heavy_mix": [
+      {
+        "family": "pointer-rich",
+        "pattern": "pointer_churn_hotset"
+      },
+      {
+        "family": "pointer-rich",
+        "pattern": "mixed_hot_cold"
+      },
+      {
+        "family": "delta-friendly",
+        "pattern": "pointer_churn_hotset"
+      },
+      {
+        "family": "delta-friendly",
+        "pattern": "mixed_hot_cold"
+      },
+      {
+        "family": "mixed-irregular",
+        "pattern": "pointer_churn_hotset"
+      },
+      {
+        "family": "mixed-irregular",
+        "pattern": "mixed_hot_cold"
+      }
+    ],
+    "mostly_structured_pages": [
+      {
+        "family": "pointer-rich",
+        "pattern": "append_hot_region"
+      },
+      {
+        "family": "pointer-rich",
+        "pattern": "bursty_local_then_scattered"
+      },
+      {
+        "family": "delta-friendly",
+        "pattern": "append_hot_region"
+      },
+      {
+        "family": "delta-friendly",
+        "pattern": "bursty_local_then_scattered"
+      }
+    ]
+  },
+  "policies": {
+    "ALWAYS_RAW": "Always-RAW ground truth with zero compressed residency.",
+    "CURRENT_ADAPTIVE": "Starts in the current default exact format and uses the existing in-format adaptive update path until RAW promotion.",
+    "ORACLE_UPPER_BOUND": "Non-deployable oracle upper bound that repacks each updated page into the smallest viable exact format with perfect hindsight.",
+    "PRACTICAL_FAMILY_AWARE": "Starts from the current exact family choice, can repack into the other exact format on invalidating writes, and caps per-page recompress events at 2.",
+    "PROMOTE_ON_INVALIDATE": "Starts in the current default exact format and promotes immediately on the first non-direct write."
+  },
+  "runs": [
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "target_trace_length": 128
+}

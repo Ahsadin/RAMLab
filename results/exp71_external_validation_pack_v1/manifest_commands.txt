@@ -1,0 +1,5 @@
+1. make literature-scorecard-v1
+2. make test
+3. make realworld
+4. make residency-policy
+5. make lint

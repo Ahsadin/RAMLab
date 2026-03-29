@@ -1,0 +1,149 @@
+{
+  "command": "python -m benchmarks.realworld.requirements_ablation",
+  "measured_requirements": {
+    "base_exception_bytes": 8,
+    "fixed_line_slack_bytes_by_family": {
+      "delta-friendly": 48,
+      "mixed-irregular": 24,
+      "pointer-rich": 40
+    },
+    "wider_local_delta_extra_bytes": 6
+  },
+  "page_pool_mixes": {
+    "balanced_structured_irregular_pages": [
+      {
+        "family": "pointer-rich",
+        "pattern": "append_hot_region"
+      },
+      {
+        "family": "pointer-rich",
+        "pattern": "bursty_local_then_scattered"
+      },
+      {
+        "family": "delta-friendly",
+        "pattern": "append_hot_region"
+      },
+      {
+        "family": "delta-friendly",
+        "pattern": "bursty_local_then_scattered"
+      },
+      {
+        "family": "mixed-irregular",
+        "pattern": "append_hot_region"
+      },
+      {
+        "family": "mixed-irregular",
+        "pattern": "bursty_local_then_scattered"
+      }
+    ],
+    "churn_heavy_mix": [
+      {
+        "family": "pointer-rich",
+        "pattern": "pointer_churn_hotset"
+      },
+      {
+        "family": "pointer-rich",
+        "pattern": "mixed_hot_cold"
+      },
+      {
+        "family": "delta-friendly",
+        "pattern": "pointer_churn_hotset"
+      },
+      {
+        "family": "delta-friendly",
+        "pattern": "mixed_hot_cold"
+      },
+      {
+        "family": "mixed-irregular",
+        "pattern": "pointer_churn_hotset"
+      },
+      {
+        "family": "mixed-irregular",
+        "pattern": "mixed_hot_cold"
+      }
+    ],
+    "mostly_structured_pages": [
+      {
+        "family": "pointer-rich",
+        "pattern": "append_hot_region"
+      },
+      {
+        "family": "pointer-rich",
+        "pattern": "bursty_local_then_scattered"
+      },
+      {
+        "family": "delta-friendly",
+        "pattern": "append_hot_region"
+      },
+      {
+        "family": "delta-friendly",
+        "pattern": "bursty_local_then_scattered"
+      }
+    ]
+  },
+  "runs": [
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "scenarios": [
+    {
+      "allow_base_exception": false,
+      "allow_line_slack": false,
+      "allow_wider_local_delta": false,
+      "architecture_shape": "unified",
+      "route_mixed_irregular_to_separate_family": false,
+      "scenario_name": "UNIFIED_REFERENCE"
+    },
+    {
+      "allow_base_exception": true,
+      "allow_line_slack": false,
+      "allow_wider_local_delta": false,
+      "architecture_shape": "unified",
+      "route_mixed_irregular_to_separate_family": false,
+      "scenario_name": "UNIFIED_BASE_EXCEPTION"
+    },
+    {
+      "allow_base_exception": false,
+      "allow_line_slack": false,
+      "allow_wider_local_delta": true,
+      "architecture_shape": "unified",
+      "route_mixed_irregular_to_separate_family": false,
+      "scenario_name": "UNIFIED_WIDER_LOCAL_DELTA"
+    },
+    {
+      "allow_base_exception": true,
+      "allow_line_slack": false,
+      "allow_wider_local_delta": true,
+      "architecture_shape": "unified",
+      "route_mixed_irregular_to_separate_family": false,
+      "scenario_name": "UNIFIED_STRUCTURED_REQUIREMENTS"
+    },
+    {
+      "allow_base_exception": false,
+      "allow_line_slack": false,
+      "allow_wider_local_delta": false,
+      "architecture_shape": "split",
+      "route_mixed_irregular_to_separate_family": true,
+      "scenario_name": "SPLIT_REFERENCE"
+    },
+    {
+      "allow_base_exception": false,
+      "allow_line_slack": true,
+      "allow_wider_local_delta": false,
+      "architecture_shape": "split",
+      "route_mixed_irregular_to_separate_family": true,
+      "scenario_name": "SPLIT_WITH_LINE_SLACK"
+    },
+    {
+      "allow_base_exception": true,
+      "allow_line_slack": true,
+      "allow_wider_local_delta": true,
+      "architecture_shape": "split",
+      "route_mixed_irregular_to_separate_family": true,
+      "scenario_name": "SPLIT_FULL_REQUIREMENTS"
+    }
+  ],
+  "target_trace_length": 128,
+  "target_update_sequence_length": 128
+}

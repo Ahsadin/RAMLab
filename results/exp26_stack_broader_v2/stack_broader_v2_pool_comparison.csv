@@ -1,0 +1,4 @@
+pool_name,raw_capacity_multiplier,irregular_v3_capacity_multiplier,irregular_v4_capacity_multiplier,guarded_v4_capacity_multiplier,split_v5_capacity_multiplier,guarded_v5_capacity_multiplier,guarded_v5_minus_guarded_v4,guarded_v5_minus_split_v5,guarded_v5_minus_irregular_v4,note
+boundary_heavy_mix_28,1.0,1.326,1.396,1.37,1.403,1.403,0.033,0.0,0.007,Fixed-stack pool comparison for Exp26.
+existing_all_pages_34,1.0,1.223,1.251,1.177,1.177,1.177,0.0,0.0,-0.074,Fixed-stack pool comparison for Exp26.
+full_stack_mix_44,1.0,1.249,1.29,1.237,1.253,1.253,0.016,0.0,-0.037,Fixed-stack pool comparison for Exp26.

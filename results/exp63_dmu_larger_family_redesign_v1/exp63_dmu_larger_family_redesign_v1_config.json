@@ -1,0 +1,26 @@
+{
+  "default_runs": [
+    "browser_fixture_run",
+    "ide_fixture_run",
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "frozen_exp55_stack": "REFRESHED_GUARDED_SPLIT_EXACT_V7_SPILL16",
+  "kept_exp62_system_id": "EXP62_ZERO_SPARSE",
+  "reference_dmu_results_path": "results/exp60_dmu_allocation_surface_v1/exp60_dmu_allocation_surface_v1_pool_rows.csv",
+  "report_date": "2026-03-27",
+  "selected_main_variant": "EXP63_REPEATED_TOKEN",
+  "variant_rules": [
+    {
+      "route_kind": "repeated_only",
+      "route_rule_text": "keep Exp62 zero+sparse rescue, then route remaining guarded RAW repeated-structure pages to one bounded dictionary-tile family",
+      "system_id": "EXP63_REPEATED_ONLY"
+    },
+    {
+      "route_kind": "repeated_and_tokenizable",
+      "route_rule_text": "keep Exp62 zero+sparse rescue, then route remaining guarded RAW repeated-structure and tokenizable-text-code pages to one bounded dictionary-tile family",
+      "system_id": "EXP63_REPEATED_TOKEN"
+    }
+  ]
+}

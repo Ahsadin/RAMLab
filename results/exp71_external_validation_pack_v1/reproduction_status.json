@@ -1,0 +1,7 @@
+{
+  "result": "passed",
+  "files_checked": 4,
+  "tolerance_abs": 1e-09,
+  "records": 4,
+  "comparison_mode": "clean_worktree_vs_saved_snapshot"
+}

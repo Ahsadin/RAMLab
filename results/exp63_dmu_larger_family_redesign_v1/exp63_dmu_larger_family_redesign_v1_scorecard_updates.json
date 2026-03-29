@@ -1,0 +1,12 @@
+{
+  "decisions": [
+    {
+      "blocking_gap": "Exp63 selected `EXP63_REPEATED_TOKEN` and improved effective capacity over Exp62 by `0.273x` to `0.345x` across the unchanged long pools while keeping exactness, deterministic lookup, direct updates, fused Tier B support, and zero hot materializations. DMU still leads on 2 pool(s): controller_crossfire_mix_96 (0.044x), controller_full_stack_mix_120 (0.084x). It now leads DMU on controller_rotation_mix_72 (0.136x).",
+      "comparator_id": "DMU",
+      "comparison_method": "proxy_adapter",
+      "limitations_ref": "results/exp60_dmu_allocation_surface_v1/exp60_dmu_allocation_surface_v1_adapter_limitations.csv",
+      "results_ref": "results/exp63_dmu_larger_family_redesign_v1/exp63_dmu_larger_family_redesign_v1_report.md",
+      "status": "open_gap"
+    }
+  ]
+}

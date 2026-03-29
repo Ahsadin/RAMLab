@@ -1,0 +1,12 @@
+{
+  "decisions": [
+    {
+      "comparator_id": "COMPRESSO",
+      "comparison_method": "proxy_adapter",
+      "status": "subsumed_with_evidence",
+      "blocking_gap": "Exp58 tightened the Compresso proxy with a bounded metadata-cache model, BPC-aligned 0/8/32/64 bins, and eviction-driven shrink repacks; Exp55 is now non-worse on the unchanged long pools, so Compresso is closed as an evidence-backed subsumed proxy row.",
+      "results_ref": "results/exp58_compresso_fidelity_v1/exp58_compresso_fidelity_v1_report.md",
+      "limitations_ref": "results/exp58_compresso_fidelity_v1/exp58_compresso_fidelity_v1_adapter_limitations.csv"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "adversarial_profiles": [
+    [
+      "spill0_seed1",
+      0
+    ],
+    [
+      "spill0_seed7",
+      0
+    ],
+    [
+      "spill4_seed1",
+      4
+    ],
+    [
+      "spill4_seed7",
+      4
+    ],
+    [
+      "spill8_seed1",
+      8
+    ],
+    [
+      "spill8_seed7",
+      8
+    ]
+  ],
+  "default_broader_runs": [
+    "browser_fixture_run",
+    "ide_fixture_run",
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "report_date": "2026-03-25",
+  "runs": [
+    "browser_fixture_run",
+    "ide_fixture_run",
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "stack_names": [
+    "RAW",
+    "IRREGULAR_LINE_V2",
+    "IRREGULAR_LINE_V3_SPILL8",
+    "REFRESHED_GUARDED_SPLIT_EXACT_V3_SLOT8",
+    "REFRESHED_SPLIT_EXACT_V4_SPILL8",
+    "REFRESHED_GUARDED_SPLIT_EXACT_V4_SPILL8"
+  ]
+}

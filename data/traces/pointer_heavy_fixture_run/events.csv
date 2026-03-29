@@ -1,0 +1,5 @@
+timestamp,workload,page_id,op,offset,length,page_size,bytes_changed,is_hot,region_tag
+1,pointer-heavy,pointer-heavy_pointer_table_bin_0000_d21d3d37fe28,alloc,0,4096,4096,0,False,pointer-heavy
+2,pointer-heavy,pointer-heavy_pointer_table_bin_0000_d21d3d37fe28,read,0,64,4096,0,False,pointer-heavy
+3,pointer-heavy,pointer-heavy_pointer_table_bin_0001_68d3608dec22,alloc,0,4096,4096,0,False,pointer-heavy
+4,pointer-heavy,pointer-heavy_pointer_table_bin_0001_68d3608dec22,read,0,64,4096,0,False,pointer-heavy

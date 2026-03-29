@@ -1,0 +1,10 @@
+{
+  "homepage": "https://ramlab.local",
+  "restore_on_startup": 1,
+  "pinned_tabs": [
+    "https://docs.example.local",
+    "https://mail.example.local"
+  ],
+  "theme": "light",
+  "spellcheck": true
+}

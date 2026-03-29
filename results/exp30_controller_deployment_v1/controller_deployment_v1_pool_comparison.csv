@@ -1,0 +1,4 @@
+pool_name,raw_capacity_multiplier,guarded_v6_capacity_multiplier,split_v7_capacity_multiplier,guarded_v7_capacity_multiplier,guarded_v7_minus_guarded_v6,guarded_v7_minus_split_v7,guarded_v7_bytes_touched_delta_vs_guarded_v6,guarded_v7_write_amplification_delta_vs_guarded_v6,guarded_v7_promotion_rate,guarded_v6_promotion_rate,guarded_v7_recompress_success_rate,guarded_v6_recompress_success_rate,best_stack,note
+controller_rotation_mix_72,1.0,1.208,1.207,1.207,-0.001,0.0,-23963,-736,0.0,0.005,1.0,0.826,REFRESHED_GUARDED_SPLIT_EXACT_V6_SPILL14,Controller-style fixed-stack comparison for Exp30.
+controller_crossfire_mix_96,1.0,1.173,1.171,1.171,-0.002,0.0,200785,145024,0.0,0.005,1.0,0.927,REFRESHED_GUARDED_SPLIT_EXACT_V6_SPILL14,Controller-style fixed-stack comparison for Exp30.
+controller_full_stack_mix_120,1.0,1.185,1.184,1.184,-0.001,0.0,198547,136184,0.0,0.002,1.0,0.957,REFRESHED_GUARDED_SPLIT_EXACT_V6_SPILL14,Controller-style fixed-stack comparison for Exp30.

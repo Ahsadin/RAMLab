@@ -1,0 +1,4 @@
+pool_name,refreshed_guarded_exact_correct,refreshed_guarded_capacity_multiplier,refreshed_guarded_average_useful_lifetime_per_page,refreshed_checked_label_split_capacity_multiplier,refreshed_guarded_minus_refreshed_checked_label_split_capacity_multiplier,split_v2_capacity_multiplier,refreshed_guarded_minus_split_v2_capacity_multiplier,note
+balanced_structured_irregular_pages,True,1.619,93.5,1.619,0.0,1.522,0.097,Refreshed guarded split compared against refreshed checked-label split and the earlier split v2 baseline.
+churn_heavy_mix,True,1.478,85.0,1.478,0.0,1.458,0.02,Refreshed guarded split compared against refreshed checked-label split and the earlier split v2 baseline.
+mostly_structured_pages,True,1.803,93.5,1.803,0.0,1.803,0.0,Refreshed guarded split compared against refreshed checked-label split and the earlier split v2 baseline.

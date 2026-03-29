@@ -1,0 +1,73 @@
+probe_family_label,format_name,operator,pattern_label,page_count,max_updates_stayed_compressed,max_updates_without_raw_promotion,max_updates_without_full_recompress_dominating,note
+delta-friendly,BASE_DELTA,compare_and_swap_word,append_hot_region,2,32,32,32,The `append_hot_region` trace-shaped stream stayed compressed through its `8`-update target.
+delta-friendly,BASE_DELTA,compare_and_swap_word,bursty_local_then_scattered,2,32,32,32,The `bursty_local_then_scattered` trace-shaped stream stayed compressed through its `8`-update target.
+delta-friendly,BASE_DELTA,compare_and_swap_word,mixed_hot_cold,2,8,8,8,The `mixed_hot_cold` trace-shaped stream stayed compressed through its `8`-update target.
+delta-friendly,BASE_DELTA,compare_and_swap_word,pointer_churn_hotset,2,8,8,8,The `pointer_churn_hotset` trace-shaped stream stayed compressed through its `8`-update target.
+delta-friendly,BASE_DELTA,point_increment_word,append_hot_region,2,32,32,32,The `append_hot_region` trace-shaped stream stayed compressed through its `8`-update target.
+delta-friendly,BASE_DELTA,point_increment_word,bursty_local_then_scattered,2,32,32,32,The `bursty_local_then_scattered` trace-shaped stream stayed compressed through its `8`-update target.
+delta-friendly,BASE_DELTA,point_increment_word,mixed_hot_cold,2,8,8,8,The `mixed_hot_cold` trace-shaped stream stayed compressed through its `8`-update target.
+delta-friendly,BASE_DELTA,point_increment_word,pointer_churn_hotset,2,8,8,8,The `pointer_churn_hotset` trace-shaped stream stayed compressed through its `8`-update target.
+delta-friendly,BASE_DELTA,point_write_word,append_hot_region,2,32,32,32,The `append_hot_region` trace-shaped stream stayed compressed through its `8`-update target.
+delta-friendly,BASE_DELTA,point_write_word,bursty_local_then_scattered,2,32,32,32,The `bursty_local_then_scattered` trace-shaped stream stayed compressed through its `8`-update target.
+delta-friendly,BASE_DELTA,point_write_word,mixed_hot_cold,2,8,8,8,The `mixed_hot_cold` trace-shaped stream stayed compressed through its `8`-update target.
+delta-friendly,BASE_DELTA,point_write_word,pointer_churn_hotset,2,8,8,8,The `pointer_churn_hotset` trace-shaped stream stayed compressed through its `8`-update target.
+delta-friendly,FIXED_SIZE_LINE,compare_and_swap_word,append_hot_region,2,32,32,32,The `append_hot_region` trace-shaped stream stayed compressed through its `8`-update target.
+delta-friendly,FIXED_SIZE_LINE,compare_and_swap_word,bursty_local_then_scattered,2,32,32,32,The `bursty_local_then_scattered` trace-shaped stream stayed compressed through its `8`-update target.
+delta-friendly,FIXED_SIZE_LINE,compare_and_swap_word,mixed_hot_cold,2,8,8,8,The `mixed_hot_cold` trace-shaped stream stayed compressed through its `8`-update target.
+delta-friendly,FIXED_SIZE_LINE,compare_and_swap_word,pointer_churn_hotset,2,8,8,8,The `pointer_churn_hotset` trace-shaped stream stayed compressed through its `8`-update target.
+delta-friendly,FIXED_SIZE_LINE,point_increment_word,append_hot_region,2,32,32,32,The `append_hot_region` trace-shaped stream stayed compressed through its `8`-update target.
+delta-friendly,FIXED_SIZE_LINE,point_increment_word,bursty_local_then_scattered,2,32,32,32,The `bursty_local_then_scattered` trace-shaped stream stayed compressed through its `8`-update target.
+delta-friendly,FIXED_SIZE_LINE,point_increment_word,mixed_hot_cold,2,8,8,8,The `mixed_hot_cold` trace-shaped stream stayed compressed through its `8`-update target.
+delta-friendly,FIXED_SIZE_LINE,point_increment_word,pointer_churn_hotset,2,8,8,8,The `pointer_churn_hotset` trace-shaped stream stayed compressed through its `8`-update target.
+delta-friendly,FIXED_SIZE_LINE,point_write_word,append_hot_region,2,32,32,32,The `append_hot_region` trace-shaped stream stayed compressed through its `8`-update target.
+delta-friendly,FIXED_SIZE_LINE,point_write_word,bursty_local_then_scattered,2,32,32,32,The `bursty_local_then_scattered` trace-shaped stream stayed compressed through its `8`-update target.
+delta-friendly,FIXED_SIZE_LINE,point_write_word,mixed_hot_cold,2,8,8,8,The `mixed_hot_cold` trace-shaped stream stayed compressed through its `8`-update target.
+delta-friendly,FIXED_SIZE_LINE,point_write_word,pointer_churn_hotset,2,8,8,8,The `pointer_churn_hotset` trace-shaped stream stayed compressed through its `8`-update target.
+mixed-irregular,BASE_DELTA,compare_and_swap_word,append_hot_region,2,0,0,0,BASE_DELTA promoted to RAW on this page
+mixed-irregular,BASE_DELTA,compare_and_swap_word,bursty_local_then_scattered,2,0,0,0,BASE_DELTA promoted to RAW on this page
+mixed-irregular,BASE_DELTA,compare_and_swap_word,mixed_hot_cold,2,0,0,0,BASE_DELTA promoted to RAW on this page
+mixed-irregular,BASE_DELTA,compare_and_swap_word,pointer_churn_hotset,2,0,0,0,BASE_DELTA promoted to RAW on this page
+mixed-irregular,BASE_DELTA,point_increment_word,append_hot_region,2,0,0,0,BASE_DELTA promoted to RAW on this page
+mixed-irregular,BASE_DELTA,point_increment_word,bursty_local_then_scattered,2,0,0,0,BASE_DELTA promoted to RAW on this page
+mixed-irregular,BASE_DELTA,point_increment_word,mixed_hot_cold,2,0,0,0,BASE_DELTA promoted to RAW on this page
+mixed-irregular,BASE_DELTA,point_increment_word,pointer_churn_hotset,2,0,0,0,BASE_DELTA promoted to RAW on this page
+mixed-irregular,BASE_DELTA,point_write_word,append_hot_region,2,0,0,0,BASE_DELTA promoted to RAW on this page
+mixed-irregular,BASE_DELTA,point_write_word,bursty_local_then_scattered,2,0,0,0,BASE_DELTA promoted to RAW on this page
+mixed-irregular,BASE_DELTA,point_write_word,mixed_hot_cold,2,0,0,0,BASE_DELTA promoted to RAW on this page
+mixed-irregular,BASE_DELTA,point_write_word,pointer_churn_hotset,2,0,0,0,BASE_DELTA promoted to RAW on this page
+mixed-irregular,FIXED_SIZE_LINE,compare_and_swap_word,append_hot_region,2,32,32,32,The `append_hot_region` trace-shaped stream stayed compressed through its `8`-update target.
+mixed-irregular,FIXED_SIZE_LINE,compare_and_swap_word,bursty_local_then_scattered,2,32,32,32,The `bursty_local_then_scattered` trace-shaped stream stayed compressed through its `8`-update target.
+mixed-irregular,FIXED_SIZE_LINE,compare_and_swap_word,mixed_hot_cold,2,8,8,8,The `mixed_hot_cold` trace-shaped stream stayed compressed through its `8`-update target.
+mixed-irregular,FIXED_SIZE_LINE,compare_and_swap_word,pointer_churn_hotset,2,8,8,8,The `pointer_churn_hotset` trace-shaped stream stayed compressed through its `8`-update target.
+mixed-irregular,FIXED_SIZE_LINE,point_increment_word,append_hot_region,2,32,32,32,The `append_hot_region` trace-shaped stream stayed compressed through its `8`-update target.
+mixed-irregular,FIXED_SIZE_LINE,point_increment_word,bursty_local_then_scattered,2,32,32,32,The `bursty_local_then_scattered` trace-shaped stream stayed compressed through its `8`-update target.
+mixed-irregular,FIXED_SIZE_LINE,point_increment_word,mixed_hot_cold,2,8,8,8,The `mixed_hot_cold` trace-shaped stream stayed compressed through its `8`-update target.
+mixed-irregular,FIXED_SIZE_LINE,point_increment_word,pointer_churn_hotset,2,8,8,8,The `pointer_churn_hotset` trace-shaped stream stayed compressed through its `8`-update target.
+mixed-irregular,FIXED_SIZE_LINE,point_write_word,append_hot_region,2,32,32,32,The `append_hot_region` trace-shaped stream stayed compressed through its `8`-update target.
+mixed-irregular,FIXED_SIZE_LINE,point_write_word,bursty_local_then_scattered,2,32,32,32,The `bursty_local_then_scattered` trace-shaped stream stayed compressed through its `8`-update target.
+mixed-irregular,FIXED_SIZE_LINE,point_write_word,mixed_hot_cold,2,8,8,8,The `mixed_hot_cold` trace-shaped stream stayed compressed through its `8`-update target.
+mixed-irregular,FIXED_SIZE_LINE,point_write_word,pointer_churn_hotset,2,8,8,8,The `pointer_churn_hotset` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,BASE_DELTA,compare_and_swap_word,append_hot_region,2,32,32,32,The `append_hot_region` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,BASE_DELTA,compare_and_swap_word,bursty_local_then_scattered,2,32,32,32,The `bursty_local_then_scattered` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,BASE_DELTA,compare_and_swap_word,mixed_hot_cold,2,8,8,8,The `mixed_hot_cold` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,BASE_DELTA,compare_and_swap_word,pointer_churn_hotset,2,8,8,8,The `pointer_churn_hotset` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,BASE_DELTA,point_increment_word,append_hot_region,2,32,32,32,The `append_hot_region` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,BASE_DELTA,point_increment_word,bursty_local_then_scattered,2,32,32,32,The `bursty_local_then_scattered` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,BASE_DELTA,point_increment_word,mixed_hot_cold,2,8,8,8,The `mixed_hot_cold` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,BASE_DELTA,point_increment_word,pointer_churn_hotset,2,8,8,8,The `pointer_churn_hotset` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,BASE_DELTA,point_write_word,append_hot_region,2,32,32,32,The `append_hot_region` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,BASE_DELTA,point_write_word,bursty_local_then_scattered,2,32,32,32,The `bursty_local_then_scattered` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,BASE_DELTA,point_write_word,mixed_hot_cold,2,8,8,8,The `mixed_hot_cold` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,BASE_DELTA,point_write_word,pointer_churn_hotset,2,8,8,8,The `pointer_churn_hotset` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,FIXED_SIZE_LINE,compare_and_swap_word,append_hot_region,2,32,32,32,The `append_hot_region` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,FIXED_SIZE_LINE,compare_and_swap_word,bursty_local_then_scattered,2,32,32,32,The `bursty_local_then_scattered` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,FIXED_SIZE_LINE,compare_and_swap_word,mixed_hot_cold,2,8,8,8,The `mixed_hot_cold` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,FIXED_SIZE_LINE,compare_and_swap_word,pointer_churn_hotset,2,8,8,8,The `pointer_churn_hotset` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,FIXED_SIZE_LINE,point_increment_word,append_hot_region,2,32,32,32,The `append_hot_region` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,FIXED_SIZE_LINE,point_increment_word,bursty_local_then_scattered,2,32,32,32,The `bursty_local_then_scattered` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,FIXED_SIZE_LINE,point_increment_word,mixed_hot_cold,2,8,8,8,The `mixed_hot_cold` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,FIXED_SIZE_LINE,point_increment_word,pointer_churn_hotset,2,8,8,8,The `pointer_churn_hotset` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,FIXED_SIZE_LINE,point_write_word,append_hot_region,2,32,32,32,The `append_hot_region` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,FIXED_SIZE_LINE,point_write_word,bursty_local_then_scattered,2,32,32,32,The `bursty_local_then_scattered` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,FIXED_SIZE_LINE,point_write_word,mixed_hot_cold,2,8,8,8,The `mixed_hot_cold` trace-shaped stream stayed compressed through its `8`-update target.
+pointer-rich,FIXED_SIZE_LINE,point_write_word,pointer_churn_hotset,2,8,8,8,The `pointer_churn_hotset` trace-shaped stream stayed compressed through its `8`-update target.

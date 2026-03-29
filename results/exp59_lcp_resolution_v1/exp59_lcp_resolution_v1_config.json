@@ -1,0 +1,26 @@
+{
+  "comparators": [
+    {
+      "adapter_stack_name": "LCP_FIXED_PAGE_ALLOCATION_V1",
+      "comparator_id": "LCP",
+      "comparison_method": "runnable_adapter",
+      "fixed_physical_page_sizes": [
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "single_fidelity_correction": "fixed_page_allocation_rounding"
+    }
+  ],
+  "frozen_exp55_commit": "a8dca766f6689073be4b49b68af39d0348756061",
+  "frozen_exp55_stack": "REFRESHED_GUARDED_SPLIT_EXACT_V7_SPILL16",
+  "report_date": "2026-03-27",
+  "runs": [
+    "browser_fixture_run",
+    "ide_fixture_run",
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ]
+}

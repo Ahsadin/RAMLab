@@ -1,0 +1,69 @@
+{
+  "report_date": "2026-03-26",
+  "runs": [
+    "browser_fixture_run",
+    "ide_fixture_run",
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "stack_names": [
+    "RAW",
+    "REFRESHED_GUARDED_SPLIT_EXACT_V6_SPILL14",
+    "REFRESHED_SPLIT_EXACT_V7_SPILL16",
+    "REFRESHED_GUARDED_SPLIT_EXACT_V7_SPILL16"
+  ],
+  "stress_specs": [
+    {
+      "cold_scan_count": 8,
+      "compressed_slot_budget": 28,
+      "existing_duplicates": 0,
+      "global_access_count": 3072,
+      "hot_repeat": 3,
+      "hot_window": 12,
+      "irregular_burst_count": 8,
+      "irregular_duplicates": 14,
+      "phase_length": 256,
+      "pool_name": "controller_rotation_mix_72",
+      "rationale": "First controller-pressure mix: full Exp29 stack plus extra frontier pages under rotating hot-set pressure.",
+      "structured_burst_count": 4,
+      "structured_duplicates": 4,
+      "warm_repeat": 1,
+      "warm_window": 24
+    },
+    {
+      "cold_scan_count": 10,
+      "compressed_slot_budget": 32,
+      "existing_duplicates": 12,
+      "global_access_count": 4096,
+      "hot_repeat": 3,
+      "hot_window": 16,
+      "irregular_burst_count": 10,
+      "irregular_duplicates": 18,
+      "phase_length": 256,
+      "pool_name": "controller_crossfire_mix_96",
+      "rationale": "Larger mixed pool with stronger frontier re-entry and boundary crossfire.",
+      "structured_burst_count": 6,
+      "structured_duplicates": 12,
+      "warm_repeat": 1,
+      "warm_window": 32
+    },
+    {
+      "cold_scan_count": 12,
+      "compressed_slot_budget": 40,
+      "existing_duplicates": 24,
+      "global_access_count": 5120,
+      "hot_repeat": 3,
+      "hot_window": 20,
+      "irregular_burst_count": 12,
+      "irregular_duplicates": 24,
+      "phase_length": 256,
+      "pool_name": "controller_full_stack_mix_120",
+      "rationale": "Largest current controller pool with sustained churn and repeated hot-set turnover.",
+      "structured_burst_count": 8,
+      "structured_duplicates": 18,
+      "warm_repeat": 1,
+      "warm_window": 40
+    }
+  ]
+}

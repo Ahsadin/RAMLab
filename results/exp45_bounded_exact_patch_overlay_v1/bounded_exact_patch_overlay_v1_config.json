@@ -1,0 +1,18 @@
+{
+  "baseline_model": "BYTE_GAIN_CONTROLLER_V1",
+  "candidate_model": "BOUNDED_EXACT_PATCH_OVERLAY_V1",
+  "hot_window_budgets": {
+    "controller_crossfire_mix_96": 8,
+    "controller_full_stack_mix_120": 10,
+    "controller_rotation_mix_72": 7
+  },
+  "overlay_max_lines": 2,
+  "report_date": "2026-03-26",
+  "runs": [
+    "browser_fixture_run",
+    "ide_fixture_run",
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ]
+}

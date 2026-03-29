@@ -1,0 +1,12 @@
+{
+  "decisions": [
+    {
+      "blocking_gap": "Exp66 converted Baryon from a paper-only row into a bounded staged hybrid-memory proxy, Exp69 kept the first operator-aware narrowing pass, and Exp70 then added one larger staged exact chunk-archive program with local page directories, a bounded local compressed commit cache, and lazy chunk writeback on eviction. On the unchanged long pools that redesign is exact, keeps deterministic lookup, direct updates, and fused Tier B support, clears the remaining Baryon fast-tier capacity crossover on every pool, and avoids Baryon's full-page materialization path while also reducing staged movement. Baryon still keeps a lower bytes-touched proxy, but the remaining difference is now a bounded tradeoff rather than a blocking capacity gap.",
+      "comparator_id": "BARYON",
+      "comparison_method": "proxy_adapter",
+      "limitations_ref": "results/exp66_baryon_hybrid_staging_surface_v1/exp66_baryon_hybrid_staging_surface_v1_adapter_limitations.csv",
+      "results_ref": "results/exp70_baryon_system_program_v1/exp70_baryon_system_program_v1_report.md",
+      "status": "subsumed_with_evidence"
+    }
+  ]
+}

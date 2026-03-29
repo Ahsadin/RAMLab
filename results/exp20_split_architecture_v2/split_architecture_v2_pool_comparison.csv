@@ -1,0 +1,4 @@
+pool_name,split_v1_capacity_multiplier,split_v2_capacity_multiplier,refreshed_split_capacity_multiplier,guarded_split_v2_capacity_multiplier,refreshed_guarded_split_capacity_multiplier,refreshed_split_minus_split_v2_capacity_multiplier,refreshed_guarded_minus_guarded_split_v2_capacity_multiplier,note
+balanced_structured_irregular_pages,1.301,1.522,1.619,1.522,1.619,0.097,0.097,Pool-level refreshed split comparison.
+churn_heavy_mix,1.406,1.458,1.478,1.458,1.478,0.02,0.02,Pool-level refreshed split comparison.
+mostly_structured_pages,1.384,1.803,1.803,1.803,1.803,0.0,0.0,Pool-level refreshed split comparison.

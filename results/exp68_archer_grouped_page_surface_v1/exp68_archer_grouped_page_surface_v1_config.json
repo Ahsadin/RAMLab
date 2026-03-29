@@ -1,0 +1,15 @@
+{
+  "adapter_kind": "proxy_adapter",
+  "correlation_savings_credit": 0.5,
+  "group_size_candidates": [
+    8,
+    4,
+    2,
+    1
+  ],
+  "min_pair_confidence": 0.7,
+  "min_pair_support": 2,
+  "report_date": "2026-03-28",
+  "swap_cache_pages": 32,
+  "window_accesses": 32
+}

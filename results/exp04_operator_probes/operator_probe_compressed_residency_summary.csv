@@ -1,0 +1,16 @@
+probe_family_label,format_name,baseline_name,trace_count,average_fraction_operations_before_raw_promotion,average_effective_compressed_lifetime_ops,average_compressed_reads_before_raw_promotion,average_compressed_writes_before_raw_promotion,average_final_survival_fraction,long_enough_for_capacity_relief_fraction,useful_residency_rank,note
+delta-friendly,BASE_DELTA,CURRENT_ADAPTIVE,12,0.676,21.333,9.333,12.0,0.5,0.167,1,The `CURRENT_ADAPTIVE` path stayed compressed through the full `append_hot_region` trace at `8` operations.
+delta-friendly,BASE_DELTA,PROMOTE_ON_INVALIDATE,12,0.641,18.75,8.167,10.583,0.417,0.083,9,The `PROMOTE_ON_INVALIDATE` path stayed compressed through the full `append_hot_region` trace at `8` operations.
+delta-friendly,FIXED_SIZE_LINE,CURRENT_ADAPTIVE,12,0.676,21.333,9.333,12.0,0.5,0.167,2,The `CURRENT_ADAPTIVE` path stayed compressed through the full `append_hot_region` trace at `8` operations.
+delta-friendly,FIXED_SIZE_LINE,PROMOTE_ON_INVALIDATE,12,0.676,21.333,9.333,12.0,0.5,0.167,3,The `PROMOTE_ON_INVALIDATE` path stayed compressed through the full `append_hot_region` trace at `8` operations.
+delta-friendly,RAW,ALWAYS_RAW,12,0.0,0.0,0.0,0.0,0.0,0.0,11,Always-RAW baseline has no compressed residency.
+mixed-irregular,BASE_DELTA,CURRENT_ADAPTIVE,12,0.0,0.0,0.0,0.0,0.0,0.0,12,The `CURRENT_ADAPTIVE` path had no usable compressed residency on `append_hot_region`.
+mixed-irregular,BASE_DELTA,PROMOTE_ON_INVALIDATE,12,0.0,0.0,0.0,0.0,0.0,0.0,13,The `PROMOTE_ON_INVALIDATE` path had no usable compressed residency on `append_hot_region`.
+mixed-irregular,FIXED_SIZE_LINE,CURRENT_ADAPTIVE,12,0.676,21.333,9.333,12.0,0.5,0.167,4,The `CURRENT_ADAPTIVE` path stayed compressed through the full `append_hot_region` trace at `8` operations.
+mixed-irregular,FIXED_SIZE_LINE,PROMOTE_ON_INVALIDATE,12,0.676,21.333,9.333,12.0,0.5,0.167,5,The `PROMOTE_ON_INVALIDATE` path stayed compressed through the full `append_hot_region` trace at `8` operations.
+mixed-irregular,RAW,ALWAYS_RAW,12,0.0,0.0,0.0,0.0,0.0,0.0,14,Always-RAW baseline has no compressed residency.
+pointer-rich,BASE_DELTA,CURRENT_ADAPTIVE,12,0.676,21.333,9.333,12.0,0.5,0.167,6,The `CURRENT_ADAPTIVE` path stayed compressed through the full `append_hot_region` trace at `8` operations.
+pointer-rich,BASE_DELTA,PROMOTE_ON_INVALIDATE,12,0.55,15.917,7.0,8.917,0.333,0.083,10,The `PROMOTE_ON_INVALIDATE` path stayed compressed through the full `append_hot_region` trace at `8` operations.
+pointer-rich,FIXED_SIZE_LINE,CURRENT_ADAPTIVE,12,0.676,21.333,9.333,12.0,0.5,0.167,7,The `CURRENT_ADAPTIVE` path stayed compressed through the full `append_hot_region` trace at `8` operations.
+pointer-rich,FIXED_SIZE_LINE,PROMOTE_ON_INVALIDATE,12,0.676,21.333,9.333,12.0,0.5,0.167,8,The `PROMOTE_ON_INVALIDATE` path stayed compressed through the full `append_hot_region` trace at `8` operations.
+pointer-rich,RAW,ALWAYS_RAW,12,0.0,0.0,0.0,0.0,0.0,0.0,15,Always-RAW baseline has no compressed residency.

@@ -1,0 +1,10 @@
+$ make residency-policy
+[start] 2026-03-28T08:41:08.111081+00:00
+python3 -m benchmarks.realworld.residency_policy
+Wrote results/exp05_residency_policy/policy_config.json
+Wrote results/exp05_residency_policy/residency_policy_results.csv
+Wrote results/exp05_residency_policy/residency_policy_comparison.csv
+Wrote results/exp05_residency_policy/residency_policy_report.md
+Wrote experiments/exp05_residency_policy/REPORT_2026-03-24.md
+[exit_code] 0
+[duration_s] 1.693

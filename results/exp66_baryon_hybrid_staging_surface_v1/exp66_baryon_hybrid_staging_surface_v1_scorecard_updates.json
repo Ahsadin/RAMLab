@@ -1,0 +1,12 @@
+{
+  "decisions": [
+    {
+      "blocking_gap": "Exp66 converted Baryon from a paper-only row into a bounded staged hybrid-memory proxy, but `controller_crossfire_mix_96`, `controller_full_stack_mix_120`, `controller_rotation_mix_72` still leave Baryon ahead of Exp64 on fast-tier effective capacity after charging stage fetches, selective commit movement, staged metadata overhead, slow bypasses, and committed overflow fallback. The operator-aware tier is now partially mapped, and the next step should move to `ZIPCXL` or a scorecard-linked operator-aware redesign instead of more Baryon polishing.",
+      "comparator_id": "BARYON",
+      "comparison_method": "proxy_adapter",
+      "limitations_ref": "results/exp66_baryon_hybrid_staging_surface_v1/exp66_baryon_hybrid_staging_surface_v1_adapter_limitations.csv",
+      "results_ref": "results/exp66_baryon_hybrid_staging_surface_v1/exp66_baryon_hybrid_staging_surface_v1_report.md",
+      "status": "open_gap"
+    }
+  ]
+}

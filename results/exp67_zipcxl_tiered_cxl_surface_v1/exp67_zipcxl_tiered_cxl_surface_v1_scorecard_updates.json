@@ -1,0 +1,12 @@
+{
+  "decisions": [
+    {
+      "blocking_gap": "Exp67 converted ZipCXL from a paper-only row into a bounded tiered-CXL proxy, but `controller_crossfire_mix_96`, `controller_full_stack_mix_120` still leave ZipCXL ahead of Exp64 on effective capacity after charging adaptive 1KB versus 4KB block selection, mapping-table overhead, remote-tier movement cost, and whole-page dirty writeback fallback. The operator-aware tier is now mostly mapped, and the next step should move to `ARCHER` or a scorecard-linked operator-aware redesign instead of more ZipCXL polishing.",
+      "comparator_id": "ZIPCXL",
+      "comparison_method": "proxy_adapter",
+      "limitations_ref": "results/exp67_zipcxl_tiered_cxl_surface_v1/exp67_zipcxl_tiered_cxl_surface_v1_adapter_limitations.csv",
+      "results_ref": "results/exp67_zipcxl_tiered_cxl_surface_v1/exp67_zipcxl_tiered_cxl_surface_v1_report.md",
+      "status": "open_gap"
+    }
+  ]
+}

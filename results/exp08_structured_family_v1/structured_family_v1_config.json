@@ -1,0 +1,23 @@
+{
+  "base_exception_bytes": 8,
+  "date_stamp": "2026-03-24",
+  "formats": [
+    "RAW",
+    "BASE_DELTA",
+    "FIXED_SIZE_LINE",
+    "STRUCTURED_DELTA_V1"
+  ],
+  "pool_names": [
+    "balanced_structured_irregular_pages",
+    "churn_heavy_mix",
+    "mostly_structured_pages"
+  ],
+  "runs": [
+    "pointer_heavy_fixture_run",
+    "delta_heavy_fixture_run",
+    "mixed_irregular_fixture_run"
+  ],
+  "target_trace_length": 128,
+  "target_update_count": 128,
+  "wider_local_delta_extra_bytes": 6
+}

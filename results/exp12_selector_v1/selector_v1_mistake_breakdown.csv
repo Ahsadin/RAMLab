@@ -1,0 +1,4 @@
+truth_family_label,predicted_family_label,page_count,note
+delta-friendly,delta-friendly,2,Correct prediction.
+mixed-irregular,mixed-irregular,2,Correct prediction.
+pointer-rich,pointer-rich,2,Correct prediction.

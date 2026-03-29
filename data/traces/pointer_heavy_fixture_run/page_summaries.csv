@@ -1,0 +1,3 @@
+page_id,workload,entropy,zero_fraction,byte_repeat_fraction,word_delta_score,pointer_density_estimate,write_rate,read_rate,locality_score,family_label,sample_path,sample_sha256
+pointer-heavy_pointer_table_bin_0000_d21d3d37fe28,pointer-heavy,2.9327,0.5312,0.0,1.0,1.0,0.0,1.0,0.7,unclassified,pages/pointer-heavy_pointer_table_bin_0000_d21d3d37fe28.bin,da3d1ba4519ae8953f798604b7d93397ec485a5f3d3f291726bd77dfa3dad2c7
+pointer-heavy_pointer_table_bin_0001_68d3608dec22,pointer-heavy,3.0251,0.5166,0.0,1.0,1.0,0.0,1.0,0.4,unclassified,pages/pointer-heavy_pointer_table_bin_0001_68d3608dec22.bin,ac0e9a82c5bf5054b24188e00ac3fdc0402f75228c7cf45a2d3501b5b7407108
